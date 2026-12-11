@@ -1,0 +1,272 @@
+[
+  {
+    "sql": "SELECT COUNT(*) AS silver_titles, SUM(CASE WHEN is_active THEN 1 ELSE 0 END) AS active_titles FROM workspace.imdb_silver.titles",
+    "rows": [
+      {
+        "silver_titles": 13058755,
+        "active_titles": 13058755
+      }
+    ]
+  },
+  {
+    "sql": "SELECT version, operation, operationMetrics['numTargetRowsInserted'] AS inserted, operationMetrics['numTargetRowsMatchedUpdated'] AS updated, operationMetrics['numTargetRowsNotMatchedBySourceUpdated'] AS soft_deleted FROM (DESCRIBE HISTORY workspace.imdb_silver.titles) ORDER BY version",
+    "rows": [
+      {
+        "version": 0,
+        "operation": "CREATE TABLE",
+        "inserted": null,
+        "updated": null,
+        "soft_deleted": null
+      },
+      {
+        "version": 1,
+        "operation": "MERGE",
+        "inserted": "13058755",
+        "updated": "0",
+        "soft_deleted": "0"
+      },
+      {
+        "version": 2,
+        "operation": "MERGE",
+        "inserted": "0",
+        "updated": "0",
+        "soft_deleted": "0"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT title_type, COUNT(*) AS titles, ROUND(AVG(average_rating), 3) AS mean_rating, SUM(num_votes) AS votes FROM workspace.imdb_gold.title_ratings GROUP BY title_type ORDER BY titles DESC LIMIT 6",
+    "rows": [
+      {
+        "title_type": "tvEpisode",
+        "titles": 901150,
+        "mean_rating": 7.416,
+        "votes": 222990332
+      },
+      {
+        "title_type": "movie",
+        "titles": 348659,
+        "mean_rating": 6.15,
+        "votes": 1313447689
+      },
+      {
+        "title_type": "short",
+        "titles": 186385,
+        "mean_rating": 6.782,
+        "votes": 14334172
+      },
+      {
+        "title_type": "tvSeries",
+        "titles": 115037,
+        "mean_rating": 6.768,
+        "votes": 186027193
+      },
+      {
+        "title_type": "tvMovie",
+        "titles": 57634,
+        "mean_rating": 6.55,
+        "votes": 16117567
+      },
+      {
+        "title_type": "video",
+        "titles": 42510,
+        "mean_rating": 6.622,
+        "votes": 12168018
+      }
+    ]
+  },
+  {
+    "sql": "SELECT check_name, table_name, severity, passed, observed FROM workspace.imdb_ops.dq_results ORDER BY table_name, check_name",
+    "rows": [
+      {
+        "check_name": "bronze_rows_match_manifest",
+        "table_name": "workspace.imdb_bronze.title_basics_raw",
+        "severity": "error",
+        "passed": true,
+        "observed": "13058755"
+      },
+      {
+        "check_name": "source_columns",
+        "table_name": "workspace.imdb_bronze.title_basics_raw",
+        "severity": "error",
+        "passed": true,
+        "observed": "['tconst', 'titleType', 'primaryTitle', 'originalTitle', 'isAdult', 'startYear', 'endYear', 'runtimeMinutes', 'genres']"
+      },
+      {
+        "check_name": "bronze_rows_match_manifest",
+        "table_name": "workspace.imdb_bronze.title_ratings_raw",
+        "severity": "error",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "source_columns",
+        "table_name": "workspace.imdb_bronze.title_ratings_raw",
+        "severity": "error",
+        "passed": true,
+        "observed": "['tconst', 'averageRating', 'numVotes']"
+      },
+      {
+        "check_name": "summary_reconciles_titles",
+        "table_name": "workspace.imdb_gold.rating_summary_by_year",
+        "severity": "error",
+        "passed": true,
+        "observed": "1715867"
+      },
+      {
+        "check_name": "genre_summary_reconciles",
+        "table_name": "workspace.imdb_gold.rating_summary_by_year_genre",
+        "severity": "error",
+        "passed": true,
+        "observed": "3428168"
+      },
+      {
+        "check_name": "gold_rating_range",
+        "table_name": "workspace.imdb_gold.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "0"
+      },
+      {
+        "check_name": "gold_titles_reconcile_silver",
+        "table_name": "workspace.imdb_gold.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "1715867"
+      },
+      {
+        "check_name": "active_rows_match_snapshot",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "merge_deletes_reconcile",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "0"
+      },
+      {
+        "check_name": "merge_inserts_reconcile",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "quarantine_ratio",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "warn",
+        "passed": true,
+        "observed": "0.0"
+      },
+      {
+        "check_name": "ratings_join_coverage",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "warn",
+        "passed": true,
+        "observed": "1.0"
+      },
+      {
+        "check_name": "rerun_changes_nothing",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "0"
+      },
+      {
+        "check_name": "rerun_checksum_stable",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "3564003399169284038"
+      },
+      {
+        "check_name": "snapshot_not_truncated",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "warn",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "staged_key_unique",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "target_key_unique",
+        "table_name": "workspace.imdb_silver.title_ratings",
+        "severity": "error",
+        "passed": true,
+        "observed": "1742178"
+      },
+      {
+        "check_name": "active_rows_match_snapshot",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "13058755"
+      },
+      {
+        "check_name": "merge_deletes_reconcile",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "0"
+      },
+      {
+        "check_name": "merge_inserts_reconcile",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "13058755"
+      },
+      {
+        "check_name": "quarantine_ratio",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "warn",
+        "passed": true,
+        "observed": "0.0"
+      },
+      {
+        "check_name": "rerun_changes_nothing",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "0"
+      },
+      {
+        "check_name": "rerun_checksum_stable",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "6814662278897659208"
+      },
+      {
+        "check_name": "snapshot_not_truncated",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "warn",
+        "passed": true,
+        "observed": "13058755"
+      },
+      {
+        "check_name": "staged_key_unique",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "13058755"
+      },
+      {
+        "check_name": "target_key_unique",
+        "table_name": "workspace.imdb_silver.titles",
+        "severity": "error",
+        "passed": true,
+        "observed": "13058755"
+      }
+    ]
+  }
+]

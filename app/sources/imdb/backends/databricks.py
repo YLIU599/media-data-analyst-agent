@@ -29,14 +29,18 @@ class DatabricksSqlBackend(SqlBackend):
         *,
         server_hostname: str,
         http_path: str,
-        access_token: str,
+        access_token: str | None,
         catalog: str,
         schema: str,
         first_query_timeout_s: float = 90.0,
+        profile: str | None = None,
     ) -> None:
         self._server_hostname = server_hostname.replace("https://", "").rstrip("/")
         self._http_path = http_path
         self._token = access_token
+        # Without a token, authenticate with a Databricks CLI profile (OAuth, e.g. after
+        # `databricks auth login`), so local runs need no long-lived personal access token.
+        self._profile = profile
         self.table_prefix = f"{catalog}.{schema}"
         self._first_query_timeout_s = first_query_timeout_s
         self._warm = False
@@ -46,12 +50,20 @@ class DatabricksSqlBackend(SqlBackend):
             from databricks import sql  # optional dependency: the "databricks" extra
         except ImportError as exc:  # pragma: no cover - depends on installed extras
             raise SourceUnavailable("databricks-sql-connector is not installed") from exc
+        auth: dict[str, Any]
+        if self._token:
+            auth = {"access_token": self._token}
+        else:
+            from databricks.sdk.core import Config
+
+            config = Config(profile=self._profile, host=f"https://{self._server_hostname}")
+            auth = {"credentials_provider": lambda: config.authenticate}
         return sql.connect(
             server_hostname=self._server_hostname,
             http_path=self._http_path,
-            access_token=self._token,
             session_configuration={"STATEMENT_TIMEOUT": str(int(timeout_s))},
             _socket_timeout=timeout_s + 15,
+            **auth,
         )
 
     def _run(self, query: RenderedQuery, timeout_s: float) -> QueryResult:
@@ -88,6 +100,6 @@ class DatabricksSqlBackend(SqlBackend):
         return result
 
     async def ping(self) -> tuple[bool, str | None]:
-        if not (self._server_hostname and self._http_path and self._token):
+        if not (self._server_hostname and self._http_path and (self._token or self._profile)):
             return False, "Databricks connection settings are incomplete."
         return True, None

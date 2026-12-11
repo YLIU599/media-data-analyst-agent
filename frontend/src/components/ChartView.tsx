@@ -33,7 +33,7 @@ export function ChartView({ chart }: { chart: ChartSpec }) {
         />
         <Legend verticalAlign="top" />
         {chart.series.map((s, i) => (
-          <Scatter key={s.name} name={s.name} data={s.points} fill={COLORS[i % COLORS.length]} fillOpacity={0.7} />
+          <Scatter key={s.name} name={s.name} data={s.points} fill={COLORS[i % COLORS.length]} fillOpacity={0.7} isAnimationActive={false} />
         ))}
       </ScatterChart>
     );
@@ -45,7 +45,7 @@ export function ChartView({ chart }: { chart: ChartSpec }) {
         <YAxis domain={["auto", "auto"]} />
         <Tooltip />
         {chart.series.map((s, i) => (
-          <Line key={s.name} type="linear" dataKey={s.name} stroke={COLORS[i % COLORS.length]} dot={{ r: 3 }} />
+          <Line key={s.name} type="linear" dataKey={s.name} stroke={COLORS[i % COLORS.length]} dot={{ r: 3 }} isAnimationActive={false} />
         ))}
       </LineChart>
     );
@@ -57,7 +57,7 @@ export function ChartView({ chart }: { chart: ChartSpec }) {
         <YAxis />
         <Tooltip />
         {chart.series.map((s, i) => (
-          <Bar key={s.name} dataKey={s.name} fill={COLORS[i % COLORS.length]} />
+          <Bar key={s.name} dataKey={s.name} fill={COLORS[i % COLORS.length]} isAnimationActive={false} />
         ))}
       </BarChart>
     );

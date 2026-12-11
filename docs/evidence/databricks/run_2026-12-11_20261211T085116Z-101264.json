@@ -1,0 +1,336 @@
+{
+  "run_id": "20261211T085116Z-101264",
+  "snapshot_date": "2026-12-11",
+  "stage": "silver",
+  "catalog": "workspace",
+  "code_version": "e7accb687b780a4f7471c7ce375facc11f1e0b68",
+  "engine": {
+    "spark_version": "4.2.0",
+    "databricks_runtime": "client.6.8",
+    "engine": "databricks"
+  },
+  "started_at": "2026-12-11T08:51:16.115157+00:00",
+  "previous_snapshot": null,
+  "silver": {
+    "titles": {
+      "table": "workspace.imdb_silver.titles",
+      "staged_rows": 13058755,
+      "quarantined_rows": 0,
+      "active_before": 0,
+      "inserted": 13058755,
+      "updated": 0,
+      "soft_deleted": 0,
+      "unchanged": 0,
+      "active_after": 13058755,
+      "total_rows": 13058755,
+      "delta_version": 1,
+      "operation": "MERGE",
+      "merge_metrics": {
+        "numTargetRowsCopied": "0",
+        "numTargetRowsDeleted": "0",
+        "numTargetBytesRemoved": "0",
+        "numTargetDeletionVectorsAdded": "0",
+        "numTargetRowsMatchedUpdated": "0",
+        "numTargetRowsMatchedDeleted": "0",
+        "numTargetRowsUpdated": "0",
+        "numTargetChangeFilesAdded": "0",
+        "numTargetRowsNotMatchedBySourceDeleted": "0",
+        "rewriteTimeMs": "5507",
+        "numTargetFilesAdded": "7",
+        "numTargetBytesAdded": "751509614",
+        "executionTimeMs": "6635",
+        "materializeSourceTimeMs": "6",
+        "numTargetRowsInserted": "13058755",
+        "numTargetDeletionVectorsUpdated": "0",
+        "scanTimeMs": "1032",
+        "numOutputRows": "13058755",
+        "numTargetDeletionVectorsRemoved": "0",
+        "numTargetRowsNotMatchedBySourceUpdated": "0",
+        "numSourceRows": "13058755",
+        "numTargetFilesRemoved": "0"
+      },
+      "soft_validation": {
+        "start_year_unparsed": 1
+      },
+      "seconds": 41.5
+    },
+    "title_ratings": {
+      "table": "workspace.imdb_silver.title_ratings",
+      "staged_rows": 1742178,
+      "quarantined_rows": 0,
+      "active_before": 0,
+      "inserted": 1742178,
+      "updated": 0,
+      "soft_deleted": 0,
+      "unchanged": 0,
+      "active_after": 1742178,
+      "total_rows": 1742178,
+      "delta_version": 1,
+      "operation": "MERGE",
+      "merge_metrics": {
+        "numTargetRowsCopied": "0",
+        "numTargetRowsDeleted": "0",
+        "numTargetBytesRemoved": "0",
+        "numTargetDeletionVectorsAdded": "0",
+        "numTargetRowsMatchedUpdated": "0",
+        "numTargetRowsMatchedDeleted": "0",
+        "numTargetRowsUpdated": "0",
+        "numTargetChangeFilesAdded": "0",
+        "numTargetRowsNotMatchedBySourceDeleted": "0",
+        "rewriteTimeMs": "3594",
+        "numTargetFilesAdded": "1",
+        "numTargetBytesAdded": "37899784",
+        "executionTimeMs": "4316",
+        "materializeSourceTimeMs": "1",
+        "numTargetRowsInserted": "1742178",
+        "numTargetDeletionVectorsUpdated": "0",
+        "scanTimeMs": "687",
+        "numOutputRows": "1742178",
+        "numTargetDeletionVectorsRemoved": "0",
+        "numTargetRowsNotMatchedBySourceUpdated": "0",
+        "numSourceRows": "1742178",
+        "numTargetFilesRemoved": "0"
+      },
+      "soft_validation": {},
+      "seconds": 22.1
+    },
+    "ratings_join_coverage": {
+      "ratings": 1742178,
+      "matched_titles": 1742178
+    }
+  },
+  "idempotency": {
+    "rerun_id": "20261211T085116Z-2bdfe8",
+    "titles": {
+      "inserted": 0,
+      "updated": 0,
+      "soft_deleted": 0,
+      "checksum_stable": true
+    },
+    "title_ratings": {
+      "inserted": 0,
+      "updated": 0,
+      "soft_deleted": 0,
+      "checksum_stable": true
+    }
+  },
+  "status": "succeeded",
+  "finished_at": "2026-12-11T08:53:35.232440+00:00",
+  "seconds": 139.1,
+  "dq": [
+    {
+      "check_name": "staged_key_unique",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "13058755",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "quarantine_ratio",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "warn",
+      "passed": true,
+      "observed": "0.0",
+      "threshold": "<= 0.001",
+      "details": "0 of 13058755",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "snapshot_not_truncated",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "warn",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "first load",
+      "details": "No active rows yet.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "target_key_unique",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "13058755",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "active_rows_match_snapshot",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "13058755",
+      "details": "After the MERGE every staged key is active and every other key is inactive.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "merge_inserts_reconcile",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "13058755",
+      "details": "Rows first seen in this run (readback) vs MERGE numTargetRowsInserted.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "merge_deletes_reconcile",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "0",
+      "threshold": "0",
+      "details": "Rows soft-deleted in this run (readback) vs MERGE not-matched-by-source updates.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "staged_key_unique",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "1742178",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "quarantine_ratio",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "warn",
+      "passed": true,
+      "observed": "0.0",
+      "threshold": "<= 0.001",
+      "details": "0 of 1742178",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "snapshot_not_truncated",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "warn",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "first load",
+      "details": "No active rows yet.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "target_key_unique",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "1742178",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "active_rows_match_snapshot",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "1742178",
+      "details": "After the MERGE every staged key is active and every other key is inactive.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "merge_inserts_reconcile",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "1742178",
+      "details": "Rows first seen in this run (readback) vs MERGE numTargetRowsInserted.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "merge_deletes_reconcile",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "0",
+      "threshold": "0",
+      "details": "Rows soft-deleted in this run (readback) vs MERGE not-matched-by-source updates.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "ratings_join_coverage",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "warn",
+      "passed": true,
+      "observed": "1.0",
+      "threshold": ">= 0.99",
+      "details": "1742178 of 1742178",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "rerun_changes_nothing",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "0",
+      "threshold": "0",
+      "details": "Re-running the same snapshot must insert, update and delete nothing.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "rerun_checksum_stable",
+      "table_name": "workspace.imdb_silver.titles",
+      "severity": "error",
+      "passed": true,
+      "observed": "6814662278897659208",
+      "threshold": "6814662278897659208",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "rerun_changes_nothing",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "0",
+      "threshold": "0",
+      "details": "Re-running the same snapshot must insert, update and delete nothing.",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "rerun_checksum_stable",
+      "table_name": "workspace.imdb_silver.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "3564003399169284038",
+      "threshold": "3564003399169284038",
+      "details": "",
+      "run_id": "20261211T085116Z-101264",
+      "snapshot_date": "2026-12-11"
+    }
+  ],
+  "dq_summary": {
+    "checks": 19,
+    "failed_errors": 0,
+    "failed_warnings": 0
+  }
+}

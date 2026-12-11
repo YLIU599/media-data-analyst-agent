@@ -1,0 +1,90 @@
+{
+  "run_id": "20261211T084933Z-dd48f0",
+  "snapshot_date": "2026-12-11",
+  "stage": "bronze",
+  "catalog": "workspace",
+  "code_version": "e7accb687b780a4f7471c7ce375facc11f1e0b68",
+  "engine": {
+    "spark_version": "4.2.0",
+    "databricks_runtime": "client.6.8",
+    "engine": "databricks"
+  },
+  "started_at": "2026-12-11T08:49:33.591848+00:00",
+  "previous_snapshot": null,
+  "bronze": {
+    "title_basics": {
+      "table": "workspace.imdb_bronze.title_basics_raw",
+      "rows": 13058755,
+      "manifest_rows": 13058755,
+      "sha256": "64070237bd74703b8194d030766eceda2db5f270864ec70bbeeec2799f3a85da",
+      "snapshots_retained": [
+        "2026-12-11"
+      ],
+      "seconds": 60.2
+    },
+    "title_ratings": {
+      "table": "workspace.imdb_bronze.title_ratings_raw",
+      "rows": 1742178,
+      "manifest_rows": 1742178,
+      "sha256": "0a0ad7997e6b9e184e27c258e8736ee199c752a9b31850af3b1b8ddef478d5f8",
+      "snapshots_retained": [
+        "2026-12-11"
+      ],
+      "seconds": 8.8
+    }
+  },
+  "status": "succeeded",
+  "finished_at": "2026-12-11T08:51:01.286590+00:00",
+  "seconds": 87.7,
+  "dq": [
+    {
+      "check_name": "source_columns",
+      "table_name": "workspace.imdb_bronze.title_basics_raw",
+      "severity": "error",
+      "passed": true,
+      "observed": "['tconst', 'titleType', 'primaryTitle', 'originalTitle', 'isAdult', 'startYear', 'endYear', 'runtimeMinutes', 'genres']",
+      "threshold": "['tconst', 'titleType', 'primaryTitle', 'originalTitle', 'isAdult', 'startYear', 'endYear', 'runtimeMinutes', 'genres']",
+      "details": "Header of the source file must match the documented IMDb columns.",
+      "run_id": "20261211T084933Z-dd48f0",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "bronze_rows_match_manifest",
+      "table_name": "workspace.imdb_bronze.title_basics_raw",
+      "severity": "error",
+      "passed": true,
+      "observed": "13058755",
+      "threshold": "13058755",
+      "details": "Bronze partition row count vs data rows counted at download.",
+      "run_id": "20261211T084933Z-dd48f0",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "source_columns",
+      "table_name": "workspace.imdb_bronze.title_ratings_raw",
+      "severity": "error",
+      "passed": true,
+      "observed": "['tconst', 'averageRating', 'numVotes']",
+      "threshold": "['tconst', 'averageRating', 'numVotes']",
+      "details": "Header of the source file must match the documented IMDb columns.",
+      "run_id": "20261211T084933Z-dd48f0",
+      "snapshot_date": "2026-12-11"
+    },
+    {
+      "check_name": "bronze_rows_match_manifest",
+      "table_name": "workspace.imdb_bronze.title_ratings_raw",
+      "severity": "error",
+      "passed": true,
+      "observed": "1742178",
+      "threshold": "1742178",
+      "details": "Bronze partition row count vs data rows counted at download.",
+      "run_id": "20261211T084933Z-dd48f0",
+      "snapshot_date": "2026-12-11"
+    }
+  ],
+  "dq_summary": {
+    "checks": 4,
+    "failed_errors": 0,
+    "failed_warnings": 0
+  }
+}

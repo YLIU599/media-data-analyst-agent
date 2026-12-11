@@ -22,10 +22,27 @@ export default function App() {
   const analyze = useMutation({
     mutationFn: (body: AnalyzeRequest) => api.analyze(body),
     onSuccess: (result) => {
-      setRun(result);
+      openRun(result);
       void recent.refetch();
     },
   });
+
+  // ?run=<id> opens a stored run, so a result can be linked to.
+  const linkedRunId = useMemo(() => new URLSearchParams(window.location.search).get("run"), []);
+  const linkedRun = useQuery({ queryKey: ["run", linkedRunId], queryFn: () => api.get(linkedRunId!), enabled: !!linkedRunId });
+  useEffect(() => {
+    if (linkedRun.data) {
+      setRun(linkedRun.data);
+      if (linkedRun.data.source) setSourceId(linkedRun.data.source);
+    }
+  }, [linkedRun.data]);
+
+  function openRun(result: AnalysisRun) {
+    setRun(result);
+    const url = new URL(window.location.href);
+    url.searchParams.set("run", result.run_id);
+    window.history.replaceState(null, "", url);
+  }
 
   const caps = useMemo(() => sources.data?.find((s) => s.source === sourceId), [sources.data, sourceId]);
   useEffect(() => {
@@ -75,12 +92,12 @@ export default function App() {
 
           {caps &&
             (mode === "agent" ? (
-              <QuestionBox caps={caps} busy={analyze.isPending} onSubmit={(question) => analyze.mutate({ mode: "agent", question, source: sourceId })} />
+              <QuestionBox key={caps.source} caps={caps} busy={analyze.isPending} onSubmit={(question) => analyze.mutate({ mode: "agent", question, source: sourceId })} />
             ) : (
               <PlanBuilder key={caps.source} caps={caps} busy={analyze.isPending} onSubmit={(plan) => analyze.mutate({ mode: "deterministic", plan })} />
             ))}
 
-          <RecentRuns runs={recent.data ?? []} onOpen={(r) => setRun(r)} currentId={run?.run_id} />
+          <RecentRuns runs={recent.data ?? []} onOpen={openRun} currentId={run?.run_id} />
         </aside>
 
         <section className="results" aria-live="polite">

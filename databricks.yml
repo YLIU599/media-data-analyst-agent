@@ -16,10 +16,16 @@ variables:
     default: workspace
 
 sync:
-  include:
-    - pipelines/**
+  # Only the pipeline package and its notebook are needed in the workspace.
   exclude:
-    - pipelines/tests/**
+    - "app/**"
+    - "frontend/**"
+    - "tests/**"
+    - "evals/**"
+    - "docs/**"
+    - "data/**"
+    - "scripts/**"
+    - "pipelines/tests/**"
 
 resources:
   jobs:

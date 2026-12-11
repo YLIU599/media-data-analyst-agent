@@ -51,9 +51,10 @@ def _imdb_backends(settings: Settings) -> tuple[SqlBackend, SqlBackend | None]:
         primary = DatabricksSqlBackend(
             server_hostname=settings.databricks_server_hostname or "",
             http_path=settings.databricks_http_path or "",
-            access_token=settings.databricks_token or "",
+            access_token=settings.databricks_token,
             catalog=settings.databricks_catalog,
             schema=settings.imdb_gold_schema,
+            profile=settings.databricks_profile,
         )
         return primary, (_local_backend(settings) if settings.imdb_fallback_to_local else None)
     return _local_backend(settings), None

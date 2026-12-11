@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     databricks_server_hostname: str | None = None
     databricks_http_path: str | None = None
     databricks_token: str | None = None
+    databricks_profile: str | None = None  # CLI profile for OAuth when no token is set (local use)
     databricks_catalog: str = "workspace"
     imdb_gold_schema: str = "imdb_gold"
 
