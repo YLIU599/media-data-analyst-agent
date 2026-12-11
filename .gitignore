@@ -36,3 +36,10 @@ Thumbs.db
 desktop.ini
 
 cloudrun*.env.yaml
+# v2
+node_modules/
+frontend/dist/
+data/*.db
+*.tsv.gz
+.databricks/
+evals/results/*.tmp

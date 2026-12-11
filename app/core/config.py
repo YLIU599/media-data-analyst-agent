@@ -1,33 +1,66 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore",
-    )
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    app_name: str = "Bangumi Anime Reception Analyst"
+    app_name: str = "Media Data Analyst Agent"
     app_env: str = "dev"
-    api_prefix: str = "/api/v1"
-    output_root: Path = Path("outputs")
 
+    # Bangumi (live API)
     bangumi_base_url: str = "https://api.bgm.tv"
-    bangumi_token: str = Field(default="")
-    bangumi_user_agent: str = Field(
-        default="BangumiAnimeReceptionAnalyst/0.1 (contact-required)"
-    )
+    bangumi_token: str = Field(default="", description="Optional. Public endpoints work without it.")
+    bangumi_user_agent: str = "media-data-analyst-agent/2.0 (+https://github.com/YLIU599/media-data-analyst-agent)"
     bangumi_timeout_seconds: float = 30.0
     bangumi_request_pause_seconds: float = 0.2
+    bangumi_page_limit: int = 4
+    bangumi_per_page: int = 25
+    bangumi_cache_ttl_seconds: int = 6 * 3600
+    bangumi_max_concurrency: int = 3
 
-    agent_model: str = "vertex_ai/gemini-2.5-flash"
+    # LLM routing (LiteLLM model strings). Role-specific values fall back to agent_model.
+    agent_model: str = "vertex_ai/gemini-3.5-flash"
+    model_orchestrator: str | None = None
+    model_specialist: str | None = None
+    model_critic: str | None = None
     vertex_project: str | None = None
-    vertex_location: str = "us-central1"
+    vertex_location: str = "global"
+    agent_timeout_seconds: float = 150.0
+
+    # IMDb (lakehouse gold tables)
+    imdb_backend: Literal["databricks", "duckdb", "disabled"] = "duckdb"
+    imdb_fallback_to_local: bool = False
+    imdb_local_gold_dir: Path = Path("data/sample/imdb_gold")
+    imdb_local_backend_name: str = "duckdb-synthetic-sample"
+    imdb_query_timeout_seconds: float = 30.0
+    imdb_items_limit: int = 500
+    databricks_server_hostname: str | None = None
+    databricks_http_path: str | None = None
+    databricks_token: str | None = None
+    databricks_catalog: str = "workspace"
+    imdb_gold_schema: str = "imdb_gold"
+
+    # Persistence
+    database_url: str = "sqlite+aiosqlite:///./data/app.db"
+
+    # Abuse and cost protection for the public demo
+    rate_limit_enabled: bool = True
+    rate_limit_agent_per_hour: int = 10
+    rate_limit_agent_daily_global: int = 300
+    rate_limit_deterministic_per_minute: int = 30
+
+    def model_for(self, role: Literal["orchestrator", "specialist", "critic"]) -> str:
+        override = {
+            "orchestrator": self.model_orchestrator,
+            "specialist": self.model_specialist,
+            "critic": self.model_critic,
+        }[role]
+        return override or self.agent_model
 
 
 @lru_cache

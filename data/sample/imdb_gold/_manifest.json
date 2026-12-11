@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "seed": 7,
+  "snapshot_date": "2026-01-01",
+  "rows": {
+    "title_ratings": 1500,
+    "title_genres": 3025,
+    "rating_summary_by_year": 876,
+    "rating_summary_by_year_genre": 2724
+  }
+}

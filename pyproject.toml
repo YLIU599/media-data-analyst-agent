@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "proj2-bangumi-analyst"
-version = "0.1.0"
-description = "Bangumi Anime Reception Analyst for IEOR 4576 Project 2"
+name = "media-data-analyst-agent"
+version = "2.0.0"
+description = "Multi-agent data analyst for media rating data: live Bangumi API and an IMDb lakehouse on Databricks."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -13,19 +13,30 @@ dependencies = [
   "uvicorn[standard]>=0.30.0",
   "httpx>=0.27.0",
   "pandas>=2.2.0",
-  "matplotlib>=3.9.0",
+  "numpy>=1.26",
   "pydantic>=2.8.0",
   "pydantic-settings>=2.3.0",
-  "openai-agents>=0.2.0",
-  "litellm>=1.46.0",
-  "google-cloud-aiplatform>=1.148.0",
+  "openai-agents>=0.10.5",
+  "litellm>=1.83.0",
   "google-auth>=2.49.2",
-  "jinja2>=3.1.4",
+  "duckdb>=1.1.0",
 ]
 
 [project.optional-dependencies]
+# Databricks SQL warehouse backend and workspace automation.
+databricks = [
+  "databricks-sql-connector>=4.0.0",
+  "databricks-sdk>=0.40.0",
+]
+# The IMDb lakehouse pipeline (runs locally in CI with open-source Spark + Delta; on Databricks
+# the runtime provides both).
+pipeline = [
+  "pyspark>=3.5.3,<3.6",
+  "delta-spark>=3.3.0,<3.4",
+]
 dev = [
   "pytest>=8.2.0",
+  "pytest-asyncio>=0.24.0",
   "ruff>=0.6.0",
 ]
 
@@ -33,9 +44,20 @@ dev = [
 include = ["app*"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
+pythonpath = [".", "pipelines"]
+testpaths = ["tests", "pipelines/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "spark: needs Java, PySpark and Delta Lake (runs in CI)",
+  "live: calls external services (not run in CI)",
+]
 
 [tool.ruff]
-line-length = 100
+line-length = 130
 target-version = "py311"
+extend-exclude = ["frontend", "evals/results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP017", "B905"]

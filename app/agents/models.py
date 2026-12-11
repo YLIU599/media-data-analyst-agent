@@ -1,30 +1,41 @@
+"""LiteLLM model routing: one model string per agent role, configured by environment.
+
+The default routes every role to Gemini 3.5 Flash on Vertex AI (global endpoint). The
+critic can be pointed at a different model (MODEL_CRITIC) so that review is not done by
+the model that wrote the draft; any LiteLLM provider string works.
+"""
+
+from __future__ import annotations
+
+import os
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from agents import set_tracing_disabled
+from agents.extensions.models.litellm_model import LitellmModel
 
-from app.schemas import ArtifactPaths, SeasonGapAnalysisRequest
+from app.core.config import Settings
 
-
-class SpecialistSeasonInput(BaseModel):
-    season_a_label: str = Field(description="Season label in the format YYYY-season.")
-    season_b_label: str = Field(description="Season label in the format YYYY-season.")
-    page_limit: int = Field(ge=1, le=20)
-    per_page: int = Field(ge=1, le=100)
-    min_rating_total: int = Field(ge=0)
-    top_n: int = Field(ge=1, le=20, default=5)
-    output_subdir: str | None = None
+Role = Literal["orchestrator", "specialist", "critic"]
+_configured = False
 
 
-class HypothesisToolInput(BaseModel):
-    retrieval_summary: str
-    eda_summary: str
+def configure_litellm(settings: Settings) -> None:
+    global _configured
+    if _configured:
+        return
+    import litellm
+
+    litellm.suppress_debug_info = True
+    if settings.vertex_project:
+        os.environ.setdefault("VERTEXAI_PROJECT", settings.vertex_project)
+        litellm.vertex_project = settings.vertex_project
+    if settings.vertex_location:
+        os.environ.setdefault("VERTEXAI_LOCATION", settings.vertex_location)
+        litellm.vertex_location = settings.vertex_location
+    set_tracing_disabled(True)
+    _configured = True
 
 
-class AgentSeasonGapResponse(BaseModel):
-    mode: Literal["agent"] = "agent"
-    request: SeasonGapAnalysisRequest
-    orchestrator_output: str
-    critic_verdict: Literal["PASS", "REVISE", "UNKNOWN"]
-    critic_feedback: str
-    final_report: str
-    artifacts: ArtifactPaths | None = None
+def model_for(settings: Settings, role: Role) -> LitellmModel:
+    configure_litellm(settings)
+    return LitellmModel(model=settings.model_for(role))

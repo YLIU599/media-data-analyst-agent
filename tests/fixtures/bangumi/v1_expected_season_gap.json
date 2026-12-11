@@ -1,0 +1,146 @@
+{
+  "generated_from": "tag v1.0-bangumi (051c310), app.analysis.season_gap.run_season_gap_analysis",
+  "fixture": "tests/fixtures/bangumi/2025_spring_summer.json",
+  "cases": [
+    {
+      "season_a": "2025-spring",
+      "season_b": "2025-summer",
+      "min_rating_total": 30,
+      "top_n": 5,
+      "combined_n_titles": 204,
+      "cohorts": [
+        {
+          "season_label": "2025-spring",
+          "n_titles": 98,
+          "avg_score": 5.8071,
+          "avg_rating_total": 1769.0714,
+          "avg_gap": 0.0107,
+          "median_gap": -0.0269,
+          "top_positive_gap_ids": [
+            633260,
+            555159,
+            558645,
+            497110,
+            548218
+          ],
+          "top_negative_gap_ids": [
+            446296,
+            282031,
+            395493,
+            506407,
+            511264
+          ],
+          "top_positive_gaps": [
+            2.296227,
+            2.162583,
+            1.961241,
+            1.95749,
+            1.762156
+          ]
+        },
+        {
+          "season_label": "2025-summer",
+          "n_titles": 106,
+          "avg_score": 5.9368,
+          "avg_rating_total": 2079.8962,
+          "avg_gap": -0.0099,
+          "median_gap": -0.2193,
+          "top_positive_gap_ids": [
+            569138,
+            516416,
+            561266,
+            456167,
+            573786
+          ],
+          "top_negative_gap_ids": [
+            475032,
+            528147,
+            413567,
+            503450,
+            560988
+          ],
+          "top_positive_gaps": [
+            2.625544,
+            2.577237,
+            2.374316,
+            2.320526,
+            2.238302
+          ]
+        }
+      ],
+      "higher_scoring_season": "2025-summer",
+      "higher_popularity_season": "2025-summer",
+      "largest_gap_title_id": 475032
+    },
+    {
+      "season_a": "2025-spring",
+      "season_b": "2025-summer",
+      "min_rating_total": 0,
+      "top_n": 5,
+      "combined_n_titles": 204,
+      "cohorts": [
+        {
+          "season_label": "2025-spring",
+          "n_titles": 98,
+          "avg_score": 5.8071,
+          "avg_rating_total": 1769.0714,
+          "avg_gap": 0.0107,
+          "median_gap": -0.0269,
+          "top_positive_gap_ids": [
+            633260,
+            555159,
+            558645,
+            497110,
+            548218
+          ],
+          "top_negative_gap_ids": [
+            446296,
+            282031,
+            395493,
+            506407,
+            511264
+          ],
+          "top_positive_gaps": [
+            2.296227,
+            2.162583,
+            1.961241,
+            1.95749,
+            1.762156
+          ]
+        },
+        {
+          "season_label": "2025-summer",
+          "n_titles": 106,
+          "avg_score": 5.9368,
+          "avg_rating_total": 2079.8962,
+          "avg_gap": -0.0099,
+          "median_gap": -0.2193,
+          "top_positive_gap_ids": [
+            569138,
+            516416,
+            561266,
+            456167,
+            573786
+          ],
+          "top_negative_gap_ids": [
+            475032,
+            528147,
+            413567,
+            503450,
+            560988
+          ],
+          "top_positive_gaps": [
+            2.625544,
+            2.577237,
+            2.374316,
+            2.320526,
+            2.238302
+          ]
+        }
+      ],
+      "higher_scoring_season": "2025-summer",
+      "higher_popularity_season": "2025-summer",
+      "largest_gap_title_id": 475032
+    }
+  ]
+}

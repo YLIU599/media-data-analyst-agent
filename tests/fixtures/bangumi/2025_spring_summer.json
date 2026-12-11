@@ -1,0 +1,2712 @@
+{
+ "recorded_at": "2026-12-11T08:01:30.061222+00:00",
+ "endpoint": "GET /v0/subjects?type=2&sort=rank",
+ "page_limit": 4,
+ "per_page": 25,
+ "months": {
+  "2025-03": {
+   "total": 13,
+   "pages": [
+    [
+     {
+      "id": 515422,
+      "name": "映画ドラえもん のび太の絵世界物語",
+      "name_cn": "哆啦A梦：大雄的绘画奇遇记",
+      "date": "2025-03-07",
+      "rating": {
+       "score": 7.6,
+       "total": 1332
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 497110,
+      "name": "ニンジャバットマン対ヤクザリーグ",
+      "name_cn": "忍者蝙蝠侠对极道联盟",
+      "date": "2025-03-21",
+      "rating": {
+       "score": 6.9,
+       "total": 138
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 633260,
+      "name": "「きみが死ぬまで恋をしたい」パイロットフィルム",
+      "name_cn": "「与你相恋到生命尽头」样片",
+      "date": "2025-03-02",
+      "rating": {
+       "score": 6.9,
+       "total": 82
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 505488,
+      "name": "劇場版 モノノ怪 火鼠",
+      "name_cn": "剧场版 物怪 火鼠",
+      "date": "2025-03-14",
+      "rating": {
+       "score": 6.8,
+       "total": 304
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 396229,
+      "name": "OVA SK∞ エスケーエイト EXTRA PART",
+      "name_cn": "OVA 无限滑板 EXTRA PART",
+      "date": "2025-03-19",
+      "rating": {
+       "score": 6.5,
+       "total": 329
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 548218,
+      "name": "赤のキヲク",
+      "name_cn": "",
+      "date": "2025-03-27",
+      "rating": {
+       "score": 6,
+       "total": 54
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 404753,
+      "name": "鬼人幻燈抄",
+      "name_cn": "鬼人幻灯抄",
+      "date": "2025-03-31",
+      "rating": {
+       "score": 6.5,
+       "total": 1042
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 507115,
+      "name": "怪獣8号 第1期総集編",
+      "name_cn": "怪兽8号 第一季总集篇",
+      "date": "2025-03-28",
+      "rating": {
+       "score": 5.9,
+       "total": 110
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 434811,
+      "name": "超能立方 超凡篇",
+      "name_cn": "超能立方 超凡篇",
+      "date": "2025-03-21",
+      "rating": {
+       "score": 5.2,
+       "total": 80
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 514031,
+      "name": "アルドノア・ゼロ 雨の断章 -The Penultimate Truth-",
+      "name_cn": "ALDNOAH.ZERO 雨之断章 -The Penultimate Truth-",
+      "date": "2025-03-26",
+      "rating": {
+       "score": 5.6,
+       "total": 187
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 528439,
+      "name": "ツインズひなひま",
+      "name_cn": "双胞胎阳奈妃莉",
+      "date": "2025-03-29",
+      "rating": {
+       "score": 5.7,
+       "total": 786
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 443168,
+      "name": "cocoon ～ある夏の少女たちより～",
+      "name_cn": "cocoon ～来自夏日的少女～",
+      "date": "2025-03-30",
+      "rating": {
+       "score": 4.9,
+       "total": 120
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 435075,
+      "name": "画江湖之不良人柒：九幽玄天",
+      "name_cn": "画江湖之不良人第七季：九幽玄天",
+      "date": "2025-03-27",
+      "rating": {
+       "score": 5.2,
+       "total": 272
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  },
+  "2025-04": {
+   "total": 73,
+   "pages": [
+    [
+     {
+      "id": 509986,
+      "name": "アポカリプスホテル",
+      "name_cn": "末日后酒店",
+      "date": "2025-04-08",
+      "rating": {
+       "score": 8.2,
+       "total": 16752
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 531159,
+      "name": "日々は過ぎれど飯うまし",
+      "name_cn": "时光流逝，饭菜依旧美味",
+      "date": "2025-04-12",
+      "rating": {
+       "score": 7.7,
+       "total": 11832
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 509297,
+      "name": "ウマ娘 シンデレラグレイ",
+      "name_cn": "赛马娘 芦毛灰姑娘",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 7.5,
+       "total": 9291
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 513089,
+      "name": "この素晴らしい世界に祝福を！３ーBONUS STAGEー",
+      "name_cn": "为美好的世界献上祝福！第三季 ーBONUS STAGEー",
+      "date": "2025-04-25",
+      "rating": {
+       "score": 7.5,
+       "total": 4789
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 513018,
+      "name": "小市民シリーズ 第2期",
+      "name_cn": "小市民系列 第二季",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 7.3,
+       "total": 4898
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 491569,
+      "name": "忍者と殺し屋のふたりぐらし",
+      "name_cn": "忍者与杀手二人组的日常生活",
+      "date": "2025-04-10",
+      "rating": {
+       "score": 7.2,
+       "total": 6172
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 555159,
+      "name": "《崩坏：星穹铁道》二周年特别动画：「不虚此行」",
+      "name_cn": "",
+      "date": "2025-04-26",
+      "rating": {
+       "score": 7.2,
+       "total": 152
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 511207,
+      "name": "前橋ウィッチーズ",
+      "name_cn": "前桥魔女",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 7.2,
+       "total": 4214
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 363957,
+      "name": "Summer Pockets",
+      "name_cn": "夏日口袋",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 7.2,
+       "total": 8280
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 504950,
+      "name": "リコリス・リコイル Friends are thieves of time.",
+      "name_cn": "莉可丽丝：友谊是时间的窃贼",
+      "date": "2025-04-16",
+      "rating": {
+       "score": 7.1,
+       "total": 4905
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 485936,
+      "name": "mono",
+      "name_cn": "mono女孩",
+      "date": "2025-04-12",
+      "rating": {
+       "score": 7.1,
+       "total": 8303
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524123,
+      "name": "ボールパークでつかまえて！",
+      "name_cn": "阳光马达棒球场！",
+      "date": "2025-04-01",
+      "rating": {
+       "score": 7,
+       "total": 2909
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506672,
+      "name": "ウィッチウォッチ",
+      "name_cn": "魔女与使魔",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 6.9,
+       "total": 6744
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 502875,
+      "name": "黒執事 -緑の魔女編-",
+      "name_cn": "黑执事 -绿之魔女篇-",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6.7,
+       "total": 486
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 549563,
+      "name": "葬送のフリーレン ～●●の魔法～2期",
+      "name_cn": "葬送的芙莉莲 ～●●的魔法～2期",
+      "date": "2025-04-02",
+      "rating": {
+       "score": 6.6,
+       "total": 471
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 492881,
+      "name": "真･侍伝 YAIBA",
+      "name_cn": "真･武士传 剑勇传说",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6.6,
+       "total": 1407
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524801,
+      "name": "アン・シャーリー",
+      "name_cn": "安妮·雪莉",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6.6,
+       "total": 1088
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 549614,
+      "name": "遮天 第三季 崛起",
+      "name_cn": "遮天 第三季",
+      "date": "2025-04-30",
+      "rating": {
+       "score": 6.4,
+       "total": 111
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 535077,
+      "name": "牧神记 贰",
+      "name_cn": "牧神记2",
+      "date": "2025-04-20",
+      "rating": {
+       "score": 6.5,
+       "total": 252
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 558831,
+      "name": "つれづれポピパ",
+      "name_cn": "徒然POPIPA",
+      "date": "2025-04-28",
+      "rating": {
+       "score": 6.3,
+       "total": 112
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506922,
+      "name": "阿波連さんははかれない season2",
+      "name_cn": "测不准的阿波连同学 第二季",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 6.5,
+       "total": 2001
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 441940,
+      "name": "劇場版 僕とロボコ",
+      "name_cn": "剧场版 我与机器子",
+      "date": "2025-04-18",
+      "rating": {
+       "score": 6.2,
+       "total": 92
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 529143,
+      "name": "コウペンちゃん",
+      "name_cn": "正能量企鹅",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 6,
+       "total": 61
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 499169,
+      "name": "プリンセッション・オーケストラ",
+      "name_cn": "公主的管弦乐团",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 6.1,
+       "total": 352
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 504678,
+      "name": "ロックは淑女の嗜みでして",
+      "name_cn": "摇滚乃是淑女的爱好",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 6.2,
+       "total": 6286
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ],
+    [
+     {
+      "id": 518090,
+      "name": "九龍ジェネリックロマンス",
+      "name_cn": "九龙大众浪漫",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6.1,
+       "total": 4015
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 437593,
+      "name": "ざつ旅-That's Journey-",
+      "name_cn": "随兴旅-That's Journey-",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 6.1,
+       "total": 2811
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 526816,
+      "name": "機動戦士Gundam GQuuuuuuX",
+      "name_cn": "机动战士高达 GQuuuuuuX",
+      "date": "2025-04-08",
+      "rating": {
+       "score": 6.1,
+       "total": 9036
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 526567,
+      "name": "ギャグマンガ日和GO",
+      "name_cn": "搞笑漫画日和GO",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6,
+       "total": 1372
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 364844,
+      "name": "スライム倒して300年、知らないうちにレベルMAXになってました ～そのに～",
+      "name_cn": "打了300年的史莱姆，不知不觉就练到了满级 第二季",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 6,
+       "total": 2504
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 555332,
+      "name": "うまゆる ぷりてぃ～ぐれい",
+      "name_cn": "马娘摇曳 Pretty Gray",
+      "date": "2025-04-30",
+      "rating": {
+       "score": 5.8,
+       "total": 283
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 382126,
+      "name": "炎炎ノ消防隊 参ノ章",
+      "name_cn": "炎炎消防队 叁之章",
+      "date": "2025-04-04",
+      "rating": {
+       "score": 5.9,
+       "total": 1143
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 526043,
+      "name": "宇宙人ムームー",
+      "name_cn": "外星人姆姆",
+      "date": "2025-04-09",
+      "rating": {
+       "score": 5.8,
+       "total": 574
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 529078,
+      "name": "えぶりでいホスト",
+      "name_cn": "EVERYDAY HOST CLUB 男公关俱乐部的欢乐日常",
+      "date": "2025-04-04",
+      "rating": {
+       "score": 5.8,
+       "total": 664
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524365,
+      "name": "ひみつのアイプリ リング編",
+      "name_cn": "秘密的偶像公主 RING篇",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 5.2,
+       "total": 87
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 489499,
+      "name": "名探偵コナン 隻眼の残像",
+      "name_cn": "名侦探柯南 独眼的残像",
+      "date": "2025-04-18",
+      "rating": {
+       "score": 5.9,
+       "total": 1956
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 529995,
+      "name": "ヴィジランテ -僕のヒーローアカデミア ILLEGALS-",
+      "name_cn": "正义使者 -我的英雄学院之非法英雄-",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 5.7,
+       "total": 365
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 495633,
+      "name": "やたらやらしい深見くん",
+      "name_cn": "过分色气的深见君",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 5.2,
+       "total": 104
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 546257,
+      "name": "恋するワンピース",
+      "name_cn": "航海王谈恋爱",
+      "date": "2025-04-01",
+      "rating": {
+       "score": 5.3,
+       "total": 124
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 480545,
+      "name": "紫雲寺家の子供たち",
+      "name_cn": "紫云寺家的兄弟姐妹",
+      "date": "2025-04-08",
+      "rating": {
+       "score": 5.7,
+       "total": 3010
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 501702,
+      "name": "ある魔女が死ぬまで",
+      "name_cn": "直至魔女消逝",
+      "date": "2025-04-01",
+      "rating": {
+       "score": 5.7,
+       "total": 2856
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 544082,
+      "name": "おいでよ魔法少女村（不法占拠）",
+      "name_cn": "来啊魔法少女村（非法占据）",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 4.7,
+       "total": 64
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 549658,
+      "name": "7FATES: CHAKHO",
+      "name_cn": "",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 5.2,
+       "total": 119
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 541942,
+      "name": "たまらないのは恋なのか",
+      "name_cn": "无法抑制之情是否唤作爱",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 5.2,
+       "total": 130
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 405212,
+      "name": "凸变英雄X",
+      "name_cn": "",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 5.7,
+       "total": 1396
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 549657,
+      "name": "The Star Seekers 星を追う少年たち",
+      "name_cn": "",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 4.4,
+       "total": 56
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506258,
+      "name": "片田舎のおっさん、剣聖になる",
+      "name_cn": "乡下大叔成为剑圣",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 5.6,
+       "total": 2899
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 520645,
+      "name": "俺は星間国家の悪徳領主!",
+      "name_cn": "我是星际国家的恶德领主！",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 5.5,
+       "total": 1544
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 516227,
+      "name": "中禅寺先生物怪講義録 先生が謎を解いてしまうから。",
+      "name_cn": "中禅寺老师的灵怪讲义实录 老师会把谜题全都解开的。",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 5.4,
+       "total": 586
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 501626,
+      "name": "WIND BREAKER Season 2",
+      "name_cn": "防风少年 第二季",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 5.4,
+       "total": 790
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ],
+    [
+     {
+      "id": 409682,
+      "name": "#コンパス2.0 戦闘摂理解析システム",
+      "name_cn": "#COMPASS2.0 战斗天赋解析系统",
+      "date": "2025-04-07",
+      "rating": {
+       "score": 4.8,
+       "total": 111
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 520672,
+      "name": "完璧すぎて可愛げがないと婚約破棄された聖女は隣国に売られる",
+      "name_cn": "圣女因太过完美不够可爱而被废除婚约并卖到邻国",
+      "date": "2025-04-09",
+      "rating": {
+       "score": 5.4,
+       "total": 1510
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 525642,
+      "name": "謎解きはディナーのあとで",
+      "name_cn": "推理要在晚餐后",
+      "date": "2025-04-04",
+      "rating": {
+       "score": 5.3,
+       "total": 881
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 488460,
+      "name": "神統記（テオゴニア）",
+      "name_cn": "神统记",
+      "date": "2025-04-11",
+      "rating": {
+       "score": 5.1,
+       "total": 334
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 493813,
+      "name": "かくして! マキナさん!!",
+      "name_cn": "快藏起来！玛琪娜同学!!",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 5.3,
+       "total": 1491
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 512817,
+      "name": "ばいばい、アース 第2シーズン",
+      "name_cn": "再见，地球 第二季",
+      "date": "2025-04-04",
+      "rating": {
+       "score": 4.4,
+       "total": 100
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 484402,
+      "name": "一瞬で治療していたのに役立たずと追放された天才治癒師、闇ヒーラーとして楽しく生きる",
+      "name_cn": "瞬间治疗却被视为无用而被流放的天才治疗师，以暗黑治疗师的身份幸福地生活着",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 5.2,
+       "total": 1548
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 501919,
+      "name": "戦隊大失格 2nd season",
+      "name_cn": "战队大失格 第二季",
+      "date": "2025-04-13",
+      "rating": {
+       "score": 5.1,
+       "total": 861
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 441888,
+      "name": "華Doll*-Reinterpretation of Flowering-",
+      "name_cn": "华Doll-Reinterpretation of Flowering-",
+      "date": "2025-04-09",
+      "rating": {
+       "score": 3.7,
+       "total": 63
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 520284,
+      "name": "勘違いの工房主～英雄パーティの元雑用係が、実は戦闘以外がSSSランクだったというよくある話～",
+      "name_cn": "干杂活我乃最强～关于原英雄队伍的杂役人员，实际上除了战斗能力外全是SSS的故事～",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 4.9,
+       "total": 1095
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 395493,
+      "name": "男女の友情は成立する？（いや、しないっ!!）",
+      "name_cn": "男女之间的友情存在吗？（不，不存在!!）",
+      "date": "2025-04-04",
+      "rating": {
+       "score": 4.9,
+       "total": 3895
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 502036,
+      "name": "クラシック★スターズ",
+      "name_cn": "古典乐★之星",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 4.5,
+       "total": 228
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 445826,
+      "name": "ユア・フォルマ",
+      "name_cn": "记忆缝线",
+      "date": "2025-04-02",
+      "rating": {
+       "score": 4.8,
+       "total": 1278
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 442128,
+      "name": "未ル わたしのみらい",
+      "name_cn": "MIRU 我们的未来",
+      "date": "2025-04-02",
+      "rating": {
+       "score": 3.7,
+       "total": 105
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 499140,
+      "name": "GUILTY GEAR STRIVE: DUAL RULERS",
+      "name_cn": "罪恶装备 奋战: 两位裁决者",
+      "date": "2025-04-05",
+      "rating": {
+       "score": 4.3,
+       "total": 249
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 446296,
+      "name": "LAZARUS",
+      "name_cn": "拉撒路",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 4.7,
+       "total": 4942
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 514997,
+      "name": "ゴリラの神から加護された令嬢は王立騎士団で可愛がられる",
+      "name_cn": "受到猩猩之神庇护的大小姐在皇家骑士团受到宠爱",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 4.4,
+       "total": 443
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 529751,
+      "name": "Yu-Gi-Oh! CARD GAME THE CHRONICLES",
+      "name_cn": "游戏王卡片游戏 故事编年史",
+      "date": "2025-04-21",
+      "rating": {
+       "score": 4.1,
+       "total": 212
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506407,
+      "name": "履いてください、鷹峰さん",
+      "name_cn": "拜托请穿上，鹰峰同学",
+      "date": "2025-04-02",
+      "rating": {
+       "score": 4.5,
+       "total": 1834
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 520559,
+      "name": "最強の王様、二度目の人生は何をする？",
+      "name_cn": "最强王者的第二人生",
+      "date": "2025-04-02",
+      "rating": {
+       "score": 4.4,
+       "total": 1043
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 386728,
+      "name": "ムーンライズ",
+      "name_cn": "月出之战",
+      "date": "2025-04-10",
+      "rating": {
+       "score": 4,
+       "total": 359
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 511264,
+      "name": "ちょっとだけ愛が重いダークエルフが異世界から追いかけてきた",
+      "name_cn": "爱有些沉重的黑暗精灵从异世界追过来了",
+      "date": "2025-04-06",
+      "rating": {
+       "score": 4.2,
+       "total": 859
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 282031,
+      "name": "DEVIL MAY CRY",
+      "name_cn": "鬼泣",
+      "date": "2025-04-03",
+      "rating": {
+       "score": 2.8,
+       "total": 279
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  },
+  "2025-05": {
+   "total": 12,
+   "pages": [
+    [
+     {
+      "id": 451756,
+      "name": "Rick and Morty Season 8",
+      "name_cn": "瑞克和莫蒂 第八季",
+      "date": "2025-05-25",
+      "rating": {
+       "score": 7.1,
+       "total": 750
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 509599,
+      "name": "呪術廻戦 懐玉・玉折 総集編",
+      "name_cn": "咒术回战 怀玉·玉折 总集篇",
+      "date": "2025-05-30",
+      "rating": {
+       "score": 7,
+       "total": 382
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 336268,
+      "name": "灵笼 第二季",
+      "name_cn": "灵笼 第二季",
+      "date": "2025-05-23",
+      "rating": {
+       "score": 7,
+       "total": 1081
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 521593,
+      "name": "U探泰拉",
+      "name_cn": "",
+      "date": "2025-05-16",
+      "rating": {
+       "score": 6.7,
+       "total": 460
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 558645,
+      "name": "星街すいせい(official) MUSIC VIDEO",
+      "name_cn": "",
+      "date": "2025-05-19",
+      "rating": {
+       "score": 6.4,
+       "total": 69
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 559758,
+      "name": "浮生一戏",
+      "name_cn": "浮生一戏",
+      "date": "2025-05-20",
+      "rating": {
+       "score": 6.4,
+       "total": 155
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 244931,
+      "name": "プリンセス・プリンシパル Crown Handler 第4章",
+      "name_cn": "Princess Principal Crown Handler 第4章",
+      "date": "2025-05-23",
+      "rating": {
+       "score": 6.4,
+       "total": 341
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 540411,
+      "name": "無名の人生",
+      "name_cn": "无名的人生",
+      "date": "2025-05-16",
+      "rating": {
+       "score": 5.7,
+       "total": 60
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 440173,
+      "name": "鲲吞天下之掌门归来",
+      "name_cn": "鲲吞天下之掌门归来",
+      "date": "2025-05-01",
+      "rating": {
+       "score": 5.7,
+       "total": 235
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 445679,
+      "name": "时间之子",
+      "name_cn": "时间之子",
+      "date": "2025-05-30",
+      "rating": {
+       "score": 5.2,
+       "total": 102
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 507533,
+      "name": "仙逆剧场版 神临之战",
+      "name_cn": "",
+      "date": "2025-05-30",
+      "rating": {
+       "score": 5.3,
+       "total": 136
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 395855,
+      "name": "Love, Death & Robots Volume 4",
+      "name_cn": "爱、死亡 & 机器人 第四季",
+      "date": "2025-05-15",
+      "rating": {
+       "score": 4.8,
+       "total": 594
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  },
+  "2025-06": {
+   "total": 13,
+   "pages": [
+    [
+     {
+      "id": 561266,
+      "name": "Amélie et la métaphysique des tubes",
+      "name_cn": "你好，爱美丽",
+      "date": "2025-06-25",
+      "rating": {
+       "score": 7.3,
+       "total": 126
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 516416,
+      "name": "师兄啊师兄 年番2",
+      "name_cn": "",
+      "date": "2025-06-05",
+      "rating": {
+       "score": 7,
+       "total": 61
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506325,
+      "name": "诛仙 第三季",
+      "name_cn": "",
+      "date": "2025-06-12",
+      "rating": {
+       "score": 6.7,
+       "total": 138
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 527620,
+      "name": "タコピーの原罪",
+      "name_cn": "章鱼哔的原罪",
+      "date": "2025-06-28",
+      "rating": {
+       "score": 6.8,
+       "total": 11141
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 491586,
+      "name": "神国之上",
+      "name_cn": "神国之上",
+      "date": "2025-06-14",
+      "rating": {
+       "score": 6.7,
+       "total": 140
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 345824,
+      "name": "诡秘之主 小丑篇",
+      "name_cn": "诡秘之主 小丑篇",
+      "date": "2025-06-28",
+      "rating": {
+       "score": 6.7,
+       "total": 696
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 513352,
+      "name": "ヴァージン・パンク Clockwork Girl",
+      "name_cn": "处女朋克：发条女孩",
+      "date": "2025-06-27",
+      "rating": {
+       "score": 6.7,
+       "total": 2036
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 514353,
+      "name": "小林さんちのメイドラゴン さみしがりやの竜",
+      "name_cn": "小林家的龙女仆 怕寂寞的龙",
+      "date": "2025-06-27",
+      "rating": {
+       "score": 6.6,
+       "total": 3772
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 516413,
+      "name": "沧元图 元初山番外篇",
+      "name_cn": "沧元图 元初山番外篇",
+      "date": "2025-06-20",
+      "rating": {
+       "score": 6.4,
+       "total": 124
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 555830,
+      "name": "LUPIN THE IIIRD 銭形と2人のルパン",
+      "name_cn": "鲁邦三世 钱形与两个鲁邦",
+      "date": "2025-06-20",
+      "rating": {
+       "score": 6.2,
+       "total": 113
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 441165,
+      "name": "Elio",
+      "name_cn": "地球特派员",
+      "date": "2025-06-20",
+      "rating": {
+       "score": 5.4,
+       "total": 58
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 526159,
+      "name": "LUPIN THE IIIRD THE MOVIE 不死身の血族",
+      "name_cn": "电影 鲁邦三世 不死身的血族",
+      "date": "2025-06-27",
+      "rating": {
+       "score": 5.5,
+       "total": 122
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 560190,
+      "name": "K-Pop Demon Hunters",
+      "name_cn": "K-Pop 猎魔女团",
+      "date": "2025-06-20",
+      "rating": {
+       "score": 5.5,
+       "total": 255
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  },
+  "2025-07": {
+   "total": 81,
+   "pages": [
+    [
+     {
+      "id": 512190,
+      "name": "瑠璃の宝石",
+      "name_cn": "琉璃的宝石",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 8.1,
+       "total": 9677
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 484623,
+      "name": "よふかしのうた Season 2",
+      "name_cn": "彻夜之歌 第二季",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 7.7,
+       "total": 6236
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 442114,
+      "name": "罗小黑战记2",
+      "name_cn": "罗小黑战记2",
+      "date": "2025-07-18",
+      "rating": {
+       "score": 7.7,
+       "total": 3606
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 398951,
+      "name": "その着せ替え人形は恋をする Season 2",
+      "name_cn": "更衣人偶坠入爱河 第二季",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 7.6,
+       "total": 9670
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 508003,
+      "name": "Dr.STONE SCIENCE FUTURE 第2クール",
+      "name_cn": "石纪元 科学与未来 第2部分",
+      "date": "2025-07-10",
+      "rating": {
+       "score": 7.6,
+       "total": 3047
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 545328,
+      "name": "銀河特急 ミルキー☆サブウェイ",
+      "name_cn": "银河特急 银河☆地铁",
+      "date": "2025-07-03",
+      "rating": {
+       "score": 7.5,
+       "total": 4544
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 514358,
+      "name": "CITY THE ANIMATION",
+      "name_cn": "小城日常",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 7.5,
+       "total": 8759
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 390555,
+      "name": "New PANTY & STOCKING with GARTERBELT",
+      "name_cn": "新 吊带袜天使",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 7.5,
+       "total": 7231
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 528438,
+      "name": "フードコートで、また明日。",
+      "name_cn": "明天，美食广场见。",
+      "date": "2025-07-07",
+      "rating": {
+       "score": 7.5,
+       "total": 7155
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524707,
+      "name": "わたしが恋人になれるわけないじゃん、ムリムリ！（※ムリじゃなかった!?）",
+      "name_cn": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "date": "2025-07-07",
+      "rating": {
+       "score": 7.4,
+       "total": 12284
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 501958,
+      "name": "劇場版 鬼滅の刃 無限城編 第一章 猗窩座再来",
+      "name_cn": "剧场版 鬼灭之刃 无限城篇 第一章 猗窝座再袭",
+      "date": "2025-07-18",
+      "rating": {
+       "score": 7.4,
+       "total": 7594
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 530115,
+      "name": "ぷにるはかわいいスライム 第2期",
+      "name_cn": "噗妮露是可爱史莱姆 第二季",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 7.4,
+       "total": 2473
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 515880,
+      "name": "ぐらんぶる Season 2",
+      "name_cn": "碧蓝之海 第二季",
+      "date": "2025-07-07",
+      "rating": {
+       "score": 7.3,
+       "total": 9831
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 529431,
+      "name": "ダンダダン 第2期",
+      "name_cn": "胆大党 第二季",
+      "date": "2025-07-03",
+      "rating": {
+       "score": 7.3,
+       "total": 9462
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 569138,
+      "name": "ちいかわ 第2期",
+      "name_cn": "吉伊卡哇 第2期",
+      "date": "2025-07-15",
+      "rating": {
+       "score": 7.1,
+       "total": 65
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 573786,
+      "name": "あの日、プロデュースしてくれたあなたへ",
+      "name_cn": "致那一天开始培育我的你",
+      "date": "2025-07-25",
+      "rating": {
+       "score": 7.1,
+       "total": 118
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 532378,
+      "name": "My Melody & Kuromi",
+      "name_cn": "美乐蒂&酷洛米",
+      "date": "2025-07-24",
+      "rating": {
+       "score": 6.9,
+       "total": 93
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 502142,
+      "name": "クレバテス-魔獣の王と赤子と屍の勇者-",
+      "name_cn": "Clevatess-魔兽之王与婴儿与尸之勇者-",
+      "date": "2025-07-02",
+      "rating": {
+       "score": 6.9,
+       "total": 4185
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 513345,
+      "name": "薫る花は凛と咲く",
+      "name_cn": "薰香花朵凛然绽放",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 6.9,
+       "total": 6588
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 509062,
+      "name": "雨と君と",
+      "name_cn": "和雨和你",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 6.9,
+       "total": 1771
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 573465,
+      "name": "新機動戦記ガンダムW -Operation 30th-",
+      "name_cn": "新机动战记高达W -Operation 30th-",
+      "date": "2025-07-25",
+      "rating": {
+       "score": 6.8,
+       "total": 137
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 448677,
+      "name": "非人哉 第三季",
+      "name_cn": "",
+      "date": "2025-07-22",
+      "rating": {
+       "score": 6.8,
+       "total": 128
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 467930,
+      "name": "青春ブタ野郎はサンタクロースの夢を見ない",
+      "name_cn": "青春猪头少年不会梦到圣诞服女郎",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 6.9,
+       "total": 5087
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 405233,
+      "name": "新·异常生物见闻录：序",
+      "name_cn": "",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 6.7,
+       "total": 92
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 496086,
+      "name": "光が死んだ夏",
+      "name_cn": "光死去的夏天",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 6.8,
+       "total": 3693
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ],
+    [
+     {
+      "id": 501614,
+      "name": "ばっどがーる",
+      "name_cn": "不良少女",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 6.7,
+       "total": 3820
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 569579,
+      "name": "鬼滅の刃 柱稽古編 特別編集版",
+      "name_cn": "鬼灭之刃 柱训练篇 特別编集版",
+      "date": "2025-07-16",
+      "rating": {
+       "score": 6.7,
+       "total": 519
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 519956,
+      "name": "カラオケ行こ！",
+      "name_cn": "去唱卡拉OK吧！",
+      "date": "2025-07-24",
+      "rating": {
+       "score": 6.7,
+       "total": 552
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 477825,
+      "name": "ぬきたし THE ANIMATION",
+      "name_cn": "拔作岛",
+      "date": "2025-07-18",
+      "rating": {
+       "score": 6.7,
+       "total": 10250
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 509216,
+      "name": "まったく最近の探偵ときたら",
+      "name_cn": "最近的侦探真没用",
+      "date": "2025-07-01",
+      "rating": {
+       "score": 6.6,
+       "total": 3007
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 506677,
+      "name": "サイレント・ウィッチ 沈黙の魔女の隠しごと",
+      "name_cn": "Silent Witch 沉默魔女的秘密",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 6.6,
+       "total": 7533
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 502272,
+      "name": "帝乃三姉妹は案外、チョロい。",
+      "name_cn": "帝乃三姐妹原来很好搞定。",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 6.6,
+       "total": 2002
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524289,
+      "name": "出禁のモグラ",
+      "name_cn": "禁止出入的鼹鼠",
+      "date": "2025-07-07",
+      "rating": {
+       "score": 6.6,
+       "total": 763
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 548940,
+      "name": "地縛少年花子くん２ 第2クール",
+      "name_cn": "地缚少年花子君 第二季 第2部分",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 6.5,
+       "total": 732
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 424656,
+      "name": "聊斋：兰若寺",
+      "name_cn": "聊斋：兰若寺",
+      "date": "2025-07-12",
+      "rating": {
+       "score": 6.3,
+       "total": 189
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 492199,
+      "name": "アークナイツ【焔燼曙明/RISE FROM EMBER】",
+      "name_cn": "明日方舟：焰烬曙明",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 6.4,
+       "total": 937
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 499656,
+      "name": "転生したら第七王子だったので、気ままに魔術を極めます 第2期",
+      "name_cn": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 6.4,
+       "total": 2682
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 516423,
+      "name": "云深不知梦",
+      "name_cn": "云深不知梦",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 5.9,
+       "total": 71
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 510256,
+      "name": "ゲーセン少女と異文化交流",
+      "name_cn": "与游戏中心的少女异文化交流的故事",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 6.3,
+       "total": 4222
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 498947,
+      "name": "ガチアクタ",
+      "name_cn": "咔嗒咔嗒",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 6.2,
+       "total": 1770
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524005,
+      "name": "SAKAMOTO DAYS 第2クール",
+      "name_cn": "坂本日常 第2部分",
+      "date": "2025-07-14",
+      "rating": {
+       "score": 6.1,
+       "total": 1850
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 497881,
+      "name": "おそ松さん 第4期",
+      "name_cn": "阿松 第四季",
+      "date": "2025-07-08",
+      "rating": {
+       "score": 5.4,
+       "total": 143
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 441670,
+      "name": "うたごえはミルフィーユ",
+      "name_cn": "歌声是千层派",
+      "date": "2025-07-17",
+      "rating": {
+       "score": 5.7,
+       "total": 995
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 536363,
+      "name": "気絶勇者と暗殺姫",
+      "name_cn": "气绝勇者与暗杀公主",
+      "date": "2025-07-12",
+      "rating": {
+       "score": 5.7,
+       "total": 1255
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 531344,
+      "name": "ふたりソロキャンプ",
+      "name_cn": "双人单身露营",
+      "date": "2025-07-10",
+      "rating": {
+       "score": 5.6,
+       "total": 528
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 406857,
+      "name": "ブスに花束を。",
+      "name_cn": "为丑女献上花束。",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 5.4,
+       "total": 520
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 501844,
+      "name": "怪獣8号 第2期",
+      "name_cn": "怪兽8号 第二季",
+      "date": "2025-07-19",
+      "rating": {
+       "score": 5.5,
+       "total": 2138
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 528831,
+      "name": "追放者食堂へようこそ！",
+      "name_cn": "欢迎光临流放者食堂！",
+      "date": "2025-07-03",
+      "rating": {
+       "score": 5.5,
+       "total": 1477
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 404909,
+      "name": "強くてニューサーガ",
+      "name_cn": "强者的新传说",
+      "date": "2025-07-02",
+      "rating": {
+       "score": 5.4,
+       "total": 1085
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 459616,
+      "name": "公女殿下の家庭教師",
+      "name_cn": "公爵千金的家庭教师",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 5.5,
+       "total": 1945
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ],
+    [
+     {
+      "id": 504524,
+      "name": "地獄先生ぬ～べ～",
+      "name_cn": "地狱老师",
+      "date": "2025-07-02",
+      "rating": {
+       "score": 5.3,
+       "total": 359
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 507122,
+      "name": "怪獣8号 保科の休日",
+      "name_cn": "怪兽8号 保科的假期",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 5.4,
+       "total": 611
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 562793,
+      "name": "闇芝居 十五期",
+      "name_cn": "暗芝居 第十五季",
+      "date": "2025-07-13",
+      "rating": {
+       "score": 4.4,
+       "total": 72
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 497923,
+      "name": "リヴァイアサン",
+      "name_cn": "利维坦号战记",
+      "date": "2025-07-10",
+      "rating": {
+       "score": 4.7,
+       "total": 118
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 524593,
+      "name": "ブサメンガチファイター",
+      "name_cn": "肥宅勇者",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 5.3,
+       "total": 1696
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 505782,
+      "name": "ずたぼろ令嬢は姉の元婚約者に溺愛される",
+      "name_cn": "衣衫褴褛的大小姐受到姐姐前未婚夫的宠爱",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 5.1,
+       "total": 308
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 523426,
+      "name": "ホテル・インヒューマンズ",
+      "name_cn": "杀手旅店",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 5.1,
+       "total": 446
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 476542,
+      "name": "盾の勇者の成り上がり Season 4",
+      "name_cn": "盾之勇者成名录 第四季",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 5.2,
+       "total": 1078
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 455617,
+      "name": "自動販売機に生まれ変わった俺は迷宮を彷徨う 2nd season",
+      "name_cn": "转生成自动贩卖机的我今天也在迷宫徘徊 第二季",
+      "date": "2025-07-02",
+      "rating": {
+       "score": 5.2,
+       "total": 644
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 541945,
+      "name": "陰陽廻天 Re:バース",
+      "name_cn": "阴阳回天 Re:Birth",
+      "date": "2025-07-02",
+      "rating": {
+       "score": 5.1,
+       "total": 832
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 500825,
+      "name": "異世界黙示録マイノグーラ ～破滅の文明で始める世界征服～",
+      "name_cn": "异世界默示录米诺戈拉 ～从灭亡的文明开始的世界征服～",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 5.2,
+       "total": 1415
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 408467,
+      "name": "BULLET/BULLET",
+      "name_cn": "弹速狂飙",
+      "date": "2025-07-16",
+      "rating": {
+       "score": 4.8,
+       "total": 250
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 567520,
+      "name": "【无职转生同人动画】血契之约",
+      "name_cn": "",
+      "date": "2025-07-01",
+      "rating": {
+       "score": 4.7,
+       "total": 193
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 568230,
+      "name": "彼女がセパレートをまとう理由",
+      "name_cn": "女友穿上两截式的原因",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 4.6,
+       "total": 165
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 505303,
+      "name": "カッコウの許嫁 Season 2",
+      "name_cn": "杜鹃的婚约 第二季",
+      "date": "2025-07-08",
+      "rating": {
+       "score": 5,
+       "total": 671
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 532403,
+      "name": "水属性の魔法使い",
+      "name_cn": "水属性的魔法师",
+      "date": "2025-07-03",
+      "rating": {
+       "score": 5,
+       "total": 1988
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 481745,
+      "name": "ニャイト・オブ・ザ・リビングキャット",
+      "name_cn": "活死喵之夜",
+      "date": "2025-07-07",
+      "rating": {
+       "score": 4.7,
+       "total": 481
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 537894,
+      "name": "人妻の唇は缶チューハイの味がして",
+      "name_cn": "人妻之唇烧酒之味",
+      "date": "2025-07-01",
+      "rating": {
+       "score": 4.7,
+       "total": 562
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 493546,
+      "name": "桃源暗鬼",
+      "name_cn": "桃源暗鬼",
+      "date": "2025-07-11",
+      "rating": {
+       "score": 4.6,
+       "total": 434
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 531945,
+      "name": "フェルマーの料理",
+      "name_cn": "费马的料理",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 4.7,
+       "total": 674
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 515418,
+      "name": "傷だらけ聖女より報復をこめて",
+      "name_cn": "黑化吧！圣女大人",
+      "date": "2025-07-09",
+      "rating": {
+       "score": 4.2,
+       "total": 187
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 455454,
+      "name": "渡くんの××が崩壊寸前",
+      "name_cn": "渡君的XX即将崩坏",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 4.6,
+       "total": 773
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 408897,
+      "name": "龙族Ⅱ 悼亡者之瞳",
+      "name_cn": "",
+      "date": "2025-07-18",
+      "rating": {
+       "score": 4.3,
+       "total": 316
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 496973,
+      "name": "9-nine- Ruler's Crown",
+      "name_cn": "9-nine- 支配者的王冠",
+      "date": "2025-07-05",
+      "rating": {
+       "score": 4.4,
+       "total": 1554
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 504054,
+      "name": "白豚貴族ですが前世の記憶が生えたのでひよこな弟育てます",
+      "name_cn": "虽然我是白豚贵族，但因为我有前世的记忆，所以我在养育弱小的弟弟",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 3.7,
+       "total": 230
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ],
+    [
+     {
+      "id": 505793,
+      "name": "勇者パーティーを追放された白魔導師、Sランク冒険者に拾われる ～この白魔導師が規格外すぎる～",
+      "name_cn": "被驱逐出勇者队伍的白魔导师， 被S级冒险者捡到 ～这个白魔导师超规格～",
+      "date": "2025-07-10",
+      "rating": {
+       "score": 4.1,
+       "total": 1020
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 413567,
+      "name": "Turkey!",
+      "name_cn": "保龄球少女！",
+      "date": "2025-07-08",
+      "rating": {
+       "score": 4.2,
+       "total": 2264
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 503450,
+      "name": "彼女、お借りします 第4期",
+      "name_cn": "租借女友 第四季",
+      "date": "2025-07-04",
+      "rating": {
+       "score": 3.9,
+       "total": 1120
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 560988,
+      "name": "デキちゃうまで婚",
+      "name_cn": "做到怀孕为止的婚姻",
+      "date": "2025-07-06",
+      "rating": {
+       "score": 2.9,
+       "total": 233
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 528147,
+      "name": "ネクロノミ子のコズミックホラーショウ",
+      "name_cn": "涅库罗诺美子的宇宙恐怖秀",
+      "date": "2025-07-01",
+      "rating": {
+       "score": 3.3,
+       "total": 978
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 475032,
+      "name": "神椿市建設中。",
+      "name_cn": "神椿市建设中。",
+      "date": "2025-07-03",
+      "rating": {
+       "score": 3,
+       "total": 1361
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  },
+  "2025-08": {
+   "total": 12,
+   "pages": [
+    [
+     {
+      "id": 440095,
+      "name": "浪浪山小妖怪",
+      "name_cn": "浪浪山小妖怪",
+      "date": "2025-08-02",
+      "rating": {
+       "score": 7.1,
+       "total": 2234
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 456167,
+      "name": "百妖谱·洛阳篇",
+      "name_cn": "",
+      "date": "2025-08-08",
+      "rating": {
+       "score": 7.1,
+       "total": 104
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 487185,
+      "name": "The Bad Guys 2",
+      "name_cn": "坏蛋联盟2",
+      "date": "2025-08-01",
+      "rating": {
+       "score": 6.9,
+       "total": 196
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 565472,
+      "name": "Fate/Grand Order 藤丸立香はわからない Season3",
+      "name_cn": "Fate/Grand Order 藤丸立香想不明白 第3季",
+      "date": "2025-08-02",
+      "rating": {
+       "score": 6.7,
+       "total": 194
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 575899,
+      "name": "「Fate/Grand Order」10th Anniversary Movie",
+      "name_cn": "「Fate/Grand Order」十周年纪念映像",
+      "date": "2025-08-03",
+      "rating": {
+       "score": 6.3,
+       "total": 107
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 519958,
+      "name": "夢中さ、きみに。",
+      "name_cn": "为你着迷",
+      "date": "2025-08-21",
+      "rating": {
+       "score": 6.4,
+       "total": 255
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 533246,
+      "name": "ChaO",
+      "name_cn": "ChaO，我代表人类跟人鱼结婚了",
+      "date": "2025-08-15",
+      "rating": {
+       "score": 5.6,
+       "total": 154
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 528635,
+      "name": "クレヨンしんちゃん 超華麗！灼熱のカスカベダンサーズ",
+      "name_cn": "蜡笔小新：灼热的春日部舞者们",
+      "date": "2025-08-08",
+      "rating": {
+       "score": 5.4,
+       "total": 133
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 568136,
+      "name": "Bâan -大人の彊界-",
+      "name_cn": "Bâan -大人的彊界-",
+      "date": "2025-08-24",
+      "rating": {
+       "score": 5.6,
+       "total": 277
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 533335,
+      "name": "不思議の国でアリスと -Dive in Wonderland-",
+      "name_cn": "与爱丽丝梦游仙境 -Dive in Wonderland-",
+      "date": "2025-08-29",
+      "rating": {
+       "score": 5.6,
+       "total": 301
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 562145,
+      "name": "斗破苍穹 年番4",
+      "name_cn": "",
+      "date": "2025-08-03",
+      "rating": {
+       "score": 4.9,
+       "total": 131
+      },
+      "collection": {
+       "total": null
+      }
+     },
+     {
+      "id": 535627,
+      "name": "非人哉：限时玩家",
+      "name_cn": "",
+      "date": "2025-08-16",
+      "rating": {
+       "score": 2.5,
+       "total": 57
+      },
+      "collection": {
+       "total": null
+      }
+     }
+    ]
+   ]
+  }
+ }
+}
