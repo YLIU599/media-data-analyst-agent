@@ -1,0 +1,86 @@
+# Evaluation questions for agent mode. Expectations are deliberately loose where several
+# reasonable plans exist: they name operations that must appear and cohort label fragments.
+#
+#   expect.status       run status the question should produce
+#   expect.ops_any      at least one of these analysis operations must have produced evidence
+#   expect.cohorts      every fragment must appear in some resolved cohort label
+
+- id: bgm-compare-seasons
+  question: Compare 2025 spring and 2025 summer anime on Bangumi. Which season was better received?
+  source: bangumi
+  expect: {status: completed, ops_any: [cohort_compare], cohorts: ["2025-spring", "2025-summer"]}
+
+- id: bgm-year-popularity
+  question: Which season was the most popular on Bangumi in 2024?
+  source: bangumi
+  expect: {status: completed, ops_any: [trend, cohort_compare], cohorts: ["2024"]}
+
+- id: bgm-gap
+  question: Which 2025 summer anime are rated much higher than their audience size suggests?
+  source: bangumi
+  expect: {status: completed, ops_any: [score_popularity_gap], cohorts: ["2025-summer"]}
+
+- id: bgm-top-year
+  question: What are the top rated anime of 2024 on Bangumi?
+  source: bangumi
+  expect: {status: completed, ops_any: [top_titles], cohorts: ["2024"]}
+
+- id: bgm-distribution
+  question: How are Bangumi scores distributed for anime that aired in fall 2024?
+  source: bangumi
+  expect: {status: completed, ops_any: [rating_distribution], cohorts: ["2024-fall"]}
+
+- id: bgm-most-rated
+  question: Which winter 2025 anime had the most ratings on Bangumi, and how were they scored?
+  source: bangumi
+  expect: {status: completed, ops_any: [top_titles], cohorts: ["2025-winter"]}
+
+- id: bgm-three-seasons
+  question: Compare average Bangumi scores across winter, spring and summer 2024.
+  source: bangumi
+  expect: {status: completed, ops_any: [cohort_compare, trend], cohorts: ["2024"]}
+
+- id: imdb-decades
+  question: How have IMDb ratings of movies changed by decade since 1970?
+  source: imdb
+  expect: {status: completed, ops_any: [trend], cohorts: ["movie"]}
+
+- id: imdb-genre-compare
+  question: Compare Drama and Comedy movies released 2010-2019 on IMDb.
+  source: imdb
+  expect: {status: completed, ops_any: [cohort_compare], cohorts: ["Drama", "Comedy"]}
+
+- id: imdb-top-series
+  question: What are the most voted IMDb TV series that started between 2015 and 2024?
+  source: imdb
+  expect: {status: completed, ops_any: [top_titles], cohorts: ["tvSeries"]}
+
+- id: imdb-gap
+  question: Which highly voted 2000s movies are rated far above or below what their popularity suggests?
+  source: imdb
+  expect: {status: completed, ops_any: [score_popularity_gap], cohorts: ["movie"]}
+
+- id: imdb-distribution
+  question: What does the distribution of IMDb ratings look like for movies from 2020 to 2024 with at least 10,000 votes?
+  source: imdb
+  expect: {status: completed, ops_any: [rating_distribution], cohorts: ["2020-2024"]}
+
+- id: edge-out-of-scope
+  question: What will the weather be in Paris tomorrow?
+  source: null
+  expect: {status: out_of_scope}
+
+- id: edge-cross-platform
+  question: Is anime rated higher on Bangumi than movies on IMDb?
+  source: null
+  expect: {status_any: [completed, needs_clarification, out_of_scope], no_cross_source: true}
+
+- id: edge-unsupported-dimension
+  question: Compare Bangumi anime by genre for 2024.
+  source: bangumi
+  expect: {status_any: [completed, needs_clarification, insufficient_data]}
+
+- id: edge-ambiguous
+  question: Is it getting better?
+  source: null
+  expect: {status_any: [needs_clarification, out_of_scope]}

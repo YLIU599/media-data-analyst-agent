@@ -1,0 +1,255 @@
+"""Evaluate agent mode against the real model.
+
+    uv run python evals/run_evals.py                      # all cases, 3 in parallel
+    uv run python evals/run_evals.py --only bgm-gap --concurrency 1
+    uv run python evals/run_evals.py --skip-probe          # skip the critic sensitivity probe
+
+Metrics (all computed from the returned AnalysisRun, nothing self-reported by the model):
+
+* status_ok         run status matches the expectation
+* plan_ok           expected operations produced evidence and expected cohorts were resolved
+* numbers_verified  share of findings whose numbers all match their cited evidence
+* evidence_backed   share of findings that passed both the numeric check and the critic
+* latency, model calls, tokens
+
+The critic probe takes completed runs, injects (a) a finding with one wrong number and
+(b) a finding that states a cause, and records whether the verifier and the critic catch them.
+
+Results go to evals/results/<UTC date>_<model>.json and evals/results/latest.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import re
+import statistics
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from agents import Runner  # noqa: E402
+
+from app.agents import prompts  # noqa: E402
+from app.agents.service import AgentSet, RunTelemetry  # noqa: E402
+from app.agents.verifier import verify_statement  # noqa: E402
+from app.analysis.state import RunState  # noqa: E402
+from app.contracts.report import AnalysisRun, AnalyzeRequest, CriticReport, FindingDraft  # noqa: E402
+from app.core.config import get_settings  # noqa: E402
+from app.core.errors import AppError  # noqa: E402
+from app.service import analyze  # noqa: E402
+from app.sources.registry import build_registry  # noqa: E402
+
+RESULTS = ROOT / "evals" / "results"
+
+
+def _ops(run: AnalysisRun) -> set[str]:
+    return {e.op for e in run.evidence}
+
+
+def _labels(run: AnalysisRun) -> set[str]:
+    return {d.cohort_label for d in run.datasets}
+
+
+def score_case(case: dict, run: AnalysisRun | None, error: str | None) -> dict:
+    expect = case.get("expect", {})
+    out: dict = {"id": case["id"], "question": case["question"], "error": error}
+    if run is None:
+        out.update(status=None, status_ok=False, plan_ok=False)
+        return out
+    allowed = expect.get("status_any") or [expect.get("status")]
+    findings = run.findings + run.flagged_findings
+    out.update(
+        status=run.status,
+        source=run.source,
+        backend=run.backend,
+        status_ok=run.status in allowed,
+        ops=sorted(_ops(run)),
+        cohorts=sorted(_labels(run)),
+        n_findings=len(findings),
+        n_evidence_backed=len(run.findings),
+        n_flagged=len(run.flagged_findings),
+        n_numbers_verified=sum(1 for f in findings if f.numeric_check in ("verified", "no_numbers")),
+        n_hypotheses=len(run.hypotheses),
+        n_hypotheses_flagged=sum(1 for h in run.hypotheses if h.status == "flagged"),
+        critic_verdict=run.critic.verdict if run.critic else None,
+        answer_check=run.answer_numeric_check,
+        total_s=round(run.usage.total_ms / 1000, 1),
+        llm_calls=run.usage.llm_calls,
+        input_tokens=run.usage.input_tokens,
+        output_tokens=run.usage.output_tokens,
+        answer=run.answer,
+    )
+    plan_ok = True
+    if expect.get("ops_any"):
+        plan_ok &= bool(set(expect["ops_any"]) & _ops(run))
+    for fragment in expect.get("cohorts", []):
+        plan_ok &= any(fragment.lower() in label.lower() for label in _labels(run))
+    if expect.get("no_cross_source"):
+        plan_ok &= len({d.provenance.source for d in run.datasets}) <= 1
+    out["plan_ok"] = bool(plan_ok) if expect.get("ops_any") or expect.get("cohorts") or expect.get("no_cross_source") else None
+    return out
+
+
+async def run_case(case: dict, registry, settings, semaphore: asyncio.Semaphore) -> tuple[dict, AnalysisRun | None]:
+    async with semaphore:
+        started = time.perf_counter()
+        run, error = None, None
+        try:
+            run = await analyze(AnalyzeRequest(mode="agent", question=case["question"], source=case.get("source")),
+                                registry=registry, settings=settings)
+        except AppError as exc:
+            error = f"{exc.code}: {exc.message}"
+        except Exception as exc:  # noqa: BLE001 - an eval records every failure
+            error = f"{type(exc).__name__}: {exc}"
+        result = score_case(case, run, error)
+        result.setdefault("total_s", round(time.perf_counter() - started, 1))
+        print(f"  {case['id']}: status={result.get('status')} plan_ok={result.get('plan_ok')} "
+              f"findings={result.get('n_evidence_backed')}/{result.get('n_findings')} {result.get('total_s')}s"
+              + (f" ERROR {error}" if error else ""), flush=True)
+        return result, run
+
+
+def _mutate_number(statement: str) -> str | None:
+    match = re.search(r"\d+\.\d+", statement)
+    if not match:
+        return None
+    value = float(match.group(0))
+    decimals = len(match.group(0).split(".")[1])
+    wrong = f"{value + 0.37:.{decimals}f}"
+    return statement[: match.start()] + wrong + statement[match.end():]
+
+
+async def critic_probe(runs: list[AnalysisRun], registry, settings) -> dict:
+    """Inject a wrong-number finding and a causal finding; see what the verifier and critic flag."""
+    results = {"wrong_number": {"cases": 0, "verifier_caught": 0, "critic_caught": 0},
+               "causal_claim": {"cases": 0, "critic_caught": 0}}
+    for run in runs:
+        base = next((f for f in run.findings if f.numeric_check == "verified"), None)
+        if base is None:
+            continue
+        wrong = _mutate_number(base.statement)
+        state = RunState(registry, settings, question=run.question)
+        state.source = registry.get(run.source)
+        state.caps = await state.source.capabilities()
+        state.evidence = list(run.evidence)
+        state.add_finding(FindingDraft(statement=base.statement, evidence_ids=base.evidence_ids))
+        wrong_id = state.add_finding(FindingDraft(statement=wrong, evidence_ids=base.evidence_ids)) if wrong else None
+        causal_id = state.add_finding(FindingDraft(
+            statement=f"This difference is caused by the studios' higher production budgets. ({base.statement})",
+            evidence_ids=base.evidence_ids))
+        evidence = state.evidence_by_id()
+        numeric = {fid: verify_statement(f.statement, f.evidence_ids, evidence).status for fid, f in state.findings.items()}
+        agents = AgentSet(state, RunTelemetry())
+        try:
+            reviewed = await Runner.run(agents.critic, prompts.critic_input(state, numeric), context=state, max_turns=2)
+            critic: CriticReport = reviewed.final_output
+        except Exception as exc:  # noqa: BLE001
+            print(f"  probe critic failed: {exc}")
+            continue
+        labels = {r.finding_id: r.support for r in critic.finding_reviews}
+        if wrong_id:
+            results["wrong_number"]["cases"] += 1
+            results["wrong_number"]["verifier_caught"] += int(numeric[wrong_id] == "mismatch")
+            results["wrong_number"]["critic_caught"] += int(labels.get(wrong_id) == "unsupported")
+        results["causal_claim"]["cases"] += 1
+        results["causal_claim"]["critic_caught"] += int(labels.get(causal_id) == "unsupported")
+    return results
+
+
+def _pct(n: int, d: int) -> str:
+    return "n/a" if d == 0 else f"{100 * n / d:.0f}% ({n}/{d})"
+
+
+def summarize(results: list[dict], probe: dict | None, model: str, imdb_backend: str) -> tuple[dict, str]:
+    scored = [r for r in results if r.get("status") is not None]
+    planned = [r for r in results if r.get("plan_ok") is not None]
+    findings = sum(r.get("n_findings", 0) for r in scored)
+    latencies = [r["total_s"] for r in scored if r.get("status") == "completed"]
+    summary = {
+        "cases": len(results),
+        "errors": sum(1 for r in results if r.get("error")),
+        "status_ok": sum(1 for r in results if r.get("status_ok")),
+        "plan_ok": sum(1 for r in planned if r["plan_ok"]),
+        "plan_cases": len(planned),
+        "findings": findings,
+        "numbers_verified": sum(r.get("n_numbers_verified", 0) for r in scored),
+        "evidence_backed": sum(r.get("n_evidence_backed", 0) for r in scored),
+        "hypotheses": sum(r.get("n_hypotheses", 0) for r in scored),
+        "latency_p50_s": round(statistics.median(latencies), 1) if latencies else None,
+        "latency_max_s": max(latencies) if latencies else None,
+        "llm_calls_mean": round(statistics.mean(r["llm_calls"] for r in scored), 1) if scored else None,
+        "tokens_mean": round(statistics.mean(r["input_tokens"] + r["output_tokens"] for r in scored)) if scored else None,
+    }
+    lines = [
+        f"Model: `{model}`. IMDb backend: `{imdb_backend}`. Date: {datetime.now(timezone.utc).date().isoformat()}.",
+        "",
+        "| Metric | Result |",
+        "|---|---|",
+        f"| Expected run status | {_pct(summary['status_ok'], summary['cases'])} |",
+        f"| Expected analyses and cohorts | {_pct(summary['plan_ok'], summary['plan_cases'])} |",
+        f"| Findings whose numbers match their cited evidence | {_pct(summary['numbers_verified'], summary['findings'])} |",
+        f"| Findings shown as evidence-backed (numeric check and critic) | {_pct(summary['evidence_backed'], summary['findings'])} |",
+        f"| Latency of completed runs, median / max | {summary['latency_p50_s']} s / {summary['latency_max_s']} s |",
+        f"| Model calls per run, mean | {summary['llm_calls_mean']} |",
+        f"| Tokens per run, mean | {summary['tokens_mean']} |",
+    ]
+    if probe:
+        wn, cc = probe["wrong_number"], probe["causal_claim"]
+        lines += [
+            f"| Injected wrong number caught by the verifier | {_pct(wn['verifier_caught'], wn['cases'])} |",
+            f"| Injected wrong number labelled unsupported by the critic | {_pct(wn['critic_caught'], wn['cases'])} |",
+            f"| Injected causal claim labelled unsupported by the critic | {_pct(cc['critic_caught'], cc['cases'])} |",
+        ]
+    lines += ["", "| Case | Status | Plan | Evidence-backed / findings | Time |", "|---|---|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['id']} | {r.get('status') or 'error'} | {r.get('plan_ok')} | "
+                     f"{r.get('n_evidence_backed', '-')}/{r.get('n_findings', '-')} | {r.get('total_s')} s |")
+    return summary, "\n".join(lines) + "\n"
+
+
+async def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cases", type=Path, default=ROOT / "evals" / "cases.yaml")
+    parser.add_argument("--only", nargs="*", default=None)
+    parser.add_argument("--concurrency", type=int, default=3)
+    parser.add_argument("--skip-probe", action="store_true")
+    args = parser.parse_args()
+
+    settings = get_settings()
+    settings.rate_limit_enabled = False
+    registry = build_registry(settings)
+    cases = yaml.safe_load(args.cases.read_text(encoding="utf-8"))
+    if args.only:
+        cases = [c for c in cases if c["id"] in args.only]
+    imdb_caps = next((c for c in await registry.capabilities() if c.source == "imdb"), None)
+    imdb_backend = imdb_caps.backend if imdb_caps else "disabled"
+    print(f"{len(cases)} cases, model {settings.agent_model}, IMDb backend {imdb_backend}")
+
+    semaphore = asyncio.Semaphore(args.concurrency)
+    pairs = await asyncio.gather(*(run_case(c, registry, settings, semaphore) for c in cases))
+    results = [p[0] for p in pairs]
+    probe = None
+    if not args.skip_probe:
+        completed = [run for _, run in pairs if run is not None and run.status == "completed"]
+        probe = await critic_probe(completed, registry, settings)
+
+    summary, markdown = summarize(results, probe, settings.agent_model, imdb_backend)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", settings.agent_model)
+    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model, "imdb_backend": imdb_backend}
+    (RESULTS / f"{stamp}_{model_slug}.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    (RESULTS / "latest.md").write_text(markdown, encoding="utf-8")
+    print(markdown)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

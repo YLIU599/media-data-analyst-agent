@@ -1,247 +1,170 @@
-# Bangumi Anime Reception Analyst
+# Multi-Agent Data Analyst for Media Rating Data
 
-## Live demo
-https://bangumi-data-analyst-agent-407136000438.us-central1.run.app
+Ask questions about anime, movie and TV ratings in plain English. An orchestrator agent delegates to retrieval, EDA and hypothesis specialists; deterministic Python and SQL compute every number; a code verifier and a critic agent check each claim against the computed evidence before anything is shown as a finding.
 
-## Project overview
+Two real data sources sit behind one interface:
 
-This project is a deployed **multi-agent data analyst system** for Bangumi.tv, a Chinese anime rating and community website. It uses the official Bangumi API as a **runtime external data source** and is scoped around a concrete analyst workflow:
+- **Bangumi** (bgm.tv), an anime rating community, queried live through its public API.
+- **IMDb**, served from a lakehouse built with **PySpark and Delta Lake on Databricks** (bronze, silver, gold) and queried through **Databricks SQL** with named, parameterised queries.
 
-**Collect → Explore → Hypothesize**
+<!-- DEMO-LINK -->
 
-- **Collect:** retrieve seasonal anime cohorts from the Bangumi API at runtime
-- **Explore:** compute cohort-level and title-level comparison signals
-- **Hypothesize:** produce an evidence-backed interpretation and check it with a critic
+![Analysis view: findings with evidence IDs, exploratory hypotheses and charts](docs/images/analysis-view.png)
 
-The frontend supports both structured seasonal comparison and a topic-limited Bangumi DA chat interface for follow-up questions.
+## Architecture
 
-## Why Bangumi
-
-Bangumi is a strong fit for this project because it is:
-
-- a real community-driven anime rating platform
-- accessible through an official API
-- naturally suited to seasonal cohort analysis
-- rich enough to count as a non-trivial external dataset
-
-This project uses Bangumi specifically for **anime reception analysis**, not as a general anime chatbot.
-
-## System architecture
-
-The system has four layers:
-
-1. **Retrieval layer**
-   - runtime Bangumi API client
-   - seasonal cohort fetching
-
-2. **Analysis layer**
-   - deterministic season-gap analysis
-   - cohort summaries
-   - title-level gap signals
-   - artifact generation
-
-3. **Agent layer**
-   - orchestrator
-   - retrieval specialist
-   - EDA specialist
-   - hypothesis specialist
-   - critic specialist
-
-4. **Frontend interaction layer**
-   - seasonal comparison workbench
-   - Bangumi DA follow-up chat
-   - artifact and cover preview
-
-## Core paths
-
-### Deterministic analysis
-Endpoint:
-- `POST /api/v1/analysis/season-gap`
-
-Purpose:
-- compare two selected seasons
-- return structured comparison results
-- generate artifacts
-
-### Agent-backed analysis
-Endpoint:
-- `POST /api/v1/agent/season-gap`
-
-Purpose:
-- orchestrate specialist agents over the same comparison task
-- generate a final report
-- run a critic check on the conclusion
-
-### Topic-limited Bangumi DA chat
-Endpoint:
-- `POST /api/v1/chat/season-gap`
-
-Purpose:
-- answer English follow-up questions about Bangumi seasonal analysis
-- support year-level questions such as:
-  - `Which season was more popular in 2012?`
-  - `Which season had the highest average score in 2025?`
-  - `What are the top rated anime in spring 2024?`
-  - `What are the most popular anime in 2023?`
-
-The chat is intentionally restricted to Bangumi data-analysis topics such as score, popularity, standout titles, hypotheses, and season-level comparisons.
-
-## Agent roles
-
-- **Orchestrator:** coordinates the multi-agent workflow
-- **Retrieval specialist:** performs runtime Bangumi retrieval
-- **EDA specialist:** analyzes retrieved cohort data
-- **Hypothesis specialist:** writes a narrow evidence-backed interpretation
-- **Critic specialist:** checks whether the interpretation is adequately supported
-
-This follows the course’s multi-agent pattern more directly than a single agent with multiple labels.
-
-## Runtime data and artifacts
-
-### Runtime source
-- official Bangumi API
-- anime seasonal cohorts
-- recommended comparison pair: `2025 spring` vs `2025 summer`
-
-### Generated artifacts
-- `combined_cohorts.csv`
-- `summary.json`
-- `score_vs_popularity.png`
-
-Artifacts are written under:
-- `outputs/runs/<timestamp_or_slug>/...`
-
-They are also exposed through:
-- `/outputs/...`
-
-## Course requirement mapping
-
-### Required concepts
-
-- **Frontend**
-  - `frontend/templates/index.html`
-  - `frontend/static/app.js`
-  - `frontend/static/styles.css`
-  - `app/main.py`
-
-- **Agent framework**
-  - `app/agents/service.py`
-
-- **Tool calling**
-  - `app/agents/tools.py`
-
-- **Non-trivial dataset**
-  - `app/bangumi/client.py`
-
-- **Multi-agent pattern**
-  - `app/agents/service.py`
-  - `app/agents/prompts.py`
-  - `app/agents/backend.py`
-
-- **Deployed application**
-  - Cloud Run deployment
-  - `Dockerfile`
-
-- **README**
-  - `README.md`
-
-### Additional implemented concepts
-
-- **Artifacts**
-  - `app/artifacts/files.py`
-  - `app/artifacts/plotting.py`
-
-- **Structured output**
-  - `app/schemas.py`
-  - `app/agents/models.py`
-
-- **Data visualization**
-  - `app/artifacts/plotting.py`
-  - frontend artifact preview in `frontend/static/app.js`
-
-## How Collect → Explore → Hypothesize is implemented
-
-### Collect
-Real Bangumi data is retrieved at runtime in:
-- `app/bangumi/client.py`
-- `app/api/routes_analysis.py`
-- `app/api/routes_agents.py`
-- `app/api/routes_chat.py`
-
-### Explore
-Collected cohort data is analyzed, summarized, and written to artifacts in:
-- `app/analysis/season_gap.py`
-- `app/artifacts/files.py`
-- `app/artifacts/plotting.py`
-- `app/chat/service.py`
-
-### Hypothesize
-Evidence-backed conclusions are produced in:
-- `app/analysis/season_gap.py`
-- `app/agents/service.py`
-- `app/agents/prompts.py`
-- `app/chat/service.py`
-
-## How to use the live site
-
-1. Open the live demo
-2. Pick two seasons and run either:
-   - **Deterministic** for the direct baseline
-   - **Agent** for the multi-agent report + critic check
-3. Review:
-   - summary / comparison
-   - hypothesis
-   - critic verdict
-   - artifacts and plot preview
-4. Use the chat panel for follow-up Bangumi DA questions
-
-Recommended starting pair:
-- `2025 spring` vs `2025 summer`
-
-## Local run
-
-```powershell
-uv sync
-Copy-Item .env.example .env
-notepad .env
-uv run python -m uvicorn app.main:app --reload
+```mermaid
+flowchart LR
+  UI[React + TypeScript UI] -->|REST /api/v2| API[FastAPI]
+  API --> ORC[Orchestrator agent]
+  API --> DET[Deterministic plan mode]
+  ORC -->|agent as tool| RET[Retrieval specialist]
+  ORC -->|agent as tool| EDA[EDA specialist]
+  ORC -->|agent as tool| HYP[Hypothesis specialist]
+  RET --> EXE[Analysis executor: pandas / SQL]
+  EDA --> EXE
+  DET --> EXE
+  EXE --> BGM[BangumiSource] --> BAPI[(Bangumi API)]
+  EXE --> IMDB[ImdbSource] --> Q[Named query catalog]
+  Q --> DBSQL[Databricks SQL warehouse] --> GOLD[(Delta gold tables)]
+  Q -.local / CI.-> DUCK[DuckDB over a parquet extract]
+  API --> VER[Numeric verifier: code] --> CRI[Critic agent]
+  subgraph Lakehouse on Databricks
+    LAND[Volume: daily IMDb TSV snapshot] --> BR[Bronze] --> SI[Silver: MERGE upsert] --> GOLD
+  end
 ```
 
-Open:
-- `http://127.0.0.1:8000/`
+How one agent run works:
 
-## API endpoints
-
-- `POST /api/v1/analysis/season-gap`
-- `POST /api/v1/agent/season-gap`
-- `POST /api/v1/chat/season-gap`
-- `GET /healthz`
-
-## Project structure
-
-```text
-app/
-  agents/        multi-agent workflow, prompts, tools, service
-  analysis/      deterministic seasonal comparison logic
-  api/           FastAPI routes
-  artifacts/     artifact writing and plotting
-  bangumi/       Bangumi API client
-  chat/          Bangumi DA chat service
-  core/          config
-  schemas.py     shared request/response schemas
-  main.py        FastAPI entrypoint
-
-frontend/
-  templates/     HTML template
-  static/        JS, CSS, images
-
-scripts/
-  run_spike.py
-  run_agent_seasonal.py
-
-tests/
-  test_analysis.py
-
-outputs/
-  runtime-generated artifacts
+```mermaid
+sequenceDiagram
+  participant O as Orchestrator
+  participant R as Retrieval
+  participant E as EDA
+  participant H as Hypothesis
+  participant C as Code (executor, verifier)
+  participant K as Critic
+  O->>R: data needed for the question
+  R->>C: resolve_cohorts(source, cohorts)
+  C-->>R: datasets D1..Dn with provenance
+  O->>E: what to examine
+  E->>C: analysis tools
+  C-->>E: evidence E1..En (code-assigned IDs)
+  E-->>O: findings citing evidence IDs (code assigns F1..Fn)
+  O->>H: explanations worth testing (findings injected by code)
+  H-->>O: hypotheses H1..Hn
+  O-->>C: answer + selected findings
+  C->>C: check every number against the cited evidence
+  C->>K: findings, hypotheses, evidence table, numeric check
+  K-->>C: per-claim labels (never rewrites)
 ```
+
+The orchestrator only decides scope and delegates. Code assigns every ID, injects data into each specialist directly (so numbers are never re-typed by another model), runs the hypothesis step if the orchestrator skipped it, and always runs the critic.
+
+## What makes the output trustworthy
+
+| Mechanism | What it does |
+|---|---|
+| Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. The models never do arithmetic. |
+| Typed outputs | Every agent returns a Pydantic model (OpenAI Agents SDK `output_type`); findings must cite evidence IDs. |
+| Numeric verifier | Code extracts each number from a statement and checks it is a correct rounding of a value in the evidence that statement cites. A wrong digit moves the finding to "flagged", even if the critic approved it. |
+| Critic | A separate agent labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims, and a critic failure is reported, never treated as a pass. It is a second check, not a guarantee. |
+| Findings vs hypotheses | Observations and explanations are different fields in the response. Hypotheses are always labelled "exploratory, not validated" and come with a concrete test. |
+| Provenance | Every dataset records the backend, API calls or query ID with parameters, snapshot date, coverage and truncation. |
+
+## Data sources
+
+| | Bangumi | IMDb |
+|---|---|---|
+| Access | Live public API (`/v0/subjects`), cached for 6 hours | Gold Delta tables via Databricks SQL (DuckDB over a parquet extract locally) |
+| Cohorts | Anime seasons, or whole years | Start-year range, title type, genre, minimum votes |
+| Score | Mean user rating, 1-10 | IMDb weighted average rating, 1-10 |
+| Popularity | Number of users who rated | Number of votes |
+| Retrieval shape | Whole cohort fetched, analysed in pandas | Aggregates pushed down to SQL; bounded title samples only |
+
+The two platforms define their metrics differently, so one analysis uses one source and the system refuses cross-platform numeric comparisons. There is no entity matching between Bangumi and IMDb titles.
+
+## IMDb lakehouse
+
+IMDb publishes full daily snapshots of `title.basics` (about 13 million rows) and `title.ratings` (about 1.7 million rows) with no change feed. The pipeline in [`pipelines/imdb_lakehouse`](pipelines/imdb_lakehouse) turns them into serving tables:
+
+| Layer | Tables | Grain and key | Load |
+|---|---|---|---|
+| Bronze | `title_basics_raw`, `title_ratings_raw` | Source row x snapshot, all strings | Partition per snapshot, replaced with `replaceWhere` (re-runs are idempotent) |
+| Silver | `titles`, `title_ratings`, `quarantine` | One row per `tconst` | Typed and validated; `MERGE` upsert on a hash of the business columns |
+| Gold | `title_ratings`, `title_genres`, `rating_summary_by_year(_genre)` | Title; title x genre; year x type x vote band | Rebuilt from silver each run |
+
+The incremental load is a **snapshot-diff upsert**, not source CDC or streaming:
+
+```sql
+MERGE INTO imdb_silver.titles t USING staged s ON t.tconst = s.tconst
+WHEN MATCHED AND (t.row_hash <> s.row_hash OR NOT t.is_active) THEN UPDATE ...   -- changed or returning
+WHEN NOT MATCHED THEN INSERT ...                                                  -- new title
+WHEN NOT MATCHED BY SOURCE AND t.is_active THEN UPDATE SET is_active = false ...   -- gone from snapshot
+```
+
+Unchanged rows are not rewritten, so re-running a snapshot inserts, updates and deletes nothing; a test asserts this on every CI run.
+
+Data-quality gates run before and after the merge: source header, bronze row count against the download manifest, key uniqueness, quarantine ratio, a truncated-snapshot guard for the soft-delete branch, readback reconciliation of MERGE metrics, ratings-to-titles join coverage, and gold-to-silver reconciliation. Error-level failures before the merge stop the run before silver changes. Every run writes `imdb_ops.pipeline_runs`, `imdb_ops.dq_results` and a JSON report with counts only. Details: [docs/data-pipeline.md](docs/data-pipeline.md).
+
+The app never lets a model write SQL. [`app/sources/imdb/queries.py`](app/sources/imdb/queries.py) renders a fixed set of SELECT statements over allowlisted gold tables, with identifiers from code, values as bound parameters and a literal LIMIT; every statement is re-validated before execution and the rules are covered by tests.
+
+## Design decisions and trade-offs
+
+- **Agents as tools, not handoffs.** The orchestrator keeps control, so code can guarantee the hypothesis and critic steps run. The cost is about ten model calls per question (one to two minutes); the deterministic mode answers the same plans with no model calls.
+- **Critic labels, it does not rewrite.** A rewrite would need another review. Labelling keeps cost and latency predictable and shows the user exactly what was flagged and why.
+- **Code verifier before the critic.** Number checking is exact and cheap in code; the critic is left with what code cannot judge (overstatement, causal language, missing caveats).
+- **Push aggregation down for IMDb.** Means, medians and trends over millions of titles come from additive sums and value counts in SQL; only small results reach Python.
+- **Rebuild gold, merge silver.** Silver holds the history (first seen, last changed, soft deletes) and benefits from a diff merge; gold is small and fully derived, so a rebuild is simpler and cannot drift.
+- **React with generated types.** Pydantic models produce the OpenAPI document, which produces the TypeScript types; CI fails if the two drift.
+
+More in [docs/decisions.md](docs/decisions.md).
+
+## Verification status
+
+<!-- STATUS-TABLE -->
+
+See [docs/verification-status.md](docs/verification-status.md) for evidence links.
+
+## Code map
+
+| To see | Open |
+|---|---|
+| Agent wiring, extractors, critic, typed outputs | [`app/agents/service.py`](app/agents/service.py), [`app/agents/prompts.py`](app/agents/prompts.py) |
+| Numeric verifier | [`app/agents/verifier.py`](app/agents/verifier.py) |
+| Analysis operations and evidence IDs | [`app/analysis/executor.py`](app/analysis/executor.py), [`app/analysis/state.py`](app/analysis/state.py) |
+| Status rules for findings and hypotheses | [`app/analysis/assemble.py`](app/analysis/assemble.py) |
+| Source interface, Bangumi, IMDb | [`app/sources/`](app/sources) |
+| SQL boundary | [`app/sources/imdb/queries.py`](app/sources/imdb/queries.py), [`tests/contract/test_query_guard.py`](tests/contract/test_query_guard.py) |
+| Lakehouse pipeline | [`pipelines/imdb_lakehouse/`](pipelines/imdb_lakehouse), [`databricks.yml`](databricks.yml) |
+| API contract | [`app/contracts/`](app/contracts), [`frontend/openapi.json`](frontend/openapi.json) |
+| Frontend | [`frontend/src/`](frontend/src) |
+
+## Run locally
+
+Requires Python 3.11 and [uv](https://docs.astral.sh/uv/). Without any credentials you get the Bangumi source and a small **synthetic** IMDb sample (labelled as such in the UI), plus deterministic mode.
+
+```bash
+uv sync --extra dev
+cp .env.example .env
+uv run uvicorn app.main:app --reload          # API on http://127.0.0.1:8000
+cd frontend && npm ci && npm run dev           # UI on http://127.0.0.1:5173
+uv run pytest                                  # backend tests
+```
+
+Agent mode needs a LiteLLM-supported model. The default is Gemini 3.5 Flash on Vertex AI (`gcloud auth application-default login`, then set `VERTEX_PROJECT`). To query real IMDb data, run the pipeline on Databricks and set the `DATABRICKS_*` variables; see [docs/runbook.md](docs/runbook.md).
+
+## Limitations
+
+- Bangumi months are fetched in Bangumi's rank order and capped (100 titles per month by default); coverage and truncation are reported, but large months are a top-ranked subset.
+- IMDb gap analysis uses the most-voted titles of a cohort (500 by default), flagged as a top-k sample.
+- The critic is a model and can miss problems; the numeric verifier checks numbers, not meaning.
+- IMDb snapshots are diffed day to day; changes inside a day are not visible.
+
+## History
+
+Version 1.0 analysed Bangumi seasons only and is kept at tag [`v1.0-bangumi`](https://github.com/YLIU599/media-data-analyst-agent/tree/v1.0-bangumi). The current version keeps its score-popularity gap analysis; a golden test checks that it reproduces the v1.0 numbers exactly.
+
+## Data attribution
+
+Information courtesy of IMDb (https://www.imdb.com). Used with permission. IMDb data is used for non-commercial purposes; no IMDb data files are stored in this repository. Bangumi data comes from the public [bgm.tv API](https://bangumi.github.io/api/).

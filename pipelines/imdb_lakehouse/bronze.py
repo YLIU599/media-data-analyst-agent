@@ -64,11 +64,19 @@ def load_bronze(spark: SparkSession, config: PipelineConfig, dq: DqLog) -> dict[
             .withColumn("_ingested_at", F.current_timestamp())
             .withColumn("_run_id", F.lit(config.run_id))
         )
-        writer = frame.repartition(8).write.format("delta").partitionBy("_snapshot_date")
         if table_exists(spark, target):
-            writer.mode("overwrite").option("replaceWhere", f"_snapshot_date = DATE'{config.snapshot_date}'").saveAsTable(target)
+            # Replace only this snapshot's partition. INSERT ... REPLACE WHERE behaves the same on
+            # open-source Delta and on Databricks (saveAsTable + replaceWhere trips an assertion in
+            # Spark's in-memory catalog when a new partition value arrives).
+            # INSERT matches columns by position, so select them in the table's own order.
+            columns = ", ".join(f"`{c}`" for c in spark.table(target).columns)
+            frame.repartition(8).createOrReplaceTempView("_bronze_incoming")
+            spark.sql(
+                f"INSERT INTO {target} REPLACE WHERE _snapshot_date = DATE'{config.snapshot_date}' "
+                f"SELECT {columns} FROM _bronze_incoming"
+            )
         else:
-            writer.mode("overwrite").saveAsTable(target)
+            frame.repartition(8).write.format("delta").partitionBy("_snapshot_date").mode("overwrite").saveAsTable(target)
 
         rows = spark.sql(
             f"SELECT COUNT(*) AS n FROM {target} WHERE _snapshot_date = DATE'{config.snapshot_date}'"
