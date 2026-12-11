@@ -1,6 +1,6 @@
 # Multi-Agent Data Analyst for Media Rating Data
 
-Ask questions about anime, movie and TV ratings in plain English. An orchestrator agent delegates to retrieval, EDA and hypothesis specialists; deterministic Python and SQL compute every number; a code verifier and a critic agent check each claim against the computed evidence before anything is shown as a finding.
+Ask questions about anime, movie and TV ratings in plain English. An orchestrator agent hands the work to retrieval, EDA and hypothesis agents. The numbers come from Python and SQL, and a numeric verifier and a critic agent check each finding against that evidence before it is shown.
 
 Two real data sources sit behind one interface:
 
@@ -59,16 +59,16 @@ sequenceDiagram
   K-->>C: per-claim labels (never rewrites)
 ```
 
-The orchestrator only decides scope and delegates. Code assigns every ID, injects data into each specialist directly (so numbers are never re-typed by another model), runs the hypothesis step if the orchestrator skipped it, and always runs the critic.
+The orchestrator decides scope and delegates. Code assigns the IDs and passes data to each specialist directly, so no model copies numbers from another model's output. Code also runs the hypothesis step if the orchestrator skips it, and runs the critic on every run.
 
-## What makes the output trustworthy
+## Checks on the output
 
 | Mechanism | What it does |
 |---|---|
-| Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. The models never do arithmetic. |
+| Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. Models do no arithmetic. |
 | Typed outputs | Every agent returns a Pydantic model (OpenAI Agents SDK `output_type`); findings must cite evidence IDs. |
 | Numeric verifier | Code extracts each number from a statement and checks it is a correct rounding of a value in the evidence that statement cites. A wrong digit moves the finding to "flagged", even if the critic approved it. |
-| Critic | A separate agent labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims, and a critic failure is reported, never treated as a pass. It is a second check, not a guarantee. |
+| Critic | A separate agent labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims. If the critic fails, the run says so and findings rest on the numeric check alone. |
 | Findings vs hypotheses | Observations and explanations are different fields in the response. Hypotheses are always labelled "exploratory, not validated" and come with a concrete test. |
 | Provenance | Every dataset records the backend, API calls or query ID with parameters, snapshot date, coverage and truncation. |
 
@@ -94,7 +94,7 @@ IMDb publishes full daily snapshots of `title.basics` (about 13 million rows) an
 | Silver | `titles`, `title_ratings`, `quarantine` | One row per `tconst` | Typed and validated; `MERGE` upsert on a hash of the business columns |
 | Gold | `title_ratings`, `title_genres`, `rating_summary_by_year(_genre)` | Title; title x genre; year x type x vote band | Rebuilt from silver each run |
 
-The incremental load is a **snapshot-diff upsert**, not source CDC or streaming:
+IMDb has no change feed, so each load diffs the new snapshot against silver:
 
 ```sql
 MERGE INTO imdb_silver.titles t USING staged s ON t.tconst = s.tconst
@@ -107,16 +107,16 @@ Unchanged rows are not rewritten, so re-running a snapshot inserts, updates and 
 
 Data-quality gates run before and after the merge: source header, bronze row count against the download manifest, key uniqueness, quarantine ratio, a truncated-snapshot guard for the soft-delete branch, readback reconciliation of MERGE metrics, ratings-to-titles join coverage, and gold-to-silver reconciliation. Error-level failures before the merge stop the run before silver changes. Every run writes `imdb_ops.pipeline_runs`, `imdb_ops.dq_results` and a JSON report with counts only. Details: [docs/data-pipeline.md](docs/data-pipeline.md).
 
-The app never lets a model write SQL. [`app/sources/imdb/queries.py`](app/sources/imdb/queries.py) renders a fixed set of SELECT statements over allowlisted gold tables, with identifiers from code, values as bound parameters and a literal LIMIT; every statement is re-validated before execution and the rules are covered by tests.
+Models do not write SQL. [`app/sources/imdb/queries.py`](app/sources/imdb/queries.py) renders a fixed set of SELECT statements over allowlisted gold tables, with identifiers from code, values as bound parameters and a literal LIMIT; every statement is re-validated before execution and the rules are covered by tests.
 
 ## Design decisions and trade-offs
 
-- **Agents as tools, not handoffs.** The orchestrator keeps control, so code can guarantee the hypothesis and critic steps run. The cost is about ten model calls per question (one to two minutes); the deterministic mode answers the same plans with no model calls.
-- **Critic labels, it does not rewrite.** A rewrite would need another review. Labelling keeps cost and latency predictable and shows the user exactly what was flagged and why.
-- **Code verifier before the critic.** Number checking is exact and cheap in code; the critic is left with what code cannot judge (overstatement, causal language, missing caveats).
-- **Push aggregation down for IMDb.** Means, medians and trends over millions of titles come from additive sums and value counts in SQL; only small results reach Python.
-- **Rebuild gold, merge silver.** Silver holds the history (first seen, last changed, soft deletes) and benefits from a diff merge; gold is small and fully derived, so a rebuild is simpler and cannot drift.
-- **React with generated types.** Pydantic models produce the OpenAPI document, which produces the TypeScript types; CI fails if the two drift.
+- **Agents as tools rather than handoffs.** The orchestrator keeps control, so code can make sure the hypothesis and critic steps run. This costs about ten model calls per question (one to two minutes); deterministic mode answers the same plans without a model.
+- **The critic labels findings instead of rewriting them.** A rewrite would need its own review. Labels keep cost and latency predictable and show what was flagged and why.
+- **Code verifier before the critic.** Checking numbers in code is exact and cheap. The critic handles what code cannot judge, such as overstatement, causal wording and missing caveats.
+- **Aggregation in SQL for IMDb.** Means, medians and trends over millions of titles come from sums and value counts in SQL; only small results reach Python.
+- **Merge silver, rebuild gold.** Silver keeps history (first seen, last changed, soft deletes), so it is merged. Gold is small and fully derived, so it is rebuilt each run.
+- **Generated API types.** Pydantic models produce the OpenAPI document, which produces the TypeScript types; CI fails if they drift apart.
 
 More in [docs/decisions.md](docs/decisions.md).
 

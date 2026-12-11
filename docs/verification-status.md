@@ -17,12 +17,14 @@ What has been run, where, and the evidence. Four levels are used:
 | Data-quality gates (27 checks logged to `imdb_ops.dq_results`, all passed) | Verified on Databricks; failure paths tested in CI | run reports, [`test_quality_gates.py`](../pipelines/tests/test_quality_gates.py) |
 | Agents querying IMDb gold tables through Databricks SQL (named, parameterised queries) | Verified against the Databricks SQL warehouse | [decade trend run](evidence/agent-runs/imdb_movie_ratings_by_decade.json), [Drama vs Comedy run](evidence/agent-runs/imdb_drama_vs_comedy_2010s.json); the live demo queries the same warehouse |
 | Agent workflow on the live Bangumi API and on IMDb with Gemini 3.5 Flash | Measured with the real model | [evaluation](evaluation.md) |
-| Orchestration guarantees (delegation order, code-assigned IDs, critic never a silent pass) | Tested in CI with scripted models | [`test_pipeline_fake_model.py`](../tests/agents/test_pipeline_fake_model.py) |
+| Orchestration rules (delegation order, code-assigned IDs, a failed critic is reported rather than counted as a pass) | Tested in CI with scripted models | [`test_pipeline_fake_model.py`](../tests/agents/test_pipeline_fake_model.py) |
 | Numeric verifier | Tested in CI | [`test_verifier.py`](../tests/agents/test_verifier.py) |
 | SQL boundary (read-only, allowlisted tables, bound parameters, literal LIMIT) | Tested in CI | [`test_query_guard.py`](../tests/contract/test_query_guard.py) |
 | v1.0 Bangumi numbers reproduced | Tested in CI (golden values generated from tag `v1.0-bangumi`) | [`test_bangumi_parity.py`](../tests/golden/test_bangumi_parity.py) |
 | Frontend (React + TypeScript) and API type contract | Tested in CI | `frontend/src/test`, CI frontend job |
 | Cloud Run deployment of this version | Deployed 2026-12-11; smoke-tested (page, health, Bangumi and IMDb plans, one agent run) | [live demo](https://media-data-analyst-agent-407136000438.us-central1.run.app) |
 | Run history in a relational database | Planned | |
+
+The three run reports from 2026-12-11 record `code_version` `e7accb6`. Commit messages were edited after those runs; the same code (identical tree) is now commit `6849b1a`.
 
 The IMDb sample bundled in `data/sample/imdb_gold` is synthetic (generated titles and numbers) and only serves the no-credentials quickstart and CI; the app labels it `duckdb-synthetic-sample`.

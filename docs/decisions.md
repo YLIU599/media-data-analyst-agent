@@ -8,16 +8,16 @@ Bangumi scores and IMDb ratings are defined differently (a plain mean of user ra
 ### 2. Two retrieval shapes behind one interface
 Bangumi cohorts are small (a season is at most a few hundred titles), so the source fetches the whole cohort and every statistic is computed in pandas. IMDb cohorts can hold hundreds of thousands of titles, so aggregates are pushed down to SQL as additive sums and value counts, and only bounded title samples come back. `ItemsBackedSource` derives every view from items; `ImdbSource` implements each view as a query. The executor does not know the difference.
 
-### 3. Orchestrator with agents as tools, not handoffs
+### 3. Agents as tools rather than handoffs
 With handoffs, control passes to the specialist and the code cannot guarantee that later steps run. With agents as tools, the orchestrator stays in charge, and code can run the hypothesis step if the orchestrator skips it and always runs the critic afterwards. Cost: roughly ten model calls per question. The deterministic mode is the fast path and the baseline.
 
-### 4. Models never do arithmetic or write SQL
+### 4. Arithmetic and SQL stay in code
 Every number comes from an evidence item computed by code. IMDb queries come from a fixed catalogue with identifiers in code, values bound as parameters and a literal LIMIT; each statement is re-validated before it runs. Text-to-SQL was rejected: it is hard to bound in cost and access on a public demo, and hard to evaluate.
 
 ### 5. A code verifier before the critic
-Checking that "5.81" is a rounding of 5.8071 is exact and free in code; asking a model to do it is neither. The critic handles what code cannot: overstatement, causal wording, missing caveats.
+Checking that "5.81" is a rounding of 5.8071 is exact and free in code, while a model can get it wrong and costs a call. The critic handles what code cannot: overstatement, causal wording, missing caveats.
 
-### 6. The critic labels and never rewrites
+### 6. The critic labels findings and does not rewrite them
 A rewritten claim would need another review, and costs and latency would become unpredictable. Labels are shown to the user, flagged findings are kept visible with reasons, and a critic failure is reported rather than treated as a pass.
 
 ### 7. Native typed outputs
@@ -30,7 +30,7 @@ IMDb only publishes full daily snapshots. Bronze keeps each snapshot as a partit
 Checks that can be evaluated before the merge (header, row counts, key uniqueness) stop the run before silver changes. The soft-delete branch is guarded against a truncated snapshot. New thresholds start as warnings until real runs show their normal range.
 
 ### 10. DuckDB as the local and CI backend for the same queries
-The query catalogue only uses SQL that Databricks SQL and DuckDB share. Locally and in CI the app runs the same queries on a parquet copy of the gold tables (a synthetic sample in the repository), and the schema is tested against the pipeline's gold contract. A fallback to the local extract is never silent: the backend name is part of every dataset's provenance and shown in the UI.
+The query catalogue only uses SQL that Databricks SQL and DuckDB share. Locally and in CI the app runs the same queries on a parquet copy of the gold tables (a synthetic sample in the repository), and the schema is tested against the pipeline's gold contract. A fallback to the local extract is always visible: the backend name is part of every dataset's provenance and shown in the UI.
 
 ### 11. React and TypeScript with generated API types
 The interface has source-dependent forms, linked evidence, several result sections and many error states; components and static types pay off here. Pydantic models produce the OpenAPI document and `openapi-typescript` produces the frontend types, so the contract is checked end to end in CI. The build is served by FastAPI, so the deployment is still one container.
