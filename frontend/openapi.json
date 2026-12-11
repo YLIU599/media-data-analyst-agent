@@ -200,6 +200,14 @@
             "title": "Charts",
             "type": "array"
           },
+          "cohorts": {
+            "description": "Cohorts the run resolved, with their labels.",
+            "items": {
+              "$ref": "#/components/schemas/CohortSpec"
+            },
+            "title": "Cohorts",
+            "type": "array"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -362,6 +370,7 @@
           "status",
           "question",
           "plan",
+          "cohorts",
           "source",
           "backend",
           "data_as_of",

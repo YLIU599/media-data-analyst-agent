@@ -1,4 +1,4 @@
-﻿# Build with Cloud Build and deploy to Cloud Run. Secrets come from Secret Manager; nothing secret
+# Build with Cloud Build and deploy to Cloud Run. Secrets come from Secret Manager; nothing secret
 # is passed on the command line. Run from the repository root after `gcloud auth login`.
 #
 #   ./scripts/deploy_cloudrun.ps1 -Project my-project [-Service media-data-analyst-agent] [-ImdbBackend databricks]
@@ -10,10 +10,12 @@ param(
   [string]$DatabricksHost = "",
   [string]$DatabricksHttpPath = ""
 )
-$ErrorActionPreference = "Stop"
+# gcloud writes progress to stderr, so rely on exit codes rather than ErrorActionPreference.
+$ErrorActionPreference = "Continue"
 $image = "$Region-docker.pkg.dev/$Project/cloud-run-source-deploy/$Service"
 
 gcloud builds submit --project $Project --tag $image .
+if ($LASTEXITCODE -ne 0) { throw "Cloud Build failed" }
 
 $envVars = @(
   "APP_ENV=prod",
@@ -37,4 +39,5 @@ $deployArgs = @(
 )
 if ($secrets.Count) { $deployArgs += @("--set-secrets", ($secrets -join ",")) }
 gcloud @deployArgs
+if ($LASTEXITCODE -ne 0) { throw "Cloud Run deploy failed" }
 

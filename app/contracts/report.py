@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.contracts.common import AnalysisPlan, ApiModel, PlanIssue, SourceId
+from app.contracts.common import AnalysisPlan, ApiModel, CohortSpec, PlanIssue, SourceId
 from app.contracts.evidence import ChartSpec, EvidenceItem, TableSpec
 from app.contracts.sources import DatasetRef
 
@@ -170,6 +170,7 @@ class AnalysisRun(ApiModel):
     status: RunStatus
     question: str | None = None
     plan: AnalysisPlan | None = None
+    cohorts: list[CohortSpec] = Field(default_factory=list, description="Cohorts the run resolved, with their labels.")
     source: SourceId | None = None
     backend: str | None = None
     data_as_of: str | None = None

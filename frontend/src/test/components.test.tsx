@@ -118,6 +118,7 @@ describe("RunView", () => {
       status: "completed",
       question: "Compare seasons",
       plan: null,
+      cohorts: [{ label: "2025-spring", season: { year: 2025, season: "spring" }, title_types: [], genres: [] }],
       source: "bangumi",
       backend: "bangumi-api",
       data_as_of: "live",

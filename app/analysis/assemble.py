@@ -149,6 +149,7 @@ def finalize(
         status=status,
         question=state.question,
         plan=state.plan,
+        cohorts=list(state.cohorts.values()),
         source=state.source.id if state.source else None,
         backend=caps.backend if caps else None,
         data_as_of=caps.data_as_of if caps else None,

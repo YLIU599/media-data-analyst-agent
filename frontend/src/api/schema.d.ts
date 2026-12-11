@@ -142,6 +142,11 @@ export interface components {
             /** Charts */
             charts: components["schemas"]["ChartSpec"][];
             /**
+             * Cohorts
+             * @description Cohorts the run resolved, with their labels.
+             */
+            cohorts: components["schemas"]["CohortSpec"][];
+            /**
              * Created At
              * Format: date-time
              */

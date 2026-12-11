@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     bangumi_page_limit: int = 4
     bangumi_per_page: int = 25
     bangumi_cache_ttl_seconds: int = 6 * 3600
-    bangumi_max_concurrency: int = 3
+    bangumi_max_concurrency: int = 4
 
     # LLM routing (LiteLLM model strings). Role-specific values fall back to agent_model.
     agent_model: str = "vertex_ai/gemini-3.5-flash"
@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     model_critic: str | None = None
     vertex_project: str | None = None
     vertex_location: str = "global"
-    agent_timeout_seconds: float = 150.0
+    agent_timeout_seconds: float = 210.0
 
     # IMDb (lakehouse gold tables)
     imdb_backend: Literal["databricks", "duckdb", "disabled"] = "duckdb"

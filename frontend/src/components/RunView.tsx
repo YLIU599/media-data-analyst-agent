@@ -28,6 +28,9 @@ export function RunView({ run }: { run: AnalysisRun }) {
         </span>
       </div>
       {run.question && <p className="question">“{run.question}”</p>}
+      {run.cohorts.length > 0 && (
+        <p className="muted small">Cohorts analysed: {run.cohorts.map((c) => c.label).filter(Boolean).join(" · ")}</p>
+      )}
 
       <section className="card answer">
         <h2>Answer</h2>

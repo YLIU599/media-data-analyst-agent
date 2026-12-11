@@ -55,7 +55,21 @@ def _ops(run: AnalysisRun) -> set[str]:
 
 
 def _labels(run: AnalysisRun) -> set[str]:
-    return {d.cohort_label for d in run.datasets}
+    """Display labels plus a canonical description of each resolved cohort spec.
+
+    Models may name cohorts freely ("Summer 2025"), so the plan check matches the structured
+    spec (season, years, title types, genres), not only the display label.
+    """
+    out = {d.cohort_label for d in run.datasets}
+    for c in run.cohorts:
+        parts = [c.label or ""]
+        if c.season:
+            parts.append(f"{c.season.year}-{c.season.season}")
+        if c.year_from is not None or c.year_to is not None:
+            parts.append(f"{c.year_from}-{c.year_to}")
+        parts += c.title_types + c.genres
+        out.add(" ".join(p for p in parts if p))
+    return out
 
 
 def score_case(case: dict, run: AnalysisRun | None, error: str | None) -> dict:
