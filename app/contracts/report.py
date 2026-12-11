@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.contracts.common import AnalysisPlan, PlanIssue, SourceId
+from app.contracts.common import AnalysisPlan, ApiModel, PlanIssue, SourceId
 from app.contracts.evidence import ChartSpec, EvidenceItem, TableSpec
 from app.contracts.sources import DatasetRef
 
@@ -105,7 +105,7 @@ class FocusRequest(BaseModel):
 NumericCheck = Literal["verified", "mismatch", "no_numbers", "uncited"]
 
 
-class ValidatedFinding(BaseModel):
+class ValidatedFinding(ApiModel):
     finding_id: str
     statement: str
     evidence_ids: list[str]
@@ -116,7 +116,7 @@ class ValidatedFinding(BaseModel):
     status: Literal["evidence_backed", "flagged"]
 
 
-class ValidatedHypothesis(BaseModel):
+class ValidatedHypothesis(ApiModel):
     hypothesis_id: str
     statement: str
     rationale: str
@@ -128,13 +128,13 @@ class ValidatedHypothesis(BaseModel):
     status: Literal["exploratory", "flagged"]
 
 
-class CriticSummary(BaseModel):
+class CriticSummary(ApiModel):
     verdict: Literal["pass", "revise"]
     summary: str
     model: str | None = None
 
 
-class StepEvent(BaseModel):
+class StepEvent(ApiModel):
     seq: int
     name: str
     agent: str | None = None
@@ -143,7 +143,7 @@ class StepEvent(BaseModel):
     detail: str | None = None
 
 
-class RunUsage(BaseModel):
+class RunUsage(ApiModel):
     llm_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
@@ -151,7 +151,7 @@ class RunUsage(BaseModel):
     models: list[str] = Field(default_factory=list)
 
 
-class ErrorInfo(BaseModel):
+class ErrorInfo(ApiModel):
     code: str
     message: str
     retryable: bool = False
@@ -163,7 +163,7 @@ RunStatus = Literal[
 ]
 
 
-class AnalysisRun(BaseModel):
+class AnalysisRun(ApiModel):
     run_id: str
     created_at: datetime
     mode: Literal["agent", "deterministic"]

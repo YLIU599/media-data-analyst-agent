@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 SourceId = Literal["bangumi", "imdb"]
 AnalysisOp = Literal[
@@ -30,6 +30,13 @@ ALL_OPERATIONS: tuple[AnalysisOp, ...] = (
     "top_titles",
     "score_popularity_gap",
 )
+
+
+class ApiModel(BaseModel):
+    """Base for response-only models: fields with defaults are always present in responses,
+    so the generated TypeScript types mark them as required."""
+
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
 
 
 class SeasonRef(BaseModel):
@@ -77,7 +84,7 @@ class AnalysisPlan(BaseModel):
     rank_by: RankBy = "score"
 
 
-class PlanIssue(BaseModel):
+class PlanIssue(ApiModel):
     field: str
     code: str
     message: str

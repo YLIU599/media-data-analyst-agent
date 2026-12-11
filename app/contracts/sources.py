@@ -5,21 +5,21 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from app.contracts.common import AnalysisOp, SourceId, TrendBy
+from app.contracts.common import AnalysisOp, ApiModel, SourceId, TrendBy
 
 CohortDimension = Literal["season", "year_range", "title_type", "genre"]
 
 
-class MetricDef(BaseModel):
+class MetricDef(ApiModel):
     role: Literal["score", "votes"]
     source_field: str
     label: str
     description: str
 
 
-class SourceCapabilities(BaseModel):
+class SourceCapabilities(ApiModel):
     source: SourceId
     display_name: str
     description: str
@@ -44,7 +44,7 @@ class SourceCapabilities(BaseModel):
     example_questions: list[str] = Field(default_factory=list)
 
 
-class Provenance(BaseModel):
+class Provenance(ApiModel):
     source: SourceId
     backend: str
     retrieved_at: datetime
@@ -60,7 +60,7 @@ class Provenance(BaseModel):
     snapshot_date: str | None = None
 
 
-class DatasetRef(BaseModel):
+class DatasetRef(ApiModel):
     dataset_id: str
     cohort_label: str
     kind: Literal["items", "aggregate"]

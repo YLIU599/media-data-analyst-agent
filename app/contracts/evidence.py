@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-from app.contracts.common import AnalysisOp
+from app.contracts.common import AnalysisOp, ApiModel
 
 EvidenceFlag = Literal["low_sample", "truncated_input", "top_k_sample"]
 
 
-class EvidenceItem(BaseModel):
+class EvidenceItem(ApiModel):
     evidence_id: str
     op: AnalysisOp
     metric: str
@@ -25,19 +25,19 @@ class EvidenceItem(BaseModel):
     flags: list[EvidenceFlag] = Field(default_factory=list)
 
 
-class ChartPoint(BaseModel):
+class ChartPoint(ApiModel):
     x: str
     y: float
     x_value: float | None = None
     label: str | None = None
 
 
-class ChartSeries(BaseModel):
+class ChartSeries(ApiModel):
     name: str
     points: list[ChartPoint]
 
 
-class ChartSpec(BaseModel):
+class ChartSpec(ApiModel):
     chart_id: str
     kind: Literal["bar", "line", "histogram", "scatter"]
     title: str
@@ -47,7 +47,7 @@ class ChartSpec(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
 
 
-class TableSpec(BaseModel):
+class TableSpec(ApiModel):
     table_id: str
     title: str
     columns: list[str]

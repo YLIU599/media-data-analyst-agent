@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "v2-*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - run: uv sync --frozen --extra dev
+      - run: uv run ruff check app tests pipelines scripts
+      - run: uv run pytest -q
+      - name: OpenAPI contract is in sync with the frontend copy
+        run: |
+          uv run python scripts/export_openapi.py /tmp/openapi.json
+          diff -u frontend/openapi.json /tmp/openapi.json
+
+  pipeline:
+    name: Lakehouse pipeline (PySpark + Delta, synthetic snapshots)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - run: uv sync --frozen --extra dev --extra pipeline
+      - name: Incremental MERGE, idempotency and data-quality gates
+        run: uv run pytest pipelines/tests -v -s
+
+  frontend:
+    name: Frontend typecheck, tests and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Generated API types match openapi.json
+        run: |
+          npm run gen:api
+          git diff --exit-code src/api/schema.d.ts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
