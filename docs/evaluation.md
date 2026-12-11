@@ -40,7 +40,7 @@ Latest run: 2026-12-11 13:32 UTC, `vertex_ai/gemini-3.5-flash`, IMDb from the Da
 
 The two failed questions timed out while the model provider was returning HTTP 429 (quota exhausted): one retrieval step alone took 130 seconds of retries. The previous run of the same set ([13:14 UTC](../evals/results/20261211T131406Z_vertex-ai-gemini-3.5-flash.md)), before provider retries and the separate critic budget were added, ended 13 / 16 with 49 / 50 findings verified.
 
-What this shows: the checks work as designed. Every injected error was caught, wrong numbers produced by the model were flagged rather than shown as findings, and out-of-scope or ambiguous questions ended without tool calls. What it does not show: low latency. Agent mode spends one to two minutes per question and depends on provider quota; the deterministic mode is the fast path.
+Every injected error was caught, wrong numbers written by the model were flagged instead of shown as findings, and the out-of-scope and ambiguous questions ended without tool calls. Latency is the weak point: agent mode takes one to two minutes per question and depends on provider quota. The deterministic mode is the fast path.
 
 ## What earlier runs showed and what changed
 

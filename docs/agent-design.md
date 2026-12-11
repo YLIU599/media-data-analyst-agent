@@ -58,7 +58,7 @@ Implemented in [`app/analysis/assemble.py`](../app/analysis/assemble.py):
 
 ## Cost and latency
 
-A typical comparison question makes about ten model calls (orchestrator turns, two to three per specialist, one critic call). A measured run on 2025 Bangumi seasons took 114 seconds with 23k input and 11k output tokens; most of the time was model latency and the first Bangumi fetch. The deterministic mode runs the same tools with no model calls and returns template findings in about a second once data is cached.
+A typical comparison question makes about ten model calls (orchestrator turns, two to three per specialist, one critic call). In the latest evaluation run, completed questions took a median of 101 seconds, with 9.2 model calls and about 26,000 tokens per run on average ([results](evaluation.md)); most of that time is model latency. The deterministic mode runs the same tools with no model calls and returns template findings in seconds.
 
 ## Tests
 

@@ -5,9 +5,11 @@ Ask questions about anime, movie and TV ratings in plain English. An orchestrato
 Two real data sources sit behind one interface:
 
 - **Bangumi** (bgm.tv), an anime rating community, queried live through its public API.
-- **IMDb**, served from a lakehouse built with **PySpark and Delta Lake on Databricks** (bronze, silver, gold) and queried through **Databricks SQL** with named, parameterised queries.
+- **IMDb**, served from a lakehouse built with PySpark and Delta Lake on Databricks (bronze, silver, gold) and queried through Databricks SQL with named, parameterised queries.
 
 **Live demo:** https://media-data-analyst-agent-407136000438.us-central1.run.app (checked 2026-12-11; Bangumi is queried live, IMDb from the Databricks SQL warehouse. Agent runs take one to two minutes and are rate-limited; the serverless warehouse may need a few seconds to wake up.)
+
+There are two modes. In agent mode you type a question. In deterministic mode ("Build a plan" in the UI) you pick the source, cohorts and analyses in a form, and the same tools run with no model calls, so it returns in seconds.
 
 ![Analysis view: findings with evidence IDs, exploratory hypotheses and charts](docs/images/analysis-view.png)
 
@@ -65,7 +67,7 @@ The orchestrator decides scope and delegates. Code assigns the IDs and passes da
 
 | Mechanism | What it does |
 |---|---|
-| Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. Models do no arithmetic. |
+| Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. The models are told to quote these values, not to compute their own. |
 | Typed outputs | Every agent returns a Pydantic model (OpenAI Agents SDK `output_type`); findings must cite evidence IDs. |
 | Numeric verifier | Code extracts each number from a statement and checks it is a correct rounding of a value in the evidence that statement cites. A wrong digit moves the finding to "flagged", even if the critic approved it. |
 | Critic | A separate agent labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims. If the critic fails, the run says so and findings rest on the numeric check alone. |
@@ -120,11 +122,25 @@ Models do not write SQL. [`app/sources/imdb/queries.py`](app/sources/imdb/querie
 
 More in [docs/decisions.md](docs/decisions.md).
 
+## Evaluation
+
+16 questions (7 on Bangumi, 5 on IMDb, 4 edge cases) are run in agent mode against the real model, the live Bangumi API and the Databricks SQL warehouse. Latest run, 2026-12-11:
+
+| Measure | Result |
+|---|---|
+| Runs that ended in the expected status | 14 / 16 (the other two timed out while the model provider was rate limiting) |
+| Findings whose numbers all match the evidence they cite | 51 / 55 (the other 4 were flagged) |
+| Injected wrong number caught by the verifier, and by the critic | 9 / 9 and 9 / 9 |
+| Injected causal claim labelled unsupported by the critic | 12 / 12 |
+| Latency of completed runs, median | 101 s |
+
+Method, per-question results and limitations: [docs/evaluation.md](docs/evaluation.md).
+
 ## Verification status
 
 | Capability | Status |
 |---|---|
-| Full IMDb snapshot through bronze, silver (MERGE) and gold on Databricks, with 27 quality checks | Verified on Databricks (13.1M + 1.7M rows, 2026-12-11) |
+| Full IMDb snapshot through bronze, silver (MERGE) and gold on Databricks; 27 data-quality check results, all passed | Verified on Databricks (13.1M + 1.7M rows, 2026-12-11) |
 | Idempotent re-run of a snapshot (no inserts, updates or deletes) | Verified on Databricks; tested in CI |
 | Incremental MERGE across two snapshots (inserts, updates, soft deletes) | Tested in CI on synthetic snapshots; Databricks run with a second real snapshot pending |
 | Agents answering questions from IMDb gold tables via Databricks SQL | Verified (live demo and local runs) |
