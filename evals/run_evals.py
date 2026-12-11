@@ -203,7 +203,7 @@ def summarize(results: list[dict], probe: dict | None, model: str, imdb_backend:
         "tokens_mean": round(statistics.mean(r["input_tokens"] + r["output_tokens"] for r in scored)) if scored else None,
     }
     lines = [
-        f"Model: `{model}`. IMDb backend: `{imdb_backend}`. Date: {datetime.now(timezone.utc).date().isoformat()}.",
+        f"Model: `{model}`. IMDb backend: `{imdb_backend}`. Run: {datetime.now(timezone.utc).isoformat(timespec='minutes')}.",
         "",
         "| Metric | Result |",
         "|---|---|",
@@ -257,10 +257,12 @@ async def main() -> None:
 
     summary, markdown = summarize(results, probe, settings.agent_model, imdb_backend)
     RESULTS.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")  # one file per run; nothing is overwritten
     model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", settings.agent_model)
-    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model, "imdb_backend": imdb_backend}
+    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model,
+               "imdb_backend": imdb_backend, "concurrency": args.concurrency}
     (RESULTS / f"{stamp}_{model_slug}.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    (RESULTS / f"{stamp}_{model_slug}.md").write_text(markdown, encoding="utf-8")
     (RESULTS / "latest.md").write_text(markdown, encoding="utf-8")
     print(markdown)
 

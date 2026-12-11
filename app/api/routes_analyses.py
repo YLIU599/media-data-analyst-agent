@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Request
 
 from app.api.errors import ERROR_RESPONSES
 from app.contracts.report import AnalysisRun, AnalyzeRequest
@@ -18,11 +18,6 @@ async def create_analysis(body: AnalyzeRequest, request: Request) -> AnalysisRun
     run = await analyze(body, registry=state.registry, settings=state.settings)
     await state.store.save(run)
     return run
-
-
-@router.get("/analyses", response_model=list[AnalysisRun], responses=ERROR_RESPONSES)
-async def list_analyses(request: Request, limit: int = Query(default=10, ge=1, le=50)) -> list[AnalysisRun]:
-    return await request.app.state.store.recent(limit)
 
 
 @router.get("/analyses/{run_id}", response_model=AnalysisRun, responses=ERROR_RESPONSES)

@@ -1,0 +1,1598 @@
+{
+  "run_id": "3cb5b5b6de88447a",
+  "created_at": "2026-12-11T08:58:50.284807Z",
+  "mode": "agent",
+  "status": "completed",
+  "question": "Compare Drama and Comedy movies released 2010-2019 on IMDb.",
+  "cohorts": null,
+  "source": "imdb",
+  "backend": "databricks-sql",
+  "data_as_of": "2026-12-11",
+  "answer": "On IMDb, Drama movies (8,017 titles) released between 2010 and 2019 received a higher average rating of 6.32 compared to Comedy movies (4,609 titles) which averaged 5.95. Although Drama movies gathered more total votes overall, Comedy movies had a slightly higher average popularity per title with 26,644.32 votes compared to Drama's 25,273.81 votes. Over the decade, both genres experienced a decline in their annual average ratings—from 6.42 to 6.25 for Drama and 6.14 to 5.87 for Comedy—alongside a steady increase in the volume of releases.",
+  "answer_numeric_check": "verified",
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "There are 8,017 Drama movies from the 2010–2019 decade compared to 4,609 Comedy movies. Drama movies received a higher overall average rating, with a mean score of 6.32 and a median of 6.40, which are 0.36 and 0.30 points higher than Comedies' mean score of 5.95 and median score of 6.10, respectively.",
+      "evidence_ids": [
+        "E45",
+        "E61",
+        "E46",
+        "E47",
+        "E67",
+        "E68",
+        "E62",
+        "E63"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The number of titles, mean and median scores, and their differences for both genres are fully supported by the cited evidence.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F3",
+      "statement": "While Drama movies accumulated significantly more votes in total (202,620,100 votes) than Comedy movies (122,803,656 votes) due to the larger volume of titles, Comedy movies had a slightly higher average popularity per title with a mean of 26,644.32 votes compared to Dramas' average of 25,273.81 votes (representing a -5.14% difference in mean votes for Drama relative to Comedy).",
+      "evidence_ids": [
+        "E50",
+        "E66",
+        "E65",
+        "E49",
+        "E69"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The total votes, mean votes, and percentage difference in mean votes are correctly stated and supported by the evidence.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F5",
+      "statement": "Over the course of the decade, the average annual rating of Drama movies declined by 0.16 points from its peak of 6.42 in 2010 to 6.25 in 2019, even as the annual number of Drama titles increased from 621 to 976. Over the same period, Comedy movies saw their annual average rating decline by 0.27 points from its peak of 6.14 in 2010 to 5.87 in 2019, while the annual number of Comedy titles grew from 386 to 517.",
+      "evidence_ids": [
+        "E23",
+        "E41",
+        "E43",
+        "E44",
+        "E24",
+        "E42",
+        "E1",
+        "E19",
+        "E21",
+        "E22",
+        "E2",
+        "E20"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The annual ratings, title counts, and changes over the decade for both genres are fully supported by the evidence.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F2",
+      "statement": "The distribution of ratings shows that Drama movies score higher than Comedy movies across the board; the 25th percentile for Dramas is 5.80 and the 75th percentile is 7.00, whereas Comedies have a 25th percentile of 5.40 and a 75th percentile of 6.70. Furthermore, 3.09% of Drama titles achieved an IMDb rating of 8.0 or higher, compared to only 1.76% of Comedy titles.",
+      "evidence_ids": [
+        "E57",
+        "E58",
+        "E52",
+        "E53",
+        "E59",
+        "E54"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The 25th and 75th percentiles, as well as the percentages of titles scoring 8.0 or higher, match the cited evidence exactly.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F4",
+      "statement": "Both genres score higher when averages are weighted by title popularity, with Dramas reaching a vote-weighted mean of 7.07 and Comedies reaching 6.78.",
+      "evidence_ids": [
+        "E48",
+        "E64"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The vote-weighted mean scores for both genres are accurate and supported by the evidence.",
+      "status": "evidence_backed"
+    }
+  ],
+  "flagged_findings": [],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "The decline in average annual ratings for both genres over the decade could be associated with the rapid growth in the volume of titles, which may have introduced a higher proportion of lower-rated independent or niche releases.",
+      "rationale": "Finding F5 shows that as the number of titles increased over the decade (from 621 to 976 for Dramas, and 386 to 517 for Comedies), the average annual ratings declined for both genres.",
+      "supporting_finding_ids": [
+        "F5"
+      ],
+      "test_suggestion": "Analyze the annual ratings trend while controlling for budget size or distribution scale to see if the decline is concentrated among lower-budget or limited-release films.",
+      "confidence": "medium",
+      "critic_label": "plausible_untested",
+      "critic_reason": "The hypothesis proposes a plausible explanation for the decline in ratings over time, which is not tested by the current data.",
+      "status": "exploratory"
+    },
+    {
+      "hypothesis_id": "H2",
+      "statement": "Comedy movies may have a higher average popularity per title because the genre has a smaller long tail of low-vote independent films compared to Drama.",
+      "rationale": "Findings F1 and F3 show that although there are nearly twice as many Drama movies and they accumulate significantly more total votes, Comedy movies maintain a higher average vote count per title.",
+      "supporting_finding_ids": [
+        "F1",
+        "F3"
+      ],
+      "test_suggestion": "Calculate the median votes for both genres and compare the proportion of titles in each genre that have fewer than 1,000 votes to evaluate the impact of a low-vote long tail.",
+      "confidence": "medium",
+      "critic_label": "plausible_untested",
+      "critic_reason": "The hypothesis offers a plausible explanation regarding the distribution of votes, which is untested.",
+      "status": "exploratory"
+    },
+    {
+      "hypothesis_id": "H3",
+      "statement": "The overall higher ratings for Drama movies across the distribution could be due to systematic user behavior where dramatic themes are evaluated more favorably than comedy on user-generated platforms.",
+      "rationale": "Findings F1 and F2 indicate that Drama movies score higher across the board, including the 25th percentile, median, 75th percentile, and the proportion of highly rated titles.",
+      "supporting_finding_ids": [
+        "F1",
+        "F2"
+      ],
+      "test_suggestion": "Compare the IMDb rating differences between Drama and Comedy to rating differences on critic-focused platforms (like Metacritic) to see if the genre rating gap is platform-specific.",
+      "confidence": "low",
+      "critic_label": "plausible_untested",
+      "critic_reason": "The hypothesis suggests a plausible psychological or platform-specific bias in rating behavior, which is untested.",
+      "status": "exploratory"
+    }
+  ],
+  "caveats": [
+    "Genres on IMDb are not mutually exclusive, meaning some movies might be classified as both Drama and Comedy.",
+    "Popularity is measured solely by user vote counts, which may favor widely distributed mainstream films.",
+    "Data coverage is restricted to IMDb's non-commercial dataset as of December 11, 2026."
+  ],
+  "critic": {
+    "verdict": "pass",
+    "summary": "All findings are fully supported by the evidence, and all hypotheses are plausible and remain untested by the provided data.",
+    "model": "vertex_ai/gemini-3.5-flash"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2010",
+      "value": 6.1381,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E2",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2010",
+      "value": 386.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E3",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2011",
+      "value": 5.9699,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2011.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E4",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2011",
+      "value": 419.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2011.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E5",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2012",
+      "value": 5.8848,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2012.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E6",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2012",
+      "value": 415.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2012.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E7",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2013",
+      "value": 5.9284,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2013.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E8",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2013",
+      "value": 423.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2013.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E9",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2014",
+      "value": 5.9971,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2014.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E10",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2014",
+      "value": 478.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2014.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E11",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2015",
+      "value": 5.9921,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2015.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E12",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2015",
+      "value": 469.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2015.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E13",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2016",
+      "value": 5.8982,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2016.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E14",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2016",
+      "value": 495.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2016.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E15",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2017",
+      "value": 5.9277,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2017.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E16",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2017",
+      "value": 509.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2017.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E17",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2018",
+      "value": 5.9749,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2018.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E18",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2018",
+      "value": 498.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2018.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E19",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2019",
+      "value": 5.8696,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating of titles in 2019.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E20",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2019",
+      "value": 517.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in 2019.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E21",
+      "op": "trend",
+      "metric": "mean_score_change",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2010 to 2019",
+      "value": -0.2685,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Mean IMDb rating in 2019 minus mean in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E22",
+      "op": "trend",
+      "metric": "highest_mean_score_period",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": "2010",
+      "value": 6.1381,
+      "text_value": "2010",
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Period with the highest mean IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E23",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2010",
+      "value": 6.4177,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E24",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2010",
+      "value": 621.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E25",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2011",
+      "value": 6.3598,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2011.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E26",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2011",
+      "value": 654.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2011.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E27",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2012",
+      "value": 6.31,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2012.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E28",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2012",
+      "value": 688.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2012.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E29",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2013",
+      "value": 6.3779,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2013.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E30",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2013",
+      "value": 742.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2013.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E31",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2014",
+      "value": 6.315,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2014.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E32",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2014",
+      "value": 811.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2014.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E33",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2015",
+      "value": 6.2499,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2015.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E34",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2015",
+      "value": 807.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2015.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E35",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2016",
+      "value": 6.3347,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2016.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E36",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2016",
+      "value": 880.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2016.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E37",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2017",
+      "value": 6.3045,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2017.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E38",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2017",
+      "value": 894.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2017.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E39",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2018",
+      "value": 6.3133,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2018.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E40",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2018",
+      "value": 944.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2018.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E41",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2019",
+      "value": 6.2541,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating of titles in 2019.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E42",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2019",
+      "value": 976.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Titles in 2019.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E43",
+      "op": "trend",
+      "metric": "mean_score_change",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2010 to 2019",
+      "value": -0.1636,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Mean IMDb rating in 2019 minus mean in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E44",
+      "op": "trend",
+      "metric": "highest_mean_score_period",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": "2010",
+      "value": 6.4177,
+      "text_value": "2010",
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "Period with the highest mean IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E45",
+      "op": "cohort_compare",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 8017.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D1"
+      ],
+      "method": "Number of titles in the cohort after filters.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E46",
+      "op": "cohort_compare",
+      "metric": "mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 6.3188,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D1"
+      ],
+      "method": "Unweighted mean IMDb rating across titles.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E47",
+      "op": "cohort_compare",
+      "metric": "median_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 6.4,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Median IMDb rating, exact, from score value counts.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E48",
+      "op": "cohort_compare",
+      "metric": "weighted_mean_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 7.0727,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D1"
+      ],
+      "method": "Mean IMDb rating weighted by each title's votes.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E49",
+      "op": "cohort_compare",
+      "metric": "mean_votes",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 25273.81,
+      "text_value": null,
+      "unit": "votes per title",
+      "dataset_ids": [
+        "D1"
+      ],
+      "method": "Mean votes per title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E50",
+      "op": "cohort_compare",
+      "metric": "total_votes",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 202620100.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D1"
+      ],
+      "method": "Total votes across titles.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E51",
+      "op": "rating_distribution",
+      "metric": "median_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 6.1,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D6"
+      ],
+      "method": "Median IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E52",
+      "op": "rating_distribution",
+      "metric": "p25_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 5.4,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D6"
+      ],
+      "method": "25th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E53",
+      "op": "rating_distribution",
+      "metric": "p75_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 6.7,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D6"
+      ],
+      "method": "75th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E54",
+      "op": "rating_distribution",
+      "metric": "share_score_ge_8",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 1.76,
+      "text_value": null,
+      "unit": "%",
+      "dataset_ids": [
+        "D6"
+      ],
+      "method": "Share of titles with IMDb rating >= 8.0.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E55",
+      "op": "rating_distribution",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 4609.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D6"
+      ],
+      "method": "Titles in the distribution.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E56",
+      "op": "rating_distribution",
+      "metric": "median_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 6.4,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D7"
+      ],
+      "method": "Median IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E57",
+      "op": "rating_distribution",
+      "metric": "p25_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 5.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D7"
+      ],
+      "method": "25th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E58",
+      "op": "rating_distribution",
+      "metric": "p75_score",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 7.0,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D7"
+      ],
+      "method": "75th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E59",
+      "op": "rating_distribution",
+      "metric": "share_score_ge_8",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 3.09,
+      "text_value": null,
+      "unit": "%",
+      "dataset_ids": [
+        "D7"
+      ],
+      "method": "Share of titles with IMDb rating >= 8.0.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E60",
+      "op": "rating_distribution",
+      "metric": "n_titles",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "subject": null,
+      "value": 8017.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D7"
+      ],
+      "method": "Titles in the distribution.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E61",
+      "op": "cohort_compare",
+      "metric": "n_titles",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 4609.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Number of titles in the cohort after filters.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E62",
+      "op": "cohort_compare",
+      "metric": "mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 5.9545,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Unweighted mean IMDb rating across titles.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E63",
+      "op": "cohort_compare",
+      "metric": "median_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 6.1,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D8"
+      ],
+      "method": "Median IMDb rating, exact, from score value counts.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E64",
+      "op": "cohort_compare",
+      "metric": "weighted_mean_score",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 6.7757,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating weighted by each title's votes.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E65",
+      "op": "cohort_compare",
+      "metric": "mean_votes",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 26644.32,
+      "text_value": null,
+      "unit": "votes per title",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean votes per title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E66",
+      "op": "cohort_compare",
+      "metric": "total_votes",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 122803656.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Total votes across titles.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E67",
+      "op": "cohort_compare",
+      "metric": "mean_score_diff",
+      "cohort_label": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 0.3643,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [],
+      "method": "Mean IMDb rating of Drama Movies (2010-2019) minus that of Comedy Movies (2010-2019).",
+      "flags": []
+    },
+    {
+      "evidence_id": "E68",
+      "op": "cohort_compare",
+      "metric": "median_score_diff",
+      "cohort_label": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": 0.3,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [],
+      "method": "Median IMDb rating of Drama Movies (2010-2019) minus that of Comedy Movies (2010-2019).",
+      "flags": []
+    },
+    {
+      "evidence_id": "E69",
+      "op": "cohort_compare",
+      "metric": "mean_votes_pct_diff",
+      "cohort_label": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+      "subject": null,
+      "value": -5.14,
+      "text_value": null,
+      "unit": "%",
+      "dataset_ids": [],
+      "method": "Relative difference in mean votes per title, Drama Movies (2010-2019) vs Comedy Movies (2010-2019).",
+      "flags": []
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "D1",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Cohort totals for Drama Movies (2010-2019)",
+      "n_rows": 1,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:00.366799Z",
+        "duration_ms": 2198,
+        "row_count": 1,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.cohort_summary",
+        "query_params": [
+          "genre=Drama",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year_genre"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D2",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Cohort totals for Comedy Movies (2010-2019)",
+      "n_rows": 1,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:00.381530Z",
+        "duration_ms": 2213,
+        "row_count": 1,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.cohort_summary",
+        "query_params": [
+          "genre=Comedy",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year_genre"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D3",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Comedy Movies (2010-2019) grouped by year",
+      "n_rows": 10,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:07.860045Z",
+        "duration_ms": 2282,
+        "row_count": 10,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.trend",
+        "query_params": [
+          "genre=Comedy",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year_genre"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D4",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Drama Movies (2010-2019) grouped by year",
+      "n_rows": 10,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:07.863055Z",
+        "duration_ms": 2287,
+        "row_count": 10,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.trend",
+        "query_params": [
+          "genre=Drama",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year_genre"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D5",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Titles per score value for Drama Movies (2010-2019)",
+      "n_rows": 77,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:08.716424Z",
+        "duration_ms": 3144,
+        "row_count": 77,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.rating_value_counts",
+        "query_params": [
+          "genre=Drama",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_genres",
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D6",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Titles per score value for Comedy Movies (2010-2019)",
+      "n_rows": 78,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:08.718432Z",
+        "duration_ms": 3144,
+        "row_count": 78,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.rating_value_counts",
+        "query_params": [
+          "genre=Comedy",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_genres",
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D7",
+      "cohort_label": "Drama Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Titles per score value for Drama Movies (2010-2019)",
+      "n_rows": 77,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:08.721444Z",
+        "duration_ms": 3152,
+        "row_count": 77,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.rating_value_counts",
+        "query_params": [
+          "genre=Drama",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_genres",
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D8",
+      "cohort_label": "Comedy Movies (2010-2019)",
+      "kind": "aggregate",
+      "description": "Titles per score value for Comedy Movies (2010-2019)",
+      "n_rows": 78,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:58:10.105967Z",
+        "duration_ms": 1380,
+        "row_count": 78,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.rating_value_counts",
+        "query_params": [
+          "genre=Comedy",
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=2010",
+          "year_to=2019"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_genres",
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    }
+  ],
+  "steps": [
+    {
+      "seq": 1,
+      "name": "fetch cohort totals",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2198,
+      "detail": "Drama Movies (2010-2019)"
+    },
+    {
+      "seq": 2,
+      "name": "fetch cohort totals",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2213,
+      "detail": "Comedy Movies (2010-2019)"
+    },
+    {
+      "seq": 3,
+      "name": "retrieval specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 7338,
+      "detail": null
+    },
+    {
+      "seq": 4,
+      "name": "fetch trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2292,
+      "detail": "Comedy Movies (2010-2019) by year"
+    },
+    {
+      "seq": 5,
+      "name": "trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2293,
+      "detail": "Comedy Movies (2010-2019) by year"
+    },
+    {
+      "seq": 6,
+      "name": "fetch trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2295,
+      "detail": "Drama Movies (2010-2019) by year"
+    },
+    {
+      "seq": 7,
+      "name": "trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2296,
+      "detail": "Drama Movies (2010-2019) by year"
+    },
+    {
+      "seq": 8,
+      "name": "fetch score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 3148,
+      "detail": "Drama Movies (2010-2019)"
+    },
+    {
+      "seq": 9,
+      "name": "fetch score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 3150,
+      "detail": "Comedy Movies (2010-2019)"
+    },
+    {
+      "seq": 10,
+      "name": "score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 3152,
+      "detail": "Comedy Movies (2010-2019)"
+    },
+    {
+      "seq": 11,
+      "name": "fetch score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 3154,
+      "detail": "Drama Movies (2010-2019)"
+    },
+    {
+      "seq": 12,
+      "name": "score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 3155,
+      "detail": "Drama Movies (2010-2019)"
+    },
+    {
+      "seq": 13,
+      "name": "fetch score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1388,
+      "detail": "Comedy Movies (2010-2019)"
+    },
+    {
+      "seq": 14,
+      "name": "compare cohorts",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 4539,
+      "detail": "Drama Movies (2010-2019), Comedy Movies (2010-2019)"
+    },
+    {
+      "seq": 15,
+      "name": "eda specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 20375,
+      "detail": null
+    },
+    {
+      "seq": 16,
+      "name": "hypothesis specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 11900,
+      "detail": null
+    },
+    {
+      "seq": 17,
+      "name": "orchestrator",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 50916,
+      "detail": null
+    },
+    {
+      "seq": 18,
+      "name": "critic",
+      "agent": "critic",
+      "status": "ok",
+      "duration_ms": 6284,
+      "detail": null
+    }
+  ],
+  "usage": {
+    "llm_calls": 10,
+    "input_tokens": 26189,
+    "output_tokens": 12476,
+    "total_ms": 57431,
+    "models": [
+      "vertex_ai/gemini-3.5-flash"
+    ]
+  },
+  "note": "Real agent run against IMDb gold tables served by the Databricks SQL warehouse (snapshot 2026-12-11), model vertex_ai/gemini-3.5-flash. Charts and tables omitted."
+}

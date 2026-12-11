@@ -51,6 +51,7 @@ class Settings(BaseSettings):
 
     # Abuse and cost protection for the public demo
     rate_limit_enabled: bool = True
+    rate_limit_trusted_proxy_hops: int = 1  # X-Forwarded-For entries appended by our own proxies
     rate_limit_agent_per_hour: int = 10
     rate_limit_agent_daily_global: int = 300
     rate_limit_deterministic_per_minute: int = 30

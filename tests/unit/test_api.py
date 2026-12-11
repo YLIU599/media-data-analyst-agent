@@ -54,7 +54,8 @@ def test_deterministic_bangumi_run(client):
 
     fetched = client.get(f"/api/v2/analyses/{run['run_id']}").json()
     assert fetched["run_id"] == run["run_id"]
-    assert client.get("/api/v2/analyses?limit=5").json()[0]["run_id"] == run["run_id"]
+    # Other people's runs are never listed; a run is only reachable by its id.
+    assert client.get("/api/v2/analyses").status_code in (404, 405)
 
 
 def test_deterministic_imdb_run_uses_named_queries(client):
@@ -114,3 +115,13 @@ def test_openapi_exposes_v2_contract(client):
     spec = client.get("/openapi.json").json()
     assert {"/api/v2/sources", "/api/v2/analyses", "/api/v2/analyses/{run_id}"} <= set(spec["paths"])
     assert "AnalysisRun" in spec["components"]["schemas"]
+
+
+def test_rate_limit_ignores_client_supplied_forwarded_for(settings, registry):
+    settings.rate_limit_enabled = True
+    settings.rate_limit_deterministic_per_minute = 1
+    client = TestClient(create_app(settings=settings, registry=registry))
+    # A spoofed leftmost entry changes on every call; the entry our proxy appended stays the same.
+    first = client.post("/api/v2/analyses", json=IMDB_PLAN, headers={"X-Forwarded-For": "1.1.1.1, 9.9.9.9"})
+    second = client.post("/api/v2/analyses", json=IMDB_PLAN, headers={"X-Forwarded-For": "2.2.2.2, 9.9.9.9"})
+    assert first.status_code == 200 and second.status_code == 429

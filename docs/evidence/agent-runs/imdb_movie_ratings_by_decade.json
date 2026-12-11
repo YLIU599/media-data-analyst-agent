@@ -1,0 +1,1251 @@
+{
+  "run_id": "0889132e7d5a4668",
+  "created_at": "2026-12-11T08:56:34.890133Z",
+  "mode": "agent",
+  "status": "completed",
+  "question": "How have IMDb ratings of movies changed by decade since 1970, and which decades had the most highly rated films?",
+  "cohorts": null,
+  "source": "imdb",
+  "backend": "databricks-sql",
+  "data_as_of": "2026-12-11",
+  "answer": "Average IMDb movie ratings generally declined by decade, dropping from 6.46 in the 1970s to a low of 6.07 in the 2010s, before recovering slightly to 6.10 in the 2020s. The 1970s had the highest average rating at 6.46, which is 0.36 points higher than the 2020s average. Over the same timeframe, the volume of tracked movies surged dramatically from 2,632 in the 1970s to a peak of 14,575 in the 2010s.",
+  "answer_numeric_check": "verified",
+  "findings": [
+    {
+      "finding_id": "F1",
+      "statement": "The average IMDb movie rating by decade started at 6.46 in the 1970s, declined to 6.27 in the 1980s, recovered slightly to 6.33 in the 1990s, and then fell to 6.20 in the 2000s and a low of 6.07 in the 2010s before ending at 6.10 in the 2020s.",
+      "evidence_ids": [
+        "E1",
+        "E3",
+        "E5",
+        "E7",
+        "E9",
+        "E11"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The average IMDb ratings for each decade match the values in the cited evidence exactly.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F2",
+      "statement": "The highest average rating period was the 1970s with a mean score of 6.46, and the average IMDb rating decreased by 0.36 points overall between the 1970s and 2020s.",
+      "evidence_ids": [
+        "E13",
+        "E14"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The highest average rating period and the overall decrease in rating match the cited evidence.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F3",
+      "statement": "The volume of movies tracked per decade increased significantly over time, rising from 2,632 titles in the 1970s to 3,387 in the 1980s, 4,353 in the 1990s, 8,501 in the 2000s, and peaking at 14,575 in the 2010s before dropping to 10,286 in the 2020s.",
+      "evidence_ids": [
+        "E2",
+        "E4",
+        "E6",
+        "E8",
+        "E10",
+        "E12"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The movie counts per decade match the cited evidence exactly.",
+      "status": "evidence_backed"
+    },
+    {
+      "finding_id": "F4",
+      "statement": "Across the entire 1970–2027 period, movies had a median rating of 6.30, with 3.79% of the 43,734 titles scoring a rating of 8.0 or higher.",
+      "evidence_ids": [
+        "E15",
+        "E18",
+        "E19"
+      ],
+      "numeric_check": "verified",
+      "numeric_detail": null,
+      "critic_support": "supported",
+      "critic_reason": "The median rating, percentage of highly rated movies, and total title count match the cited evidence.",
+      "status": "evidence_backed"
+    }
+  ],
+  "flagged_findings": [],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "The decline in average ratings could be due to a disproportionate increase in lower-rated films as the total volume of tracked movies surged.",
+      "rationale": "While the volume of movies increased significantly from the 1970s to the 2010s (F3), the average rating steadily declined over the same period (F1, F2). This suggests that the added volume may have consisted largely of below-average titles.",
+      "supporting_finding_ids": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "test_suggestion": "Analyze the rating distribution for each decade to see if the proportion of movies rated below the historical median of 6.30 grew as the volume of tracked movies increased.",
+      "confidence": "medium",
+      "critic_label": "plausible_untested",
+      "critic_reason": "The hypothesis proposes a plausible explanation for the decline in ratings that is not directly tested by the provided data.",
+      "status": "exploratory"
+    },
+    {
+      "hypothesis_id": "H2",
+      "statement": "The higher average rating of older decades like the 1970s may reflect a survivorship bias, where only highly regarded older movies remain widely rated on the platform today.",
+      "rationale": "The 1970s had the highest average rating (F2) but also the lowest volume of tracked movies (F3). If lower-rated films from that era have been forgotten or are missing from the platform, this selection bias could artificially inflate the average score of earlier decades.",
+      "supporting_finding_ids": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "test_suggestion": "Compare the average number of user votes per movie across different decades to determine if older movies have significantly higher vote counts, which would suggest that only better-known films are being rated.",
+      "confidence": "medium",
+      "critic_label": "plausible_untested",
+      "critic_reason": "The hypothesis proposes a plausible survivorship bias explanation that is not directly tested by the provided data.",
+      "status": "exploratory"
+    }
+  ],
+  "caveats": [
+    "The dataset does not provide a decade-by-decade breakdown of the exact count or percentage of highly rated movies (e.g., rated 8.0 or above), so the comparison of highly rated films is based on the decade's average rating.",
+    "Older films may suffer from survivorship bias, where only highly-regarded older movies continue to receive ratings from modern IMDb users."
+  ],
+  "critic": {
+    "verdict": "pass",
+    "summary": "All findings are fully supported by the cited evidence, and the hypotheses are plausible and remain untested by the current data.",
+    "model": "vertex_ai/gemini-3.5-flash"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1970",
+      "value": 6.4628,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 1970.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E2",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1970",
+      "value": 2632.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 1970.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E3",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1980",
+      "value": 6.2691,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 1980.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E4",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1980",
+      "value": 3387.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 1980.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E5",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1990",
+      "value": 6.3307,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 1990.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E6",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1990",
+      "value": 4353.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 1990.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E7",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2000",
+      "value": 6.1995,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 2000.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E8",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2000",
+      "value": 8501.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 2000.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E9",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2010",
+      "value": 6.0711,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E10",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2010",
+      "value": 14575.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 2010.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E11",
+      "op": "trend",
+      "metric": "mean_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2020",
+      "value": 6.1008,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating of titles in 2020.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E12",
+      "op": "trend",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "2020",
+      "value": 10286.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Titles in 2020.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E13",
+      "op": "trend",
+      "metric": "mean_score_change",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1970 to 2020",
+      "value": -0.3621,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Mean IMDb rating in 2020 minus mean in 1970.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E14",
+      "op": "trend",
+      "metric": "highest_mean_score_period",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "1970",
+      "value": 6.4628,
+      "text_value": "1970",
+      "unit": "score",
+      "dataset_ids": [
+        "D2"
+      ],
+      "method": "Period with the highest mean IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E15",
+      "op": "rating_distribution",
+      "metric": "median_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 6.3,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Median IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E16",
+      "op": "rating_distribution",
+      "metric": "p25_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 5.5,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "25th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E17",
+      "op": "rating_distribution",
+      "metric": "p75_score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 7.0,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "75th percentile of IMDb rating.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E18",
+      "op": "rating_distribution",
+      "metric": "share_score_ge_8",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 3.79,
+      "text_value": null,
+      "unit": "%",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Share of titles with IMDb rating >= 8.0.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E19",
+      "op": "rating_distribution",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 43734.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D3"
+      ],
+      "method": "Titles in the distribution.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E20",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Sohla: Celebration Under the Grey Sky",
+      "value": 10.0,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E21",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Sohla: Celebration Under the Grey Sky",
+      "value": 1264.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E22",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Signal at 11:30",
+      "value": 10.0,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E23",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Signal at 11:30",
+      "value": 1006.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E24",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Seethannapeta Gate",
+      "value": 9.9,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E25",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Seethannapeta Gate",
+      "value": 2555.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E26",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Maa Ramudu Andarivadu",
+      "value": 9.9,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E27",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Maa Ramudu Andarivadu",
+      "value": 1017.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E28",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Dashami",
+      "value": 9.9,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E29",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Dashami",
+      "value": 1012.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E30",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Om Ka Hari",
+      "value": 9.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E31",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Om Ka Hari",
+      "value": 5039.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E32",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Jhaad Phoonk",
+      "value": 9.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E33",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Jhaad Phoonk",
+      "value": 1284.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E34",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "In Medias Res",
+      "value": 9.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E35",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "In Medias Res",
+      "value": 1180.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E36",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "321 (Love Marriage vs Arranged)",
+      "value": 9.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E37",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "321 (Love Marriage vs Arranged)",
+      "value": 1076.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E38",
+      "op": "top_titles",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Red Bag",
+      "value": 9.8,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E39",
+      "op": "top_titles",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Red Bag",
+      "value": 1044.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D4"
+      ],
+      "method": "votes of the title.",
+      "flags": []
+    },
+    {
+      "evidence_id": "E40",
+      "op": "score_popularity_gap",
+      "metric": "avg_gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": -0.0,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Mean gap (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E41",
+      "op": "score_popularity_gap",
+      "metric": "median_gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 0.0254,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Median gap (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E42",
+      "op": "score_popularity_gap",
+      "metric": "n_titles",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": null,
+      "value": 500.0,
+      "text_value": null,
+      "unit": "titles",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Titles in the gap sample.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E43",
+      "op": "score_popularity_gap",
+      "metric": "gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Lives of Others",
+      "value": 2.3039,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Title gap, positive side (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E44",
+      "op": "score_popularity_gap",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Lives of Others",
+      "value": 8.4,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E45",
+      "op": "score_popularity_gap",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Lives of Others",
+      "value": 449816.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "votes of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E46",
+      "op": "score_popularity_gap",
+      "metric": "gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Hunt",
+      "value": 2.2834,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Title gap, positive side (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E47",
+      "op": "score_popularity_gap",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Hunt",
+      "value": 8.3,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E48",
+      "op": "score_popularity_gap",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "The Hunt",
+      "value": 424393.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "votes of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E49",
+      "op": "score_popularity_gap",
+      "metric": "gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Suicide Squad",
+      "value": -2.9827,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Title gap, negative side (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E50",
+      "op": "score_popularity_gap",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Suicide Squad",
+      "value": 5.9,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E51",
+      "op": "score_popularity_gap",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Suicide Squad",
+      "value": 771256.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "votes of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E52",
+      "op": "score_popularity_gap",
+      "metric": "gap",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Twilight",
+      "value": -2.9325,
+      "text_value": null,
+      "unit": "z",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "Title gap, negative side (gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison; sample = the 500 most-voted titles per cohort).",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E53",
+      "op": "score_popularity_gap",
+      "metric": "score",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Twilight",
+      "value": 5.4,
+      "text_value": null,
+      "unit": "score",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "IMDb rating of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    },
+    {
+      "evidence_id": "E54",
+      "op": "score_popularity_gap",
+      "metric": "votes",
+      "cohort_label": "Movies (1970-2027)",
+      "subject": "Twilight",
+      "value": 540945.0,
+      "text_value": null,
+      "unit": "votes",
+      "dataset_ids": [
+        "D5"
+      ],
+      "method": "votes of the title.",
+      "flags": [
+        "truncated_input",
+        "top_k_sample"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "D1",
+      "cohort_label": "Movies (1970-2027)",
+      "kind": "aggregate",
+      "description": "Cohort totals for Movies (1970-2027)",
+      "n_rows": 1,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:55:45.236400Z",
+        "duration_ms": 2214,
+        "row_count": 1,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.cohort_summary",
+        "query_params": [
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=1970",
+          "year_to=2027"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D2",
+      "cohort_label": "Movies (1970-2027)",
+      "kind": "aggregate",
+      "description": "Movies (1970-2027) grouped by decade",
+      "n_rows": 6,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:55:52.883342Z",
+        "duration_ms": 1726,
+        "row_count": 6,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.trend",
+        "query_params": [
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=1970",
+          "year_to=2027"
+        ],
+        "tables": [
+          "workspace.imdb_gold.rating_summary_by_year"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D3",
+      "cohort_label": "Movies (1970-2027)",
+      "kind": "aggregate",
+      "description": "Titles per score value for Movies (1970-2027)",
+      "n_rows": 91,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:55:56.166131Z",
+        "duration_ms": 1885,
+        "row_count": 91,
+        "truncated": false,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.rating_value_counts",
+        "query_params": [
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=1970",
+          "year_to=2027"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D4",
+      "cohort_label": "Movies (1970-2027)",
+      "kind": "items",
+      "description": "Up to 10 titles of Movies (1970-2027) ordered by score",
+      "n_rows": 10,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:55:59.267801Z",
+        "duration_ms": 1771,
+        "row_count": 10,
+        "truncated": true,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.titles",
+        "query_params": [
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=1970",
+          "year_to=2027"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    },
+    {
+      "dataset_id": "D5",
+      "cohort_label": "Movies (1970-2027)",
+      "kind": "items",
+      "description": "Up to 500 titles of Movies (1970-2027) ordered by votes",
+      "n_rows": 500,
+      "provenance": {
+        "source": "imdb",
+        "backend": "databricks-sql",
+        "retrieved_at": "2026-12-11T08:56:04.173235Z",
+        "duration_ms": 1766,
+        "row_count": 500,
+        "truncated": true,
+        "cached": false,
+        "api_calls": [],
+        "coverage": null,
+        "query_id": "imdb.titles",
+        "query_params": [
+          "min_votes=1000",
+          "tt0=movie",
+          "year_from=1970",
+          "year_to=2027"
+        ],
+        "tables": [
+          "workspace.imdb_gold.title_ratings"
+        ],
+        "snapshot_date": "2026-12-11"
+      },
+      "warnings": []
+    }
+  ],
+  "steps": [
+    {
+      "seq": 1,
+      "name": "fetch cohort totals",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 2215,
+      "detail": "Movies (1970-2027)"
+    },
+    {
+      "seq": 2,
+      "name": "retrieval specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 13951,
+      "detail": null
+    },
+    {
+      "seq": 3,
+      "name": "fetch trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1731,
+      "detail": "Movies (1970-2027) by decade"
+    },
+    {
+      "seq": 4,
+      "name": "trend",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1732,
+      "detail": "Movies (1970-2027) by decade"
+    },
+    {
+      "seq": 5,
+      "name": "fetch score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1887,
+      "detail": "Movies (1970-2027)"
+    },
+    {
+      "seq": 6,
+      "name": "score distribution",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1888,
+      "detail": "Movies (1970-2027)"
+    },
+    {
+      "seq": 7,
+      "name": "fetch titles",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1775,
+      "detail": "Movies (1970-2027), top 10 by score"
+    },
+    {
+      "seq": 8,
+      "name": "top titles",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1776,
+      "detail": "Movies (1970-2027) by score"
+    },
+    {
+      "seq": 9,
+      "name": "fetch titles",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1770,
+      "detail": "Movies (1970-2027), top 500 by votes"
+    },
+    {
+      "seq": 10,
+      "name": "score-popularity gap",
+      "agent": null,
+      "status": "ok",
+      "duration_ms": 1780,
+      "detail": "Movies (1970-2027)"
+    },
+    {
+      "seq": 11,
+      "name": "eda specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 23506,
+      "detail": null
+    },
+    {
+      "seq": 12,
+      "name": "hypothesis specialist",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 9059,
+      "detail": null
+    },
+    {
+      "seq": 13,
+      "name": "orchestrator",
+      "agent": "analysis_orchestrator",
+      "status": "ok",
+      "duration_ms": 57261,
+      "detail": null
+    },
+    {
+      "seq": 14,
+      "name": "critic",
+      "agent": "critic",
+      "status": "ok",
+      "duration_ms": 6203,
+      "detail": null
+    }
+  ],
+  "usage": {
+    "llm_calls": 14,
+    "input_tokens": 36154,
+    "output_tokens": 13311,
+    "total_ms": 68158,
+    "models": [
+      "vertex_ai/gemini-3.5-flash"
+    ]
+  },
+  "note": "Real agent run against IMDb gold tables served by the Databricks SQL warehouse (snapshot 2026-12-11), model vertex_ai/gemini-3.5-flash. Charts and tables omitted."
+}

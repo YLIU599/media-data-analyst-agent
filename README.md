@@ -7,7 +7,7 @@ Two real data sources sit behind one interface:
 - **Bangumi** (bgm.tv), an anime rating community, queried live through its public API.
 - **IMDb**, served from a lakehouse built with **PySpark and Delta Lake on Databricks** (bronze, silver, gold) and queried through **Databricks SQL** with named, parameterised queries.
 
-<!-- DEMO-LINK -->
+**Live demo:** https://media-data-analyst-agent-407136000438.us-central1.run.app (checked 2026-12-11; Bangumi is queried live, IMDb from the Databricks SQL warehouse. Agent runs take one to two minutes and are rate-limited; the serverless warehouse may need a few seconds to wake up.)
 
 ![Analysis view: findings with evidence IDs, exploratory hypotheses and charts](docs/images/analysis-view.png)
 
@@ -122,7 +122,14 @@ More in [docs/decisions.md](docs/decisions.md).
 
 ## Verification status
 
-<!-- STATUS-TABLE -->
+| Capability | Status |
+|---|---|
+| Full IMDb snapshot through bronze, silver (MERGE) and gold on Databricks, with 27 quality checks | Verified on Databricks (13.1M + 1.7M rows, 2026-12-11) |
+| Idempotent re-run of a snapshot (no inserts, updates or deletes) | Verified on Databricks; tested in CI |
+| Incremental MERGE across two snapshots (inserts, updates, soft deletes) | Tested in CI on synthetic snapshots; Databricks run with a second real snapshot pending |
+| Agents answering questions from IMDb gold tables via Databricks SQL | Verified (live demo and local runs) |
+| Agent workflow, numeric verifier, critic, SQL boundary, v1 parity | Tested in CI; measured against the real model in [evals](docs/evaluation.md) |
+| Deployment | Cloud Run (2026-12-11) |
 
 See [docs/verification-status.md](docs/verification-status.md) for evidence links.
 

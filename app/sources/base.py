@@ -167,6 +167,9 @@ class ItemsBackedSource(DataSource):
         loaded = await self.load_cohort(cohort)
         column = "period" if by == "season" else "year"
         frame = loaded.frame.copy()
+        if by == "year" and not frame.empty and frame["period"].astype(str).str.match(r"^\d{4}-(winter|spring|summer|fall)$").all():
+            # Season windows cross calendar years (winter 2024 starts in December 2023).
+            frame["year"] = frame["period"].astype(str).str.slice(0, 4).astype(int)
         if by == "decade" and not frame.empty:
             frame["decade"] = (frame["year"].astype(int) // 10) * 10
             column = "decade"

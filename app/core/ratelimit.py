@@ -17,10 +17,15 @@ from app.core.config import Settings
 from app.core.errors import RateLimited
 
 
-def client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
+def client_ip(request: Request, trusted_hops: int = 1) -> str:
+    """The client address as seen by our own front end.
+
+    Clients can send any X-Forwarded-For value; proxies append to it. So only the entry added
+    by the nearest trusted proxy (counted from the right) is used, never the leftmost one.
+    """
+    entries = [e.strip() for e in request.headers.get("x-forwarded-for", "").split(",") if e.strip()]
+    if entries and trusted_hops > 0:
+        return entries[-min(trusted_hops, len(entries))]
     return request.client.host if request.client else "unknown"
 
 
@@ -59,6 +64,7 @@ class DailyCap:
 class RateLimits:
     def __init__(self, settings: Settings) -> None:
         self.enabled = settings.rate_limit_enabled
+        self.trusted_hops = settings.rate_limit_trusted_proxy_hops
         self.agent = SlidingWindowLimiter(settings.rate_limit_agent_per_hour, 3600)
         self.agent_daily = DailyCap(settings.rate_limit_agent_daily_global)
         self.deterministic = SlidingWindowLimiter(settings.rate_limit_deterministic_per_minute, 60)
@@ -66,7 +72,7 @@ class RateLimits:
     def check(self, request: Request, mode: str) -> None:
         if not self.enabled:
             return
-        ip = client_ip(request)
+        ip = client_ip(request, self.trusted_hops)
         if mode == "agent":
             self.agent.check(ip)
             self.agent_daily.check()

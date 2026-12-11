@@ -455,27 +455,31 @@ class AnalysisExecutor:
         labels = self._labels(labels)
         top_n = top_n or self.s.top_n
         score_label, votes_label = self._metric_label()
-        caps = self.s.caps
-        limit = caps.max_items_per_cohort if caps else 300
-        top_k = bool(self.s.source and self.s.source.id == "imdb")
+        is_imdb = bool(self.s.source and self.s.source.id == "imdb")
+        # IMDb cohorts can hold hundreds of thousands of titles, so take the most-voted sample;
+        # Bangumi cohorts are already bounded by the API page caps, so take every title.
+        limit = self.s.settings.imdb_items_limit if is_imdb else 10_000
         out = OpResult()
         with self.s.step("score-popularity gap", detail=", ".join(labels)):
             frames, ds_ids, provenances = [], {}, {}
+            capped: set[str] = set()
             for label in labels:
                 items, ds = await self._items(label, "votes", limit)
                 frames.append(items.frame)
                 ds_ids[label], provenances[label] = ds, items.provenance
+                if len(items.frame) >= limit or items.provenance.truncated:
+                    capped.add(label)
             combined = pd.concat([f for f in frames if not f.empty], ignore_index=True) if any(not f.empty for f in frames) else pd.DataFrame()
             if combined.empty:
                 return out
             gap = compute_gap_frame(combined)
             method_note = (
                 "gap = z(score) - z(log10(votes + 1)), z-scores over all titles in the comparison"
-                + (f"; sample = the {limit} most-voted titles per cohort" if top_k else "")
+                + (f"; sample = the {limit} most-voted titles per cohort" if is_imdb else "")
             )
             for label in labels:
                 summary = summarize_gap(gap, label, top_n)
-                flags = self._flags(provenances[label], summary.n_titles, top_k=top_k)
+                flags = self._flags(provenances[label], summary.n_titles, top_k=label in capped)
                 common = {"op": "score_popularity_gap", "cohort_label": label, "dataset_ids": [ds_ids[label]], "flags": flags}
                 avg = self.s.add_evidence(metric="avg_gap", value=summary.avg_gap, unit="z", method=f"Mean gap ({method_note}).", **common)
                 med = self.s.add_evidence(metric="median_gap", value=summary.median_gap, unit="z", method=f"Median gap ({method_note}).", **common)

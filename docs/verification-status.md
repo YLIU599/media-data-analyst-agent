@@ -12,17 +12,17 @@ What has been run, where, and the evidence. Four levels are used:
 | Bronze ingest of the full IMDb snapshot (13,058,755 + 1,742,178 rows), row counts reconciled with the download manifest | Verified on Databricks, 2026-12-11 | [run report](evidence/databricks/run_2026-12-11_20261211T084933Z-dd48f0.json) |
 | Silver typing, validation, quarantine and MERGE upsert (13,058,755 titles, 1,742,178 ratings inserted on first load) | Verified on Databricks, 2026-12-11 | [run report](evidence/databricks/run_2026-12-11_20261211T085116Z-101264.json), [SQL readback incl. `DESCRIBE HISTORY`](evidence/databricks/sql_readback_2026-12-11.json) |
 | Idempotent re-run of the same snapshot (0 inserts, 0 updates, 0 soft deletes; fingerprint unchanged) | Verified on Databricks, 2026-12-11; tested in CI | same silver report (`idempotency`), `DESCRIBE HISTORY` version 2 |
-| Incremental MERGE across two snapshots (exact insert / update / soft-delete counts) | Tested in CI on synthetic snapshots; <!-- INCREMENTAL-STATUS --> | [`test_merge_incremental.py`](../pipelines/tests/test_merge_incremental.py) |
+| Incremental MERGE across two snapshots (exact insert / update / soft-delete counts) | Tested in CI on synthetic snapshots; not yet run on Databricks with a second real snapshot | [`test_merge_incremental.py`](../pipelines/tests/test_merge_incremental.py) |
 | Gold serving tables (1,715,867 rated titles; summaries reconciled to the title table) | Verified on Databricks, 2026-12-11 | [run report](evidence/databricks/run_2026-12-11_20261211T085344Z-dffa80.json) |
 | Data-quality gates (27 checks logged to `imdb_ops.dq_results`, all passed) | Verified on Databricks; failure paths tested in CI | run reports, [`test_quality_gates.py`](../pipelines/tests/test_quality_gates.py) |
-| Agents querying IMDb gold tables through Databricks SQL (named, parameterised queries) | Verified against the Databricks SQL warehouse | <!-- IMDB-AGENT-EVIDENCE --> |
-| Agent workflow on the live Bangumi API with Gemini 3.5 Flash | Verified locally with the real model | [evaluation results](../evals/results/latest.md) |
+| Agents querying IMDb gold tables through Databricks SQL (named, parameterised queries) | Verified against the Databricks SQL warehouse | [decade trend run](evidence/agent-runs/imdb_movie_ratings_by_decade.json), [Drama vs Comedy run](evidence/agent-runs/imdb_drama_vs_comedy_2010s.json); the live demo queries the same warehouse |
+| Agent workflow on the live Bangumi API and on IMDb with Gemini 3.5 Flash | Measured with the real model | [evaluation](evaluation.md) |
 | Orchestration guarantees (delegation order, code-assigned IDs, critic never a silent pass) | Tested in CI with scripted models | [`test_pipeline_fake_model.py`](../tests/agents/test_pipeline_fake_model.py) |
 | Numeric verifier | Tested in CI | [`test_verifier.py`](../tests/agents/test_verifier.py) |
 | SQL boundary (read-only, allowlisted tables, bound parameters, literal LIMIT) | Tested in CI | [`test_query_guard.py`](../tests/contract/test_query_guard.py) |
 | v1.0 Bangumi numbers reproduced | Tested in CI (golden values generated from tag `v1.0-bangumi`) | [`test_bangumi_parity.py`](../tests/golden/test_bangumi_parity.py) |
 | Frontend (React + TypeScript) and API type contract | Tested in CI | `frontend/src/test`, CI frontend job |
-| Cloud Run deployment of this version | <!-- DEPLOY-STATUS --> | |
+| Cloud Run deployment of this version | Deployed 2026-12-11; smoke-tested (page, health, Bangumi and IMDb plans, one agent run) | [live demo](https://media-data-analyst-agent-407136000438.us-central1.run.app) |
 | Run history in a relational database | Planned | |
 
 The IMDb sample bundled in `data/sample/imdb_gold` is synthetic (generated titles and numbers) and only serves the no-credentials quickstart and CI; the app labels it `duckdb-synthetic-sample`.

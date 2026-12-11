@@ -33,6 +33,5 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   sources: () => request<SourceCapabilities[]>("/api/v2/sources"),
   analyze: (body: AnalyzeRequest) => request<AnalysisRun>("/api/v2/analyses", { method: "POST", body: JSON.stringify(body) }),
-  recent: (limit = 8) => request<AnalysisRun[]>(`/api/v2/analyses?limit=${limit}`),
   get: (runId: string) => request<AnalysisRun>(`/api/v2/analyses/${encodeURIComponent(runId)}`),
 };

@@ -5,7 +5,7 @@ import type { AnalysisRun, AnalyzeRequest, SourceId } from "./api/types";
 import { ErrorState } from "./components/ErrorState";
 import { PlanBuilder } from "./components/PlanBuilder";
 import { QuestionBox } from "./components/QuestionBox";
-import { RecentRuns } from "./components/RecentRuns";
+import { RecentRuns, loadRecent, rememberRun, type RecentRun } from "./components/RecentRuns";
 import { RunView } from "./components/RunView";
 import { Running } from "./components/Running";
 import { SourcePicker } from "./components/SourcePicker";
@@ -18,14 +18,15 @@ export default function App() {
   const [mode, setMode] = useState<Mode>("agent");
   const [run, setRun] = useState<AnalysisRun | null>(null);
 
-  const recent = useQuery({ queryKey: ["recent"], queryFn: () => api.recent(8) });
+  const [recent, setRecent] = useState<RecentRun[]>(() => loadRecent());
   const analyze = useMutation({
     mutationFn: (body: AnalyzeRequest) => api.analyze(body),
     onSuccess: (result) => {
       openRun(result);
-      void recent.refetch();
+      setRecent((list) => rememberRun(result, list));
     },
   });
+  const openById = useMutation({ mutationFn: (runId: string) => api.get(runId), onSuccess: (result) => openRun(result) });
 
   // ?run=<id> opens a stored run, so a result can be linked to.
   const linkedRunId = useMemo(() => new URLSearchParams(window.location.search).get("run"), []);
@@ -97,7 +98,7 @@ export default function App() {
               <PlanBuilder key={caps.source} caps={caps} busy={analyze.isPending} onSubmit={(plan) => analyze.mutate({ mode: "deterministic", plan })} />
             ))}
 
-          <RecentRuns runs={recent.data ?? []} onOpen={openRun} currentId={run?.run_id} />
+          <RecentRuns runs={recent} onOpen={(id) => openById.mutate(id)} currentId={run?.run_id} />
         </aside>
 
         <section className="results" aria-live="polite">

@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.core.config import get_settings  # noqa: E402
+from app.sources.imdb.queries import _FORBIDDEN  # noqa: E402
 
 
 def main() -> None:
@@ -35,8 +36,8 @@ def main() -> None:
     with sql.connect(server_hostname=host, http_path=s.databricks_http_path, **auth) as conn, conn.cursor() as cur:
         for statement in args.sql:
             first_word = statement.strip().split()[0].upper()
-            if first_word not in {"SELECT", "WITH", "DESCRIBE", "SHOW"}:
-                raise SystemExit(f"Refusing non-read statement: {first_word}")
+            if first_word not in {"SELECT", "WITH", "DESCRIBE", "SHOW"} or ";" in statement or _FORBIDDEN.search(statement):
+                raise SystemExit(f"Refusing a statement that is not a single read: {statement[:60]}")
             cur.execute(statement)
             columns = [d[0] for d in cur.description]
             rows = [dict(zip(columns, row)) for row in cur.fetchall()]

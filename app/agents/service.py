@@ -69,12 +69,12 @@ class RunTelemetry(RunHooks[RunState]):
 
     async def on_tool_start(self, context: RunContextWrapper[RunState], agent: Agent, tool: Any) -> None:
         if tool.name.startswith("run_"):
-            self._tool_started[tool.name] = time.perf_counter()
+            self._tool_started[getattr(context, "tool_call_id", None) or tool.name] = time.perf_counter()
 
     async def on_tool_end(self, context: RunContextWrapper[RunState], agent: Agent, tool: Any, result: str) -> None:
         if not tool.name.startswith("run_"):
             return
-        started = self._tool_started.pop(tool.name, time.perf_counter())
+        started = self._tool_started.pop(getattr(context, "tool_call_id", None) or tool.name, time.perf_counter())
         state = context.context
         state.steps.append(
             StepEvent(
@@ -288,8 +288,25 @@ async def _run_agents(
     )
 
 
+def _log_failure(state: RunState, run_id: str, exc: BaseException) -> None:
+    """Server-side diagnostics only; clients get a typed error without internals."""
+    steps = ", ".join(f"{s.name}:{s.status}:{s.duration_ms}ms" for s in state.steps) or "none"
+    logger.warning("Agent run %s failed after %d ms (%d LLM calls). Steps: %s. Error: %r",
+                   run_id, state.elapsed_ms(), state.usage.llm_calls, steps, exc)
+
+
 async def run_agent_analysis(
     state: RunState, question: str, source_hint: str | None, run_id: str, *, model_overrides: dict[str, Any] | None = None
+) -> AnalysisRun:
+    try:
+        return await _run_with_timeout(state, question, source_hint, run_id, model_overrides)
+    except Exception as exc:
+        _log_failure(state, run_id, exc.__cause__ or exc)
+        raise
+
+
+async def _run_with_timeout(
+    state: RunState, question: str, source_hint: str | None, run_id: str, model_overrides: dict[str, Any] | None
 ) -> AnalysisRun:
     try:
         return await asyncio.wait_for(

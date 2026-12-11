@@ -1,15 +1,44 @@
 import type { AnalysisRun } from "../api/types";
 
-export function RecentRuns({ runs, onOpen, currentId }: { runs: AnalysisRun[]; onOpen: (run: AnalysisRun) => void; currentId?: string }) {
+/** Runs started in this browser. Kept in localStorage; the server never lists other people's runs. */
+export interface RecentRun {
+  run_id: string;
+  label: string;
+  mode: AnalysisRun["mode"];
+}
+
+const KEY = "mdaa.recentRuns";
+
+export function loadRecent(): RecentRun[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.slice(0, 8) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function rememberRun(run: AnalysisRun, list: RecentRun[]): RecentRun[] {
+  const entry: RecentRun = { run_id: run.run_id, label: run.question ?? `${run.source ?? ""} plan`, mode: run.mode };
+  const next = [entry, ...list.filter((r) => r.run_id !== run.run_id)].slice(0, 8);
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* storage unavailable: keep in memory only */
+  }
+  return next;
+}
+
+export function RecentRuns({ runs, onOpen, currentId }: { runs: RecentRun[]; onOpen: (runId: string) => void; currentId?: string }) {
   if (!runs.length) return null;
   return (
     <div className="recent">
-      <h2 className="section-title">Recent runs</h2>
+      <h2 className="section-title">Your recent runs</h2>
       <ul>
         {runs.map((r) => (
           <li key={r.run_id}>
-            <button className={`link ${r.run_id === currentId ? "current" : ""}`} onClick={() => onOpen(r)}>
-              <span className="badge neutral">{r.mode === "agent" ? "agent" : "plan"}</span> {r.question ?? `${r.source} plan`}
+            <button className={`link ${r.run_id === currentId ? "current" : ""}`} onClick={() => onOpen(r.run_id)}>
+              <span className="badge neutral">{r.mode === "agent" ? "agent" : "plan"}</span> {r.label}
             </button>
           </li>
         ))}
