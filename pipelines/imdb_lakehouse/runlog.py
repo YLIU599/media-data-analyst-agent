@@ -50,7 +50,10 @@ def ensure_schemas(spark: SparkSession, config: PipelineConfig) -> None:
 def last_successful_snapshot(spark: SparkSession, config: PipelineConfig) -> str | None:
     table = config.table("ops", "pipeline_runs")
     try:
-        row = spark.sql(f"SELECT MAX(snapshot_date) AS d FROM {table} WHERE status = 'succeeded' AND stage = 'all'").collect()[0]
+        # A snapshot counts as loaded once its last stage (gold, or a full run) succeeded.
+        row = spark.sql(
+            f"SELECT MAX(snapshot_date) AS d FROM {table} WHERE status = 'succeeded' AND stage IN ('all', 'gold')"
+        ).collect()[0]
     except Exception:  # table does not exist yet
         return None
     return row["d"].isoformat() if row["d"] else None

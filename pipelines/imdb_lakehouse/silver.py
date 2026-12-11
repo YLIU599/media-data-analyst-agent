@@ -268,9 +268,13 @@ def load_silver(spark: SparkSession, config: PipelineConfig, dq: DqLog) -> dict[
 
 
 def silver_checksum(spark: SparkSession, table: str) -> int:
-    """Order-independent fingerprint of (tconst, row_hash, is_active) for idempotency checks."""
+    """Order-independent fingerprint of (tconst, row_hash, is_active) for idempotency checks.
+
+    XOR of per-row hashes plus the row count: independent of row order and, unlike SUM, it
+    cannot overflow under ANSI mode. Keys are unique, so equal rows never cancel out.
+    """
     row = spark.sql(
-        f"SELECT SUM(xxhash64(tconst, row_hash, CAST(is_active AS STRING))) AS h, COUNT(*) AS n FROM {table}"
+        f"SELECT bit_xor(xxhash64(tconst, row_hash, CAST(is_active AS STRING))) AS h, COUNT(*) AS n FROM {table}"
     ).collect()[0]
     return int(row["h"] or 0) ^ int(row["n"] or 0)
 
