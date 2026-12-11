@@ -27,8 +27,7 @@ $envVars = @(
 )
 $secrets = @()
 if ($ImdbBackend -eq "databricks") {
-  $envVars += @("DATABRICKS_SERVER_HOSTNAME=$DatabricksHost", "DATABRICKS_HTTP_PATH=$DatabricksHttpPath", "IMDB_FALLBACK_TO_LOCAL=true",
-                "IMDB_LOCAL_BACKEND_NAME=duckdb-synthetic-sample")
+  $envVars += @("DATABRICKS_SERVER_HOSTNAME=$DatabricksHost", "DATABRICKS_HTTP_PATH=$DatabricksHttpPath", "IMDB_FALLBACK_TO_LOCAL=false")
   $secrets += "DATABRICKS_TOKEN=databricks-token:latest"
 }
 

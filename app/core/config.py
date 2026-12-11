@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     vertex_project: str | None = None
     vertex_location: str = "global"
     agent_timeout_seconds: float = 210.0
+    critic_reserve_seconds: float = 45.0  # time kept back for the critic out of agent_timeout_seconds
+    llm_num_retries: int = 3  # LiteLLM retries with backoff, e.g. on HTTP 429 from the provider
 
     # IMDb (lakehouse gold tables)
     imdb_backend: Literal["databricks", "duckdb", "disabled"] = "duckdb"

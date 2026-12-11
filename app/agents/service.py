@@ -156,6 +156,8 @@ class AgentSet:
     def __init__(self, state: RunState, telemetry: RunTelemetry, overrides: dict[str, Any] | None = None) -> None:
         settings = state.settings
         overrides = overrides or {}
+        # Retries with backoff on provider errors such as HTTP 429 (quota), passed through to LiteLLM.
+        retrying = ModelSettings(extra_args={"num_retries": settings.llm_num_retries})
 
         def pick(name: str, role: str) -> Any:
             return overrides.get(name) or model_for(settings, role)  # type: ignore[arg-type]
@@ -165,6 +167,7 @@ class AgentSet:
             model=pick("retrieval_specialist", "specialist"),
             tools=RETRIEVAL_TOOLS,
             output_type=RetrievalReport,
+            model_settings=retrying,
         )
         self.eda = Agent[RunState](
             name="eda_specialist",
@@ -172,25 +175,28 @@ class AgentSet:
             model=pick("eda_specialist", "specialist"),
             tools=EDA_TOOLS,
             output_type=EdaReport,
+            model_settings=retrying,
         )
         self.hypothesis = Agent[RunState](
             name="hypothesis_specialist",
             instructions=prompts.hypothesis_instructions,
             model=pick("hypothesis_specialist", "specialist"),
             output_type=HypothesisReport,
+            model_settings=retrying,
         )
         self.critic = Agent[RunState](
             name="critic",
             instructions=prompts.CRITIC_RULES,
             model=pick("critic", "critic"),
             output_type=CriticReport,
-            model_settings=ModelSettings(temperature=0.0),
+            model_settings=ModelSettings(temperature=0.0, extra_args={"num_retries": settings.llm_num_retries}),
         )
         self.orchestrator = Agent[RunState](
             name="analysis_orchestrator",
             instructions=prompts.orchestrator_instructions,
             model=pick("analysis_orchestrator", "orchestrator"),
             output_type=OrchestratorSummary,
+            model_settings=retrying,
             tools=[
                 self.retrieval.as_tool(
                     tool_name="run_retrieval_specialist",
@@ -244,8 +250,12 @@ async def _run_agents(
     agents = AgentSet(state, telemetry, overrides)
     prompt = question if not source_hint else f"{question}\n(The user selected the source: {source_hint})"
 
+    settings = state.settings
     started = time.perf_counter()
-    result = await Runner.run(agents.orchestrator, prompt, context=state, max_turns=10, hooks=telemetry)
+    orchestrator_budget = max(30.0, settings.agent_timeout_seconds - settings.critic_reserve_seconds)
+    result = await asyncio.wait_for(
+        Runner.run(agents.orchestrator, prompt, context=state, max_turns=10, hooks=telemetry), timeout=orchestrator_budget
+    )
     summary: OrchestratorSummary = _typed(result, OrchestratorSummary)
     state.orchestrator_summary = summary
     state.steps.append(
@@ -265,11 +275,17 @@ async def _run_agents(
         critic_ran = True
         numeric = {fid: check.status for fid, check in checks.items()}
         try:
+            # Whatever time is left goes to the critic. If it runs out, the run is still returned and the
+            # findings are judged on the numeric check alone, with a caveat; it never counts as a pass.
+            remaining = max(10.0, settings.agent_timeout_seconds - (time.perf_counter() - started))
             with state.step("critic", agent="critic"):
-                reviewed = await Runner.run(agents.critic, prompts.critic_input(state, numeric), context=state, max_turns=2, hooks=telemetry)
+                reviewed = await asyncio.wait_for(
+                    Runner.run(agents.critic, prompts.critic_input(state, numeric), context=state, max_turns=2, hooks=telemetry),
+                    timeout=remaining,
+                )
                 critic = _typed(reviewed, CriticReport)
         except Exception as exc:  # the critic is best-effort; a failure is reported, never treated as a pass
-            logger.warning("Critic failed: %s", exc)
+            logger.warning("Critic failed: %r", exc)
 
     return finalize(
         state,
@@ -310,7 +326,8 @@ async def _run_with_timeout(
 ) -> AnalysisRun:
     try:
         return await asyncio.wait_for(
-            _run_agents(state, question, source_hint, run_id, model_overrides), timeout=state.settings.agent_timeout_seconds
+            # Stage budgets inside _run_agents normally end the run first; this is a backstop.
+            _run_agents(state, question, source_hint, run_id, model_overrides), timeout=state.settings.agent_timeout_seconds + 20
         )
     except TimeoutError as exc:
         raise LlmUnavailable(f"The agent run exceeded {state.settings.agent_timeout_seconds:.0f}s.") from exc
@@ -323,6 +340,8 @@ async def _run_with_timeout(
     except AgentsException as exc:
         if (app_error := _app_error(exc)) is not None:
             raise app_error from exc
+        if "RateLimitError" in repr(exc):
+            raise LlmUnavailable("The model provider is rate limiting requests; try again in a minute or use deterministic mode.") from exc
         raise LlmUnavailable(f"Agent workflow failed ({type(exc).__name__}).") from exc
     except Exception as exc:
         if (app_error := _app_error(exc)) is not None:

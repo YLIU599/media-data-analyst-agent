@@ -195,3 +195,12 @@ async def test_model_outage_is_a_typed_error(registry, settings):
     models = {"analysis_orchestrator": ScriptedModel("orchestrator", [Fail(ConnectionError("vertex down"))])}
     with pytest.raises(LlmUnavailable):
         await _run(registry, settings, models)
+
+
+async def test_critic_timeout_returns_run_without_critic(registry, settings):
+
+    settings.agent_timeout_seconds = 60
+    settings.critic_reserve_seconds = 20
+    run = await _run(registry, settings, _models(critic_turn=Fail(TimeoutError())))
+    assert run.status == "completed" and run.critic is None
+    assert any("critic check was unavailable" in c for c in run.caveats)
