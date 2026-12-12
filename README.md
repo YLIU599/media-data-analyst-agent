@@ -117,6 +117,7 @@ Models do not write SQL. [`app/sources/imdb/queries.py`](app/sources/imdb/querie
 - **The critic labels findings instead of rewriting them.** A rewrite would need its own review. Labels keep cost and latency predictable and show what was flagged and why.
 - **Code verifier before the critic.** Checking numbers in code is exact and cheap. The critic handles what code cannot judge, such as overstatement, causal wording and missing caveats.
 - **Aggregation in SQL for IMDb.** Means, medians and trends over millions of titles come from sums and value counts in SQL; only small results reach Python.
+- **Databricks for the platform, not the data size.** IMDb's non-commercial files are about 13 million titles and fit on one machine; the local backend runs the same queries on DuckDB. Databricks is used for Delta MERGE with table history, job runs with a run history, and a SQL warehouse the deployed app can query.
 - **Merge silver, rebuild gold.** Silver keeps history (first seen, last changed, soft deletes), so it is merged. Gold is small and fully derived, so it is rebuilt each run.
 - **Generated API types.** Pydantic models produce the OpenAPI document, which produces the TypeScript types; CI fails if they drift apart.
 
