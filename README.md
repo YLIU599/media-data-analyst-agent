@@ -153,7 +153,7 @@ Method, per-question results and limitations: [docs/evaluation.md](docs/evaluati
 |---|---|
 | Full IMDb snapshot through bronze, silver (MERGE) and gold on Databricks; 27 data-quality check results, all passed | Verified on Databricks (13.1M + 1.7M rows, 2026-12-11) |
 | Idempotent re-run of a snapshot (no inserts, updates or deletes) | Verified on Databricks; tested in CI |
-| Incremental MERGE across two snapshots (inserts, updates, soft deletes) | Tested in CI on synthetic snapshots; Databricks run with a second real snapshot pending |
+| Incremental MERGE across two snapshots (inserts, updates, soft deletes) | Verified on Databricks (2026-12-11 to 2026-12-12 snapshots: titles 2,079 / 1,422 / 39, ratings 284 / 69,355 / 19; re-run changed nothing); tested in CI |
 | Agents answering questions from IMDb gold tables via Databricks SQL | Verified (live demo and local runs) |
 | Agent workflow, numeric verifier, critic, SQL boundary, v1 parity | Tested in CI; measured against the real model in [evals](docs/evaluation.md) |
 | Critic on a second vendor's model (DeepSeek), shown per agent in each run | Verified on the live demo (2026-12-12) |

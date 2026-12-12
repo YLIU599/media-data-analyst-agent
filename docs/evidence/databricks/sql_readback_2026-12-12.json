@@ -1,0 +1,184 @@
+[
+  {
+    "sql": "SELECT version, operation, operationMetrics['numTargetRowsInserted'] AS inserted, operationMetrics['numTargetRowsMatchedUpdated'] AS updated, operationMetrics['numTargetRowsNotMatchedBySourceUpdated'] AS soft_deleted FROM (DESCRIBE HISTORY workspace.imdb_silver.titles) ORDER BY version",
+    "rows": [
+      {
+        "version": 0,
+        "operation": "CREATE TABLE",
+        "inserted": null,
+        "updated": null,
+        "soft_deleted": null
+      },
+      {
+        "version": 1,
+        "operation": "MERGE",
+        "inserted": "13058755",
+        "updated": "0",
+        "soft_deleted": "0"
+      },
+      {
+        "version": 2,
+        "operation": "MERGE",
+        "inserted": "0",
+        "updated": "0",
+        "soft_deleted": "0"
+      },
+      {
+        "version": 3,
+        "operation": "MERGE",
+        "inserted": "2079",
+        "updated": "1422",
+        "soft_deleted": "39"
+      },
+      {
+        "version": 4,
+        "operation": "OPTIMIZE",
+        "inserted": null,
+        "updated": null,
+        "soft_deleted": null
+      },
+      {
+        "version": 5,
+        "operation": "MERGE",
+        "inserted": "0",
+        "updated": "0",
+        "soft_deleted": "0"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT version, operation, operationMetrics['numTargetRowsInserted'] AS inserted, operationMetrics['numTargetRowsMatchedUpdated'] AS updated, operationMetrics['numTargetRowsNotMatchedBySourceUpdated'] AS soft_deleted FROM (DESCRIBE HISTORY workspace.imdb_silver.title_ratings) ORDER BY version",
+    "rows": [
+      {
+        "version": 0,
+        "operation": "CREATE TABLE",
+        "inserted": null,
+        "updated": null,
+        "soft_deleted": null
+      },
+      {
+        "version": 1,
+        "operation": "MERGE",
+        "inserted": "1742178",
+        "updated": "0",
+        "soft_deleted": "0"
+      },
+      {
+        "version": 2,
+        "operation": "MERGE",
+        "inserted": "0",
+        "updated": "0",
+        "soft_deleted": "0"
+      },
+      {
+        "version": 3,
+        "operation": "MERGE",
+        "inserted": "284",
+        "updated": "69355",
+        "soft_deleted": "19"
+      },
+      {
+        "version": 4,
+        "operation": "MERGE",
+        "inserted": "0",
+        "updated": "0",
+        "soft_deleted": "0"
+      }
+    ]
+  },
+  {
+    "sql": "SELECT COUNT(*) AS silver_titles, SUM(CASE WHEN is_active THEN 1 ELSE 0 END) AS active_titles FROM workspace.imdb_silver.titles",
+    "rows": [
+      {
+        "silver_titles": 13060834,
+        "active_titles": 13060795
+      }
+    ]
+  },
+  {
+    "sql": "SELECT snapshot_date, COUNT(*) AS checks, SUM(CASE WHEN passed THEN 0 ELSE 1 END) AS failed FROM workspace.imdb_ops.dq_results GROUP BY snapshot_date ORDER BY snapshot_date",
+    "rows": [
+      {
+        "snapshot_date": "2026-12-11",
+        "checks": 27,
+        "failed": 0
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "checks": 27,
+        "failed": 0
+      }
+    ]
+  },
+  {
+    "sql": "SELECT snapshot_date, stage, status, started_at FROM workspace.imdb_ops.pipeline_runs ORDER BY started_at",
+    "rows": [
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "bronze",
+        "status": "succeeded",
+        "started_at": "2026-12-11 08:49:33.591848"
+      },
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "silver",
+        "status": "succeeded",
+        "started_at": "2026-12-11 08:51:16.115157"
+      },
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "gold",
+        "status": "succeeded",
+        "started_at": "2026-12-11 08:53:44.451713"
+      },
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "land",
+        "status": "skipped",
+        "started_at": "2026-12-12 02:30:48.431938"
+      },
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "land",
+        "status": "skipped",
+        "started_at": "2026-12-12 03:17:11.592060"
+      },
+      {
+        "snapshot_date": "2026-12-11",
+        "stage": "land",
+        "status": "skipped",
+        "started_at": "2026-12-12 03:24:46.616830"
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "stage": "land",
+        "status": "succeeded",
+        "started_at": "2026-12-12 10:26:49.752573"
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "stage": "land",
+        "status": "succeeded",
+        "started_at": "2026-12-12 10:35:51.900431"
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "stage": "bronze",
+        "status": "succeeded",
+        "started_at": "2026-12-12 10:36:12.233491"
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "stage": "silver",
+        "status": "succeeded",
+        "started_at": "2026-12-12 10:37:20.601527"
+      },
+      {
+        "snapshot_date": "2026-12-12",
+        "stage": "gold",
+        "status": "succeeded",
+        "started_at": "2026-12-12 10:39:47.724400"
+      }
+    ]
+  }
+]

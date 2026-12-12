@@ -1,0 +1,119 @@
+{
+  "record": "databricks jobs get-run (platform record, personal fields removed)",
+  "job_id": 581084901639820,
+  "run_id": 582933095052726,
+  "trigger": "ONE_TIME",
+  "job_parameters": {
+    "snapshot_date": "",
+    "verify_idempotent": "true"
+  },
+  "result_state": "FAILED",
+  "start_time": "2026-12-12T10:26:42Z",
+  "end_time": "2026-12-12T10:29:44Z",
+  "run_seconds": 182.5,
+  "tasks": [
+    {
+      "task_key": "land",
+      "task_run_id": 913415374559943,
+      "depends_on": [],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:26:42Z",
+      "end_time": "2026-12-12T10:27:26Z",
+      "wall_seconds": 44.1,
+      "execution_seconds": 40.0,
+      "attempt_number": 0,
+      "stage": null,
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    },
+    {
+      "task_key": "has_new_snapshot",
+      "task_run_id": 222813343847191,
+      "depends_on": [
+        "land"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:27:26Z",
+      "end_time": "2026-12-12T10:27:27Z",
+      "wall_seconds": 1.0,
+      "execution_seconds": 0.0,
+      "attempt_number": 0,
+      "stage": null,
+      "code_version": null
+    },
+    {
+      "task_key": "bronze",
+      "task_run_id": 403205121472208,
+      "depends_on": [
+        "has_new_snapshot"
+      ],
+      "result_state": "FAILED",
+      "start_time": "2026-12-12T10:27:27Z",
+      "end_time": "2026-12-12T10:27:35Z",
+      "wall_seconds": 7.9,
+      "execution_seconds": 5.0,
+      "attempt_number": 0,
+      "stage": "bronze",
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    },
+    {
+      "task_key": "bronze",
+      "task_run_id": 742108470461822,
+      "depends_on": [
+        "has_new_snapshot"
+      ],
+      "result_state": "FAILED",
+      "start_time": "2026-12-12T10:28:30Z",
+      "end_time": "2026-12-12T10:28:41Z",
+      "wall_seconds": 11.1,
+      "execution_seconds": 8.0,
+      "attempt_number": 1,
+      "stage": "bronze",
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    },
+    {
+      "task_key": "bronze",
+      "task_run_id": 25638461454483,
+      "depends_on": [
+        "has_new_snapshot"
+      ],
+      "result_state": "FAILED",
+      "start_time": "2026-12-12T10:29:32Z",
+      "end_time": "2026-12-12T10:29:44Z",
+      "wall_seconds": 11.1,
+      "execution_seconds": 9.0,
+      "attempt_number": 2,
+      "stage": "bronze",
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    },
+    {
+      "task_key": "silver",
+      "task_run_id": 1067081061676396,
+      "depends_on": [
+        "bronze"
+      ],
+      "result_state": "UPSTREAM_FAILED",
+      "start_time": "2026-12-12T10:29:44Z",
+      "end_time": "2026-12-12T10:29:44Z",
+      "wall_seconds": 0.0,
+      "execution_seconds": 0.0,
+      "attempt_number": 0,
+      "stage": "silver",
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    },
+    {
+      "task_key": "gold",
+      "task_run_id": 380454725333105,
+      "depends_on": [
+        "silver"
+      ],
+      "result_state": "UPSTREAM_FAILED",
+      "start_time": "2026-12-12T10:29:44Z",
+      "end_time": "2026-12-12T10:29:44Z",
+      "wall_seconds": 0.0,
+      "execution_seconds": 0.0,
+      "attempt_number": 0,
+      "stage": "gold",
+      "code_version": "2703465b95f23feae23b3b4a609361591549d0f2"
+    }
+  ]
+}

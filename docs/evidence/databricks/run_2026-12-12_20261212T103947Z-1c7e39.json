@@ -1,0 +1,77 @@
+{
+  "run_id": "20261212T103947Z-1c7e39",
+  "snapshot_date": "2026-12-12",
+  "stage": "gold",
+  "catalog": "workspace",
+  "code_version": "19aa39e4758dac4794bc152555fa9de986e73713",
+  "engine": {
+    "spark_version": "4.2.0",
+    "databricks_runtime": "client.6.8",
+    "engine": "databricks"
+  },
+  "started_at": "2026-12-12T10:39:47.724400+00:00",
+  "previous_snapshot": "2026-12-11",
+  "gold": {
+    "tables": {
+      "title_ratings": 1716132,
+      "title_genres": 3428673,
+      "rating_summary_by_year": 3083,
+      "rating_summary_by_year_genre": 43465
+    },
+    "seconds": 17.1
+  },
+  "status": "succeeded",
+  "finished_at": "2026-12-12T10:40:06.893397+00:00",
+  "seconds": 19.2,
+  "dq": [
+    {
+      "check_name": "gold_titles_reconcile_silver",
+      "table_name": "workspace.imdb_gold.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "1716132",
+      "threshold": "1716132",
+      "details": "Gold rows vs active, non-adult, dated titles with an active rating in silver.",
+      "run_id": "20261212T103947Z-1c7e39",
+      "snapshot_date": "2026-12-12"
+    },
+    {
+      "check_name": "summary_reconciles_titles",
+      "table_name": "workspace.imdb_gold.rating_summary_by_year",
+      "severity": "error",
+      "passed": true,
+      "observed": "1716132",
+      "threshold": "1716132",
+      "details": "SUM(n_titles) over the summary vs gold title rows.",
+      "run_id": "20261212T103947Z-1c7e39",
+      "snapshot_date": "2026-12-12"
+    },
+    {
+      "check_name": "genre_summary_reconciles",
+      "table_name": "workspace.imdb_gold.rating_summary_by_year_genre",
+      "severity": "error",
+      "passed": true,
+      "observed": "3428673",
+      "threshold": "3428673",
+      "details": "SUM(n_titles) over the genre summary vs title-genre rows.",
+      "run_id": "20261212T103947Z-1c7e39",
+      "snapshot_date": "2026-12-12"
+    },
+    {
+      "check_name": "gold_rating_range",
+      "table_name": "workspace.imdb_gold.title_ratings",
+      "severity": "error",
+      "passed": true,
+      "observed": "0",
+      "threshold": "0",
+      "details": "Ratings outside 1-10.",
+      "run_id": "20261212T103947Z-1c7e39",
+      "snapshot_date": "2026-12-12"
+    }
+  ],
+  "dq_summary": {
+    "checks": 4,
+    "failed_errors": 0,
+    "failed_warnings": 0
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "record": "databricks jobs get-run (platform record, personal fields removed)",
+  "job_id": 581084901639820,
+  "run_id": 141283580818848,
+  "trigger": "ONE_TIME",
+  "job_parameters": {
+    "requested_date": "",
+    "check_idempotent": "true"
+  },
+  "result_state": "SUCCESS",
+  "start_time": "2026-12-12T10:35:45Z",
+  "end_time": "2026-12-12T10:40:13Z",
+  "run_seconds": 268.1,
+  "tasks": [
+    {
+      "task_key": "land",
+      "task_run_id": 610349751559629,
+      "depends_on": [],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:35:45Z",
+      "end_time": "2026-12-12T10:36:06Z",
+      "wall_seconds": 21.4,
+      "execution_seconds": 18.0,
+      "attempt_number": 0,
+      "stage": null,
+      "code_version": "19aa39e4758dac4794bc152555fa9de986e73713"
+    },
+    {
+      "task_key": "has_new_snapshot",
+      "task_run_id": 754603417994723,
+      "depends_on": [
+        "land"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:36:07Z",
+      "end_time": "2026-12-12T10:36:08Z",
+      "wall_seconds": 1.0,
+      "execution_seconds": 0.0,
+      "attempt_number": 0,
+      "stage": null,
+      "code_version": null
+    },
+    {
+      "task_key": "bronze",
+      "task_run_id": 676449645034716,
+      "depends_on": [
+        "has_new_snapshot"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:36:08Z",
+      "end_time": "2026-12-12T10:37:16Z",
+      "wall_seconds": 68.4,
+      "execution_seconds": 66.0,
+      "attempt_number": 0,
+      "stage": "bronze",
+      "code_version": "19aa39e4758dac4794bc152555fa9de986e73713"
+    },
+    {
+      "task_key": "silver",
+      "task_run_id": 1121743665409102,
+      "depends_on": [
+        "bronze"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:37:16Z",
+      "end_time": "2026-12-12T10:39:43Z",
+      "wall_seconds": 146.7,
+      "execution_seconds": 145.0,
+      "attempt_number": 0,
+      "stage": "silver",
+      "code_version": "19aa39e4758dac4794bc152555fa9de986e73713"
+    },
+    {
+      "task_key": "gold",
+      "task_run_id": 1096822279172776,
+      "depends_on": [
+        "silver"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-12T10:39:44Z",
+      "end_time": "2026-12-12T10:40:12Z",
+      "wall_seconds": 28.9,
+      "execution_seconds": 27.0,
+      "attempt_number": 0,
+      "stage": "gold",
+      "code_version": "19aa39e4758dac4794bc152555fa9de986e73713"
+    }
+  ]
+}
