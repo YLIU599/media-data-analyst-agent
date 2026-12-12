@@ -143,7 +143,7 @@ Configuration comparison on 40 questions (2026-12-12, same models and checks, an
 | Single agent + critic | 78% | 55 / 55 | 6.6 | 44,000 | 54 s | 4.47 |
 | Multi-agent, no critic | 92% | 25 / 54 | 9.0 | 24,000 | 43 s | 4.44 |
 
-The single agent made fewer calls but used more tokens and wrote more findings with wrong numbers; without the critic, injected causal claims went through.
+The single agent made fewer calls but used more tokens and wrote more findings with wrong numbers; without the critic, injected causal claims went through. A second model re-scored 10 answers without seeing the configuration: it was within one point of DeepSeek on all 10, but scored the app's 4 answers 0.5 lower on average, so the answer-quality gap is uncertain.
 
 Method, per-question results and limitations: [docs/evaluation.md](docs/evaluation.md).
 

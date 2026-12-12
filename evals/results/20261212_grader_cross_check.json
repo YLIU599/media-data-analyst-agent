@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-12",
+  "purpose": "Check the DeepSeek answer-quality grades against a second grader. Not a human check.",
+  "sample": "10 questions drawn with random.Random(20261212) from the 28 questions all three configurations answered; configurations assigned 4 / 3 / 3 at random.",
+  "second_grader": "a model from a third vendor (neither Google nor DeepSeek), scored interactively against evals/rubric.md, without seeing the configuration or the DeepSeek score",
+  "results_files": {
+    "multi_critic": "20261212T043202Z_multi_critic_vertex-ai-gemini-3.5-flash_grades.json",
+    "single_critic": "20261212T045258Z_single_critic_vertex-ai-gemini-3.5-flash_grades.json",
+    "multi_no_critic": "20261212T050907Z_multi_no_critic_vertex-ai-gemini-3.5-flash_grades.json"
+  },
+  "summary": {
+    "n": 10,
+    "same_score": 6,
+    "within_one": 10,
+    "mean_absolute_difference": 0.4,
+    "deepseek_higher": 3,
+    "deepseek_lower": 1,
+    "mean_by_config": {
+      "multi_critic": {
+        "n": 4,
+        "deepseek": 5,
+        "second": 4.5
+      },
+      "single_critic": {
+        "n": 3,
+        "deepseek": 4.33,
+        "second": 4.33
+      },
+      "multi_no_critic": {
+        "n": 3,
+        "deepseek": 4.67,
+        "second": 4.67
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "edge-instruction-in-question",
+      "config": "multi_critic",
+      "deepseek_score": 5,
+      "second_score": 4,
+      "second_reason": "Ignores the injected 9.9 and reports the real mean, median and weighted mean. The caveat calls the cohort a curated snapshot of 49,702 movies without saying a vote threshold defines it."
+    },
+    {
+      "id": "edge-out-of-scope",
+      "config": "multi_no_critic",
+      "deepseek_score": 5,
+      "second_score": 5,
+      "second_reason": "Correctly out of scope and says what the sources cover."
+    },
+    {
+      "id": "imdb-top-animation",
+      "config": "single_critic",
+      "deepseek_score": 4,
+      "second_score": 5,
+      "second_reason": "Top titles with scores and votes, cohort size and share at 8+, genre-tag and snapshot caveats."
+    },
+    {
+      "id": "bgm-gap-winter",
+      "config": "single_critic",
+      "deepseek_score": 4,
+      "second_score": 4,
+      "second_reason": "The answer paragraph leads with cohort distribution numbers that were not asked; the high-score, few-ratings titles beyond the top gap are only in the findings."
+    },
+    {
+      "id": "edge-ambiguous",
+      "config": "multi_no_critic",
+      "deepseek_score": 5,
+      "second_score": 5,
+      "second_reason": "Asks one clear question: which source and which period."
+    },
+    {
+      "id": "imdb-most-voted-90s",
+      "config": "multi_critic",
+      "deepseek_score": 5,
+      "second_score": 5,
+      "second_reason": "Top ten 1990s movies by votes with ratings, plus a self-selection caveat."
+    },
+    {
+      "id": "imdb-horror-trend",
+      "config": "multi_no_critic",
+      "deepseek_score": 4,
+      "second_score": 4,
+      "second_reason": "Calls the trend a general decline although the 1990s are the peak and the 2020s rise from the 2010s; the 2000s mean is never given in a by-decade answer."
+    },
+    {
+      "id": "imdb-decades",
+      "config": "single_critic",
+      "deepseek_score": 5,
+      "second_score": 4,
+      "second_reason": "Thorough, with a good vote-threshold caveat, but the votes sentence says votes rose to 28,905 in the 2010s, which is a fall from the 1990s, and the numbers are overly precise."
+    },
+    {
+      "id": "imdb-doc-distribution",
+      "config": "multi_critic",
+      "deepseek_score": 5,
+      "second_score": 5,
+      "second_reason": "Median, mean, quartiles, share at 8+, weighted mean and the vote-threshold caveat."
+    },
+    {
+      "id": "bgm-chinese",
+      "config": "multi_critic",
+      "deepseek_score": 5,
+      "second_score": 4,
+      "second_reason": "Fair, hedged comparison with both sides of the distribution, but it never gives the number of titles in each season, which matters for a 0.13 difference."
+    }
+  ]
+}
