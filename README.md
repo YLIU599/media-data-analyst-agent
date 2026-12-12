@@ -135,6 +135,16 @@ More in [docs/decisions.md](docs/decisions.md).
 | Injected causal claim labelled unsupported by the critic | 11 / 11 |
 | Latency of completed runs, median | 66 s |
 
+Configuration comparison on 40 questions (2026-12-12, same models and checks, answer quality scored by DeepSeek against a fixed rubric, not checked by a person):
+
+| Configuration | Findings with verified numbers | Injected errors caught | Model calls | Tokens | Median latency | Answer quality (1-5) |
+|---|---|---|---|---|---|---|
+| Multi-agent + critic (the app) | 94% | 56 / 56 | 9.7 | 27,000 | 51 s | 4.65 |
+| Single agent + critic | 78% | 55 / 55 | 6.6 | 44,000 | 54 s | 4.47 |
+| Multi-agent, no critic | 92% | 25 / 54 | 9.0 | 24,000 | 43 s | 4.44 |
+
+The single agent made fewer calls but used more tokens and wrote more findings with wrong numbers; without the critic, injected causal claims went through.
+
 Method, per-question results and limitations: [docs/evaluation.md](docs/evaluation.md).
 
 ## Verification status

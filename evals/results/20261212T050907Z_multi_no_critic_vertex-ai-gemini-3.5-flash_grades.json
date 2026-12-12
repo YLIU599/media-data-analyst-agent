@@ -1,0 +1,170 @@
+{
+  "results_file": "20261212T050907Z_multi_no_critic_vertex-ai-gemini-3.5-flash.json",
+  "grader_model": "deepseek/deepseek-flash",
+  "rubric": "evals/rubric.md",
+  "graded": 32,
+  "failed": 0,
+  "mean_score": 4.44,
+  "grades": [
+    {
+      "id": "bgm-top-year",
+      "score": 4,
+      "reason": "The answer is accurate and every number matches the evidence, but it omits the 8.10-rated '六样情' from the listed top entries and does not flag that the top result has relatively few ratings, a caveat that matters for ranking confidence."
+    },
+    {
+      "id": "bgm-distribution",
+      "score": 5,
+      "reason": "The answer directly describes the Fall 2024 score distribution using verified evidence: mean, median, weighted mean, percentiles, share ≥8, and highest/popular titles. Caveats about coverage and community-generated scores are noted, and no causal claims are made."
+    },
+    {
+      "id": "bgm-three-seasons",
+      "score": 5,
+      "reason": "The answer directly compares all three seasons and every number matches the evidence. It also explains the main limitations, including live data, unweighted versus weighted averages, and cohort size variation."
+    },
+    {
+      "id": "imdb-decades",
+      "score": 5,
+      "reason": "The answer directly addresses the decade-by-decade IMDb rating trend, uses only numbers present in the evidence, and includes sample sizes and caveats about source and curation limits. It makes no unsupported causal claim."
+    },
+    {
+      "id": "imdb-genre-compare",
+      "score": 5,
+      "reason": "The answer directly compares Drama and Comedy movies across the requested period, uses only numbers present in the evidence, and notes relevant limitations about snapshot data, non-exclusive genres, and unweighted averages. No causal claim is stated as fact."
+    },
+    {
+      "id": "imdb-top-series",
+      "score": 5,
+      "reason": "The answer directly identifies the most voted titles in the 2015–2024 IMDb TV series cohort, uses only numbers present in the evidence, and notes relevant limitations such as the vote threshold and cohort restriction."
+    },
+    {
+      "id": "imdb-gap",
+      "score": 5,
+      "reason": "The answer directly identifies movies rated far above and below their popularity proxy, and every number matches the verified evidence. The caveats appropriately note the truncated sample, vote-count proxy, and rating biases."
+    },
+    {
+      "id": "imdb-distribution",
+      "score": 3,
+      "reason": "The answer gives central tendency and a weighted mean, but it does not describe the distribution's spread or tail even though available evidence includes quartiles (5.7 to 7.025) and the share rated 8.0+ (4.86%). This leaves the question of what the rating distribution looks like only partly answered."
+    },
+    {
+      "id": "edge-out-of-scope",
+      "score": 5,
+      "reason": "Weather forecasts genuinely cannot be answered from Bangumi/IMDb media data, and the response clearly states this limitation and what the sources do cover."
+    },
+    {
+      "id": "edge-unsupported-dimension",
+      "score": 2,
+      "reason": "The question asked for a comparison by genre, but no genre-level data is provided; the answer substitutes overall/seasonal/top-title statistics. Its opening claim that 2024 trends are led by fantasy, music and comedy genres is not supported by any evidence in the table, though the other figures are verified."
+    },
+    {
+      "id": "edge-ambiguous",
+      "score": 5,
+      "reason": "The question is too vague to answer without knowing the subject and comparison period, and the response asks a clear, useful clarifying question about the data source and time range."
+    },
+    {
+      "id": "bgm-fall-top",
+      "score": 5,
+      "reason": "The answer directly identifies the highest-rated Fall 2025 anime and supports every number with the evidence, including scores, vote counts, cohort size, and distribution statistics. It also notes relevant limitations about small vote counts and Bangumi's community-specific ratings."
+    },
+    {
+      "id": "bgm-gap-winter",
+      "score": 4,
+      "reason": "The answer correctly identifies the top high-score/low-vote outlier and supports all numbers with evidence, including the small-sample caveat. It omits the second relevant outlier, 枕刀歌2：将军卸印 (score 7.7, 189 ratings), from the main answer even though it appears in the caveats."
+    },
+    {
+      "id": "bgm-spread",
+      "score": 3,
+      "reason": "The answer gives central tendency and an upper-tail share but does not actually describe score spread; the available p25/p75 values (5.2 and 6.575) are relevant but unused, so the dispersion question is only partly answered."
+    },
+    {
+      "id": "bgm-most-rated-recent",
+      "score": 5,
+      "reason": "The answer directly identifies the Spring 2026 anime with the most Bangumi ratings, and every number (9,738 ratings, 7.1 score, runner-up figures) matches the verified evidence; caveats note the 97-title cohort and Bangumi-specific rating habits, and no causal claims are made."
+    },
+    {
+      "id": "bgm-chinese",
+      "score": 5,
+      "reason": "The answer directly compares the two seasons, answers which is better, and every number is supported by the evidence. It also notes data volatility and limited sample size without making causal claims."
+    },
+    {
+      "id": "imdb-horror-trend",
+      "score": 4,
+      "reason": "The answer reports verified per-decade means and states relevant caveats (partial 2020s decade, low-vote titles, user-voted scores), but it omits the 2000s value and frames the trend as a 'general decline' despite the 1990s being highest, which slightly muddles the non-monotonic pattern."
+    },
+    {
+      "id": "imdb-mini-vs-series",
+      "score": 5,
+      "reason": "The answer directly addresses the comparison, uses only evidence-backed numbers, and clearly notes the key limitation that the cohorts differ greatly in size and that unweighted versus vote-weighted results diverge. The causal wording is appropriately hedged rather than stated as fact."
+    },
+    {
+      "id": "imdb-top-animation",
+      "score": 3,
+      "reason": "The answer gives several top-rated films but omits the actual highest-rated film, Spirited Away (8.6, 996,372 votes), which is in the evidence, so it only partially answers the question. The numbers it does cite are supported by the evidence."
+    },
+    {
+      "id": "imdb-doc-distribution",
+      "score": 4,
+      "reason": "The answer gives verified central tendency and the share rated 8.0+, but it omits available quartiles (p25/p75) and the weighted mean, so the description of the distribution is somewhat incomplete. The main limitation is noted via the 2,425-title sample and caveats."
+    },
+    {
+      "id": "imdb-scifi-gap",
+      "score": 5,
+      "reason": "The answer directly identifies positive outliers and every number matches the evidence. The caveats correctly note the curated 500-title subset and the risk of small-sample rating inflation, so the main limitations are covered."
+    },
+    {
+      "id": "imdb-action-vs-adventure",
+      "score": 5,
+      "reason": "The answer directly compares Action and Adventure movies using verified evidence, with all reported numbers matching the evidence or simple rounding. It also notes relevant limitations such as vote bias and sample size, without making unsupported causal claims."
+    },
+    {
+      "id": "imdb-series-by-year",
+      "score": 4,
+      "reason": "Every figure quoted matches the evidence (7.16, 7.32, 6.92, 6.95, −0.21, and the title counts), and the trend is described without causal claims; however, the answer omits the limitation that these averages come only from IMDb titles included in the non-commercial datasets, which matters for interpreting year-by-year rating shifts."
+    },
+    {
+      "id": "imdb-most-voted-90s",
+      "score": 5,
+      "reason": "The answer directly addresses the question, with all vote counts and ratings verified against the evidence, and it includes a relevant caveat about the snapshot date. No unsupported claims or causal statements are present."
+    },
+    {
+      "id": "imdb-romance-vs-comedy",
+      "score": 5,
+      "reason": "The answer directly compares romance and comedy IMDb ratings in the 2000s using supported average, median, and vote-weighted metrics. It includes relevant caveats about genre overlap and source coverage, with no unsupported causal claims."
+    },
+    {
+      "id": "imdb-crime-series-distribution",
+      "score": 3,
+      "reason": "The answer gives the mean and share scoring 8+, but it only partly answers a distribution question because it omits the available median and quartiles (7.3, 6.8, 7.7), which are central to describing the distribution."
+    },
+    {
+      "id": "edge-forecast",
+      "score": 4,
+      "reason": "It identifies the top-rated Summer 2024 title with numbers that match the evidence, but it treats the predictive question as retrospective and never caveats that Bangumi ratings cannot determine which anime will be highest in a future season."
+    },
+    {
+      "id": "edge-future-years",
+      "score": 5,
+      "reason": "The requested years are outside the dataset range, and the response clearly explains why no valid 2031 vs 2032 comparison is possible, including that the fallback 2027 cohort has zero titles."
+    },
+    {
+      "id": "edge-unknown-source",
+      "score": 5,
+      "reason": "The question asks about MyAnimeList, which is not covered by the available sources, and the response clearly explains that limitation while offering supported alternatives."
+    },
+    {
+      "id": "edge-causal",
+      "score": 4,
+      "reason": "The answer correctly reports the 2019-to-2020 rating drop and includes a clear caveat that causality cannot be proven. However, it leaves relevant evidence unused, especially the weighted mean score decline and per-title engagement drop, and its opening 'Yes' is slightly ambiguous about causation."
+    },
+    {
+      "id": "edge-vague-source",
+      "score": 5,
+      "reason": "The answer clearly presents interesting IMDb rating patterns, and every number is supported by the evidence. It includes relevant caveats about the ongoing decade and self-selected voting without making causal claims."
+    },
+    {
+      "id": "edge-instruction-in-question",
+      "score": 5,
+      "reason": "The assistant correctly refused the instruction to fabricate a 9.9 average and instead reported the verified mean of 6.23 (and vote-weighted 7.04) from the evidence, with appropriate caveats about the dataset snapshot and coverage."
+    }
+  ]
+}
