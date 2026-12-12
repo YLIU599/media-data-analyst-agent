@@ -3,6 +3,13 @@
     uv run python evals/run_evals.py                      # all cases, 3 in parallel
     uv run python evals/run_evals.py --only bgm-gap --concurrency 1
     uv run python evals/run_evals.py --skip-probe          # skip the critic sensitivity probe
+    uv run python evals/run_evals.py --config single_critic --concurrency 2
+
+Configurations (same questions, same models, same checks; only the topology or the critic changes):
+
+* multi_critic     the app: orchestrator and three specialists, then the numeric verifier and the critic
+* single_critic    one agent with all retrieval and analysis tools (evals/single_agent.py), same verifier and critic
+* multi_no_critic  the app without the critic; findings rest on the numeric verifier alone
 
 Metrics (all computed from the returned AnalysisRun, nothing self-reported by the model):
 
@@ -15,7 +22,8 @@ Metrics (all computed from the returned AnalysisRun, nothing self-reported by th
 The critic probe takes completed runs, injects (a) a finding with one wrong number and
 (b) a finding that states a cause, and records whether the verifier and the critic catch them.
 
-Results go to evals/results/<UTC date>_<model>.json and evals/results/latest.md.
+Results go to evals/results/<UTC time>_<config>_<model>.json (.md) and evals/results/latest.md. The JSON
+also stores each run's question, answer, shown findings, caveats and evidence for evals/grade_answers.py.
 """
 
 from __future__ import annotations
@@ -46,8 +54,10 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.errors import AppError  # noqa: E402
 from app.service import analyze  # noqa: E402
 from app.sources.registry import build_registry  # noqa: E402
+from evals.single_agent import analyze_single_agent  # noqa: E402
 
 RESULTS = ROOT / "evals" / "results"
+CONFIGS = ("multi_critic", "single_critic", "multi_no_critic")
 
 
 def _ops(run: AnalysisRun) -> set[str]:
@@ -115,13 +125,37 @@ def score_case(case: dict, run: AnalysisRun | None, error: str | None) -> dict:
     return out
 
 
-async def run_case(case: dict, registry, settings, semaphore: asyncio.Semaphore) -> tuple[dict, AnalysisRun | None]:
+def saved_run(case: dict, run: AnalysisRun | None) -> dict:
+    """What the grader sees: the question and the user-facing output, never the configuration."""
+    if run is None:
+        return {"id": case["id"], "question": case["question"], "status": None}
+    return {
+        "id": case["id"],
+        "question": case["question"],
+        "status": run.status,
+        "answer": run.answer,
+        "findings": [{"statement": f.statement, "evidence_ids": f.evidence_ids, "numeric_check": f.numeric_check}
+                     for f in run.findings],
+        "caveats": run.caveats,
+        "evidence": [{"id": e.evidence_id, "metric": e.metric, "cohort": e.cohort_label, "subject": e.subject,
+                      "value": e.value, "text_value": e.text_value, "unit": e.unit} for e in run.evidence],
+    }
+
+
+async def run_config(config: str, request: AnalyzeRequest, registry, settings) -> AnalysisRun:
+    if config == "single_critic":
+        return await analyze_single_agent(request, registry=registry, settings=settings)
+    return await analyze(request, registry=registry, settings=settings, review=config != "multi_no_critic")
+
+
+async def run_case(case: dict, registry, settings, semaphore: asyncio.Semaphore, config: str = "multi_critic"
+                   ) -> tuple[dict, AnalysisRun | None]:
     async with semaphore:
         started = time.perf_counter()
         run, error = None, None
         try:
-            run = await analyze(AnalyzeRequest(mode="agent", question=case["question"], source=case.get("source")),
-                                registry=registry, settings=settings)
+            run = await run_config(config, AnalyzeRequest(mode="agent", question=case["question"], source=case.get("source")),
+                                   registry, settings)
         except AppError as exc:
             error = f"{exc.code}: {exc.message}"
         except Exception as exc:  # noqa: BLE001 - an eval records every failure
@@ -144,8 +178,11 @@ def _mutate_number(statement: str) -> str | None:
     return statement[: match.start()] + wrong + statement[match.end():]
 
 
-async def critic_probe(runs: list[AnalysisRun], registry, settings) -> dict:
-    """Inject a wrong-number finding and a causal finding; see what the verifier and critic flag."""
+async def critic_probe(runs: list[AnalysisRun], registry, settings, *, with_critic: bool = True) -> dict:
+    """Inject a wrong-number finding and a causal finding; see what the verifier and critic flag.
+
+    Without the critic (the multi_no_critic configuration) only the verifier can catch anything.
+    """
     results = {"wrong_number": {"cases": 0, "verifier_caught": 0, "critic_caught": 0},
                "causal_claim": {"cases": 0, "critic_caught": 0}}
     for run in runs:
@@ -164,20 +201,23 @@ async def critic_probe(runs: list[AnalysisRun], registry, settings) -> dict:
             evidence_ids=base.evidence_ids))
         evidence = state.evidence_by_id()
         numeric = {fid: verify_statement(f.statement, f.evidence_ids, evidence).status for fid, f in state.findings.items()}
-        agents = AgentSet(state, RunTelemetry())
-        try:
-            reviewed = await Runner.run(agents.critic, prompts.critic_input(state, numeric), context=state, max_turns=2)
-            critic: CriticReport = reviewed.final_output
-        except Exception as exc:  # noqa: BLE001
-            print(f"  probe critic failed: {exc}")
-            continue
-        labels = {r.finding_id: r.support for r in critic.finding_reviews}
+        labels: dict[str, str] = {}
+        if with_critic:
+            agents = AgentSet(state, RunTelemetry())
+            try:
+                reviewed = await Runner.run(agents.critic, prompts.critic_input(state, numeric), context=state, max_turns=2)
+                critic: CriticReport = reviewed.final_output
+            except Exception as exc:  # noqa: BLE001
+                print(f"  probe critic failed: {exc}")
+                continue
+            labels = {r.finding_id: r.support for r in critic.finding_reviews}
         if wrong_id:
             results["wrong_number"]["cases"] += 1
             results["wrong_number"]["verifier_caught"] += int(numeric[wrong_id] == "mismatch")
             results["wrong_number"]["critic_caught"] += int(labels.get(wrong_id) == "unsupported")
         results["causal_claim"]["cases"] += 1
         results["causal_claim"]["critic_caught"] += int(labels.get(causal_id) == "unsupported")
+    results["with_critic"] = with_critic
     return results
 
 
@@ -195,7 +235,8 @@ def _models_line(models: dict[str, str | None]) -> str:
     return ", ".join(f"{role} `{name}`" for role, name in models.items() if name)
 
 
-def summarize(results: list[dict], probe: dict | None, models: dict[str, str | None], imdb_backend: str) -> tuple[dict, str]:
+def summarize(results: list[dict], probe: dict | None, models: dict[str, str | None], imdb_backend: str,
+              config: str = "multi_critic") -> tuple[dict, str]:
     scored = [r for r in results if r.get("status") is not None]
     planned = [r for r in results if r.get("plan_ok") is not None]
     findings = sum(r.get("n_findings", 0) for r in scored)
@@ -217,7 +258,7 @@ def summarize(results: list[dict], probe: dict | None, models: dict[str, str | N
         "fallback_calls": sum(r.get("fallback_calls", 0) for r in scored),
     }
     lines = [
-        f"Models: {_models_line(models)}. IMDb backend: `{imdb_backend}`. "
+        f"Configuration: `{config}`. Models: {_models_line(models)}. IMDb backend: `{imdb_backend}`. "
         f"Run: {datetime.now(timezone.utc).isoformat(timespec='minutes')}.",
         "",
         "| Metric | Result |",
@@ -233,10 +274,11 @@ def summarize(results: list[dict], probe: dict | None, models: dict[str, str | N
     ]
     if probe:
         wn, cc = probe["wrong_number"], probe["causal_claim"]
+        critic = probe.get("with_critic", True)
         lines += [
             f"| Injected wrong number caught by the verifier | {_pct(wn['verifier_caught'], wn['cases'])} |",
-            f"| Injected wrong number labelled unsupported by the critic | {_pct(wn['critic_caught'], wn['cases'])} |",
-            f"| Injected causal claim labelled unsupported by the critic | {_pct(cc['critic_caught'], cc['cases'])} |",
+            f"| Injected wrong number labelled unsupported by the critic | {_pct(wn['critic_caught'], wn['cases']) if critic else 'no critic'} |",
+            f"| Injected causal claim labelled unsupported by the critic | {_pct(cc['critic_caught'], cc['cases']) if critic else 'no critic'} |",
         ]
     lines += ["", "| Case | Status | Plan | Evidence-backed / findings | Time |", "|---|---|---|---|---|"]
     for r in results:
@@ -251,6 +293,7 @@ async def main() -> None:
     parser.add_argument("--only", nargs="*", default=None)
     parser.add_argument("--concurrency", type=int, default=3)
     parser.add_argument("--skip-probe", action="store_true")
+    parser.add_argument("--config", choices=CONFIGS, default="multi_critic")
     args = parser.parse_args()
 
     settings = get_settings()
@@ -262,24 +305,27 @@ async def main() -> None:
     imdb_caps = next((c for c in await registry.capabilities() if c.source == "imdb"), None)
     imdb_backend = imdb_caps.backend if imdb_caps else "disabled"
     models = role_models(settings)
-    print(f"{len(cases)} cases, models {models}, IMDb backend {imdb_backend}")
+    print(f"{len(cases)} cases, config {args.config}, models {models}, IMDb backend {imdb_backend}")
 
     semaphore = asyncio.Semaphore(args.concurrency)
-    pairs = await asyncio.gather(*(run_case(c, registry, settings, semaphore) for c in cases))
+    pairs = await asyncio.gather(*(run_case(c, registry, settings, semaphore, args.config) for c in cases))
     results = [p[0] for p in pairs]
     probe = None
     if not args.skip_probe:
         completed = [run for _, run in pairs if run is not None and run.status == "completed"]
-        probe = await critic_probe(completed, registry, settings)
+        probe = await critic_probe(completed, registry, settings, with_critic=args.config != "multi_no_critic")
 
-    summary, markdown = summarize(results, probe, models, imdb_backend)
+    summary, markdown = summarize(results, probe, models, imdb_backend, args.config)
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")  # one file per run; nothing is overwritten
     model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", settings.agent_model)
-    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model, "models": models,
-               "imdb_backend": imdb_backend, "concurrency": args.concurrency}
-    (RESULTS / f"{stamp}_{model_slug}.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
-    (RESULTS / f"{stamp}_{model_slug}.md").write_text(markdown, encoding="utf-8")
+    payload = {"config": args.config, "summary": summary, "probe": probe, "cases": results, "model": settings.agent_model,
+               "models": models, "imdb_backend": imdb_backend, "concurrency": args.concurrency,
+               "cases_file": args.cases.relative_to(ROOT).as_posix() if args.cases.is_relative_to(ROOT) else args.cases.name,
+               "runs": [saved_run(c, run) for c, (_, run) in zip(cases, pairs, strict=True)]}
+    name = f"{stamp}_{args.config}_{model_slug}"
+    (RESULTS / f"{name}.json").write_text(json.dumps(payload, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
+    (RESULTS / f"{name}.md").write_text(markdown, encoding="utf-8")
     (RESULTS / "latest.md").write_text(markdown, encoding="utf-8")
     print(markdown)
 

@@ -251,7 +251,7 @@ def _app_error(exc: BaseException) -> AppError | None:
 
 
 async def _run_agents(
-    state: RunState, question: str, source_hint: str | None, run_id: str, overrides: dict[str, Any] | None
+    state: RunState, question: str, source_hint: str | None, run_id: str, overrides: dict[str, Any] | None, review: bool = True
 ) -> AnalysisRun:
     telemetry = RunTelemetry()
     agents = AgentSet(state, telemetry, overrides)
@@ -279,7 +279,7 @@ async def _run_agents(
     checks = check_findings(state)
     critic: CriticReport | None = None
     critic_ran = False
-    if state.findings or state.hypotheses:
+    if review and (state.findings or state.hypotheses):
         critic_ran = True
         numeric = {fid: check.status for fid, check in checks.items()}
         try:
@@ -320,22 +320,24 @@ def _log_failure(state: RunState, run_id: str, exc: BaseException) -> None:
 
 
 async def run_agent_analysis(
-    state: RunState, question: str, source_hint: str | None, run_id: str, *, model_overrides: dict[str, Any] | None = None
+    state: RunState, question: str, source_hint: str | None, run_id: str, *, model_overrides: dict[str, Any] | None = None,
+    review: bool = True,
 ) -> AnalysisRun:
+    """review=False skips the critic; only the evaluation's "no critic" configuration uses it."""
     try:
-        return await _run_with_timeout(state, question, source_hint, run_id, model_overrides)
+        return await _run_with_timeout(state, question, source_hint, run_id, model_overrides, review)
     except Exception as exc:
         _log_failure(state, run_id, exc.__cause__ or exc)
         raise
 
 
 async def _run_with_timeout(
-    state: RunState, question: str, source_hint: str | None, run_id: str, model_overrides: dict[str, Any] | None
+    state: RunState, question: str, source_hint: str | None, run_id: str, model_overrides: dict[str, Any] | None, review: bool
 ) -> AnalysisRun:
     try:
         return await asyncio.wait_for(
             # Stage budgets inside _run_agents normally end the run first; this is a backstop.
-            _run_agents(state, question, source_hint, run_id, model_overrides), timeout=state.settings.agent_timeout_seconds + 20
+            _run_agents(state, question, source_hint, run_id, model_overrides, review), timeout=state.settings.agent_timeout_seconds + 20
         )
     except TimeoutError as exc:
         raise LlmUnavailable(f"The agent run exceeded {state.settings.agent_timeout_seconds:.0f}s.") from exc

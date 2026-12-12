@@ -30,8 +30,13 @@ async def analyze(
     settings: Settings,
     model_overrides: dict | None = None,
     on_event: Callable[[ProgressEvent], None] | None = None,
+    review: bool = True,
 ) -> AnalysisRun:
-    """Run one analysis. on_event receives a ProgressEvent when a step starts or finishes."""
+    """Run one analysis. on_event receives a ProgressEvent when a step starts or finishes.
+
+    review=False skips the critic in agent mode. The API never sets it; the evaluation's
+    "multi-agent without critic" configuration does.
+    """
     run_id = new_run_id()
     state = RunState(registry, settings, question=request.question, on_event=on_event)
 
@@ -61,4 +66,5 @@ async def analyze(
         available = [caps for caps in available if caps.source == request.source] or available
     state.available_sources = available  # type: ignore[attr-defined]
     assert request.question is not None
-    return await run_agent_analysis(state, request.question.strip(), request.source, run_id, model_overrides=model_overrides)
+    return await run_agent_analysis(state, request.question.strip(), request.source, run_id, model_overrides=model_overrides,
+                                    review=review)
