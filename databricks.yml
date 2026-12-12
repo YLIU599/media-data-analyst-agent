@@ -5,7 +5,7 @@
 #   databricks bundle run imdb_lakehouse                                # land and load today's snapshot
 #   databricks bundle run imdb_lakehouse --params snapshot_date=2026-12-11   # load a snapshot uploaded by hand
 #
-# The job runs daily at 03:17 UTC, after IMDb's daily refresh. The first task downloads the
+# The job runs twice a day, 03:17 and 15:17 UTC (see docs/runbook.md#scheduled-runs). The first task downloads the
 # snapshot into the landing volume, or skips the run when the source has not changed.
 # The workspace host comes from your CLI profile, so it is not stored in this file.
 # Tasks run on serverless compute (no cluster definition needed on Free Edition).
@@ -39,7 +39,7 @@ resources:
       name: imdb-lakehouse-pipeline
       max_concurrent_runs: 1
       schedule:
-        quartz_cron_expression: "0 17 3 * * ?"
+        quartz_cron_expression: "0 17 3,15 * * ?"
         timezone_id: UTC
         # Development mode pauses schedules unless the status is set explicitly.
         pause_status: UNPAUSED

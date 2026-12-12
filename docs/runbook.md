@@ -13,7 +13,7 @@ databricks schemas create imdb_ops workspace
 databricks volumes create workspace imdb_bronze landing MANAGED
 databricks volumes create workspace imdb_ops reports MANAGED
 
-# Deploy the job. It then runs daily at 03:17 UTC: the land task downloads the snapshot into the
+# Deploy the job. It then runs at 03:17 and 15:17 UTC: the land task downloads the snapshot into the
 # landing volume, and bronze, silver and gold run only if it is new.
 databricks bundle deploy
 databricks bundle run imdb_lakehouse            # the same run on demand
@@ -44,6 +44,7 @@ Free Edition checks (2026-12-11):
 - Serverless compute can reach `datasets.imdbws.com`: a one-off run sent HEAD requests for both files and got HTTP 200 in under 0.1 s. Serverless has no `httpx`, so the shared download code uses the standard library.
 - The workspace accepts a job with an unpaused daily schedule (created, read back, deleted). Free Edition documents a fair-usage limit with no published numbers; compute stops for the rest of the day when it is exceeded. A full run took about 5 minutes on 2026-12-11.
 - The CDN edges can return different Last-Modified values for the same file. The land task takes the date from the download it actually made and never writes into the folder of a snapshot that is already loaded.
+- IMDb's files are served through CloudFront, and the edge the workspace reaches can keep a file for many hours. On 2026-12-12 at 03:30 UTC it still returned the 2026-12-11 files (`Age` about 17 hours) while other edges already had the 2026-12-12 basics file, and a query string does not bypass the cache. So the job runs twice a day: a run that sees no newer date is logged as a skip and costs a few seconds.
 
 Run reports (counts only) are written to `/Volumes/workspace/imdb_ops/reports/` and can be copied down with `databricks fs cp`. Run history and every quality check are in `workspace.imdb_ops.pipeline_runs` and `workspace.imdb_ops.dq_results`.
 

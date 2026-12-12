@@ -39,7 +39,7 @@ Vote bands (0, 100, 1,000, 10,000, 100,000) let the app filter by "at least N vo
 2. **Silver.** Normalise types (`try_cast`, so ANSI mode never fails on a dirty value), split rows that break hard rules into quarantine (malformed `tconst`, rating outside 1-10, negative votes, duplicate keys), and materialise the staged snapshot once. Gates run here; then the `MERGE` (see below). Values that fail soft rules (unparseable year, year outside 1870 to now + 10) are set to null and counted.
 3. **Gold.** `CREATE OR REPLACE TABLE ... AS SELECT` for the four serving tables, then reconciliation checks.
 
-On Databricks the job runs daily: a land task downloads the snapshot or skips the run when the source has not changed (see the [runbook](runbook.md#scheduled-runs)), then the three stages run as dependent tasks on serverless compute; locally and in CI, `python -m imdb_lakehouse.run --stage all` runs them in one process.
+On Databricks the job runs twice a day: a land task downloads the snapshot or skips the run when the source has not changed (see the [runbook](runbook.md#scheduled-runs)), then the three stages run as dependent tasks on serverless compute; locally and in CI, `python -m imdb_lakehouse.run --stage all` runs them in one process.
 
 ## Incremental load
 
