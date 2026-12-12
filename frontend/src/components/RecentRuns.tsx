@@ -18,15 +18,23 @@ export function loadRecent(): RecentRun[] {
   }
 }
 
-export function rememberRun(run: AnalysisRun, list: RecentRun[]): RecentRun[] {
-  const entry: RecentRun = { run_id: run.run_id, label: run.question ?? `${run.source ?? ""} plan`, mode: run.mode };
-  const next = [entry, ...list.filter((r) => r.run_id !== run.run_id)].slice(0, 8);
+function save(list: RecentRun[]): RecentRun[] {
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
     /* storage unavailable: keep in memory only */
   }
-  return next;
+  return list;
+}
+
+export function rememberRun(run: AnalysisRun, list: RecentRun[]): RecentRun[] {
+  const entry: RecentRun = { run_id: run.run_id, label: run.question ?? `${run.source ?? ""} plan`, mode: run.mode };
+  return save([entry, ...list.filter((r) => r.run_id !== run.run_id)].slice(0, 8));
+}
+
+/** Drop a run the server no longer has (runs live in server memory and are lost on restart). */
+export function forgetRun(runId: string, list: RecentRun[]): RecentRun[] {
+  return save(list.filter((r) => r.run_id !== runId));
 }
 
 export function RecentRuns({ runs, onOpen, currentId }: { runs: RecentRun[]; onOpen: (runId: string) => void; currentId?: string }) {

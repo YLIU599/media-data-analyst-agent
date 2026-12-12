@@ -5,7 +5,7 @@ import type { AnalysisRun, AnalyzeRequest, ProgressEvent, SourceId } from "./api
 import { ErrorState } from "./components/ErrorState";
 import { PlanBuilder } from "./components/PlanBuilder";
 import { QuestionBox } from "./components/QuestionBox";
-import { RecentRuns, loadRecent, rememberRun, type RecentRun } from "./components/RecentRuns";
+import { RecentRuns, forgetRun, loadRecent, rememberRun, type RecentRun } from "./components/RecentRuns";
 import { RunView } from "./components/RunView";
 import { Running } from "./components/Running";
 import { SourcePicker } from "./components/SourcePicker";
@@ -20,9 +20,11 @@ export default function App() {
 
   const [recent, setRecent] = useState<RecentRun[]>(() => loadRecent());
   const [progress, setProgress] = useState<ProgressEvent[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
   const analyze = useMutation({
     mutationFn: (body: AnalyzeRequest) => {
       setProgress([]);
+      setNotice(null);
       return api.analyzeStream(body, (event) => setProgress((events) => [...events, event]));
     },
     onSuccess: (result) => {
@@ -30,7 +32,11 @@ export default function App() {
       setRecent((list) => rememberRun(result, list));
     },
   });
-  const openById = useMutation({ mutationFn: (runId: string) => api.get(runId), onSuccess: (result) => openRun(result) });
+  const openById = useMutation({
+    mutationFn: (runId: string) => api.get(runId),
+    onSuccess: (result) => openRun(result),
+    onError: (err, runId) => runMissing(err, runId),
+  });
 
   // ?run=<id> opens a stored run, so a result can be linked to.
   const linkedRunId = useMemo(() => new URLSearchParams(window.location.search).get("run"), []);
@@ -41,8 +47,26 @@ export default function App() {
       if (linkedRun.data.source) setSourceId(linkedRun.data.source);
     }
   }, [linkedRun.data]);
+  useEffect(() => {
+    if (linkedRun.error && linkedRunId) runMissing(linkedRun.error, linkedRunId);
+  }, [linkedRun.error, linkedRunId]);
+
+  function runMissing(err: unknown, runId: string) {
+    if (!(err instanceof ApiError && err.status === 404)) {
+      setNotice(err instanceof ApiError ? err.info.message : "Could not open that run.");
+      return;
+    }
+    setNotice("That run is no longer stored. Runs are kept in server memory and are lost when the server restarts; it was removed from your recent runs.");
+    setRecent((list) => forgetRun(runId, list));
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("run") === runId) {
+      url.searchParams.delete("run");
+      window.history.replaceState(null, "", url);
+    }
+  }
 
   function openRun(result: AnalysisRun) {
+    setNotice(null);
     setRun(result);
     const url = new URL(window.location.href);
     url.searchParams.set("run", result.run_id);
@@ -106,6 +130,11 @@ export default function App() {
         </aside>
 
         <section className="results" aria-live="polite">
+          {notice && (
+            <p className="notice" role="status">
+              {notice}
+            </p>
+          )}
           {analyze.isPending && <Running mode={analyze.variables?.mode ?? mode} events={progress} />}
           {!analyze.isPending && error && <ErrorState error={error} onSwitchToPlan={() => setMode("deterministic")} />}
           {!analyze.isPending && !error && run && <RunView run={run} />}

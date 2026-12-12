@@ -58,7 +58,6 @@ def settings(tmp_path) -> Settings:
         imdb_local_gold_dir=GOLD_SAMPLE,
         rate_limit_enabled=False,
         vertex_project=None,
-        database_url=f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}",
     )
 
 

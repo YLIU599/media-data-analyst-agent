@@ -51,9 +51,6 @@ class Settings(BaseSettings):
     databricks_catalog: str = "workspace"
     imdb_gold_schema: str = "imdb_gold"
 
-    # Persistence
-    database_url: str = "sqlite+aiosqlite:///./data/app.db"
-
     # Abuse and cost protection for the public demo
     rate_limit_enabled: bool = True
     rate_limit_trusted_proxy_hops: int = 1  # X-Forwarded-For entries appended by our own proxies

@@ -23,7 +23,7 @@ What has been run, where, and the evidence. Four levels are used:
 | v1.0 Bangumi numbers reproduced | Tested in CI (golden values generated from tag `v1.0-bangumi`) | [`test_bangumi_parity.py`](../tests/golden/test_bangumi_parity.py) |
 | Frontend (React + TypeScript) and API type contract | Tested in CI | `frontend/src/test`, CI frontend job |
 | Cloud Run deployment of this version | Deployed 2026-12-11; smoke-tested (page, health, Bangumi and IMDb plans, one agent run) | [live demo](https://media-data-analyst-agent-407136000438.us-central1.run.app) |
-| Run history in a relational database | Planned | |
+| Run history | Kept in process memory, not in a database. Opening a run lost to a restart shows that it is no longer stored and removes it from the browser's recent runs; tested in CI | [`app.test.tsx`](../frontend/src/test/app.test.tsx) |
 
 The three run reports from 2026-12-11 record `code_version` `e7accb6`. Commit messages were edited after those runs; the same code (identical tree) is now commit `6849b1a`.
 
