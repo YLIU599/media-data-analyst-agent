@@ -1,0 +1,59 @@
+{
+  "record": "databricks jobs get-run (platform record, personal fields removed)",
+  "job_id": 581084901639820,
+  "run_id": 930692967975409,
+  "trigger": "ONE_TIME",
+  "job_parameters": {
+    "snapshot_date": "2026-12-11",
+    "verify_idempotent": "true"
+  },
+  "result_state": "SUCCESS",
+  "start_time": "2026-12-11T08:49:25Z",
+  "end_time": "2026-12-11T08:54:13Z",
+  "run_seconds": 287.2,
+  "tasks": [
+    {
+      "task_key": "bronze",
+      "task_run_id": 1079529603175367,
+      "depends_on": [],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-11T08:49:25Z",
+      "end_time": "2026-12-11T08:51:12Z",
+      "wall_seconds": 106.8,
+      "execution_seconds": 102.0,
+      "attempt_number": 0,
+      "stage": "bronze",
+      "code_version": "e7accb687b780a4f7471c7ce375facc11f1e0b68"
+    },
+    {
+      "task_key": "silver",
+      "task_run_id": 927464567748146,
+      "depends_on": [
+        "bronze"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-11T08:51:13Z",
+      "end_time": "2026-12-11T08:53:41Z",
+      "wall_seconds": 148.1,
+      "execution_seconds": 146.0,
+      "attempt_number": 0,
+      "stage": "silver",
+      "code_version": "e7accb687b780a4f7471c7ce375facc11f1e0b68"
+    },
+    {
+      "task_key": "gold",
+      "task_run_id": 313763928247194,
+      "depends_on": [
+        "silver"
+      ],
+      "result_state": "SUCCESS",
+      "start_time": "2026-12-11T08:53:41Z",
+      "end_time": "2026-12-11T08:54:12Z",
+      "wall_seconds": 31.2,
+      "execution_seconds": 30.0,
+      "attempt_number": 0,
+      "stage": "gold",
+      "code_version": "e7accb687b780a4f7471c7ce375facc11f1e0b68"
+    }
+  ]
+}
