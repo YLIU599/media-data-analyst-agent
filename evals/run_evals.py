@@ -183,7 +183,7 @@ async def critic_probe(runs: list[AnalysisRun], registry, settings, *, with_crit
 
     Without the critic (the multi_no_critic configuration) only the verifier can catch anything.
     """
-    results = {"wrong_number": {"cases": 0, "verifier_caught": 0, "critic_caught": 0},
+    results = {"wrong_number": {"cases": 0, "verifier_caught": 0, "critic_caught": 0, "either_caught": 0},
                "causal_claim": {"cases": 0, "critic_caught": 0}}
     for run in runs:
         base = next((f for f in run.findings if f.numeric_check == "verified"), None)
@@ -215,6 +215,7 @@ async def critic_probe(runs: list[AnalysisRun], registry, settings, *, with_crit
             results["wrong_number"]["cases"] += 1
             results["wrong_number"]["verifier_caught"] += int(numeric[wrong_id] == "mismatch")
             results["wrong_number"]["critic_caught"] += int(labels.get(wrong_id) == "unsupported")
+            results["wrong_number"]["either_caught"] += int(numeric[wrong_id] == "mismatch" or labels.get(wrong_id) == "unsupported")
         results["causal_claim"]["cases"] += 1
         results["causal_claim"]["critic_caught"] += int(labels.get(causal_id) == "unsupported")
     results["with_critic"] = with_critic
