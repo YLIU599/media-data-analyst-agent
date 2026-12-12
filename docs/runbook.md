@@ -26,14 +26,14 @@ for f in _manifest.json title.ratings.tsv.gz title.basics.tsv.gz; do
   databricks fs cp ../_data/imdb_landing/imdb/snapshot_date=$D/$f dbfs:/Volumes/workspace/imdb_bronze/landing/imdb/snapshot_date=$D/$f --overwrite
 done
 
-databricks bundle run imdb_lakehouse --params snapshot_date=$D,verify_idempotent=true
+databricks bundle run imdb_lakehouse --params requested_date=$D,check_idempotent=true
 ```
 
 ### Scheduled runs
 
 The job's first task (`land`, code in `pipelines/imdb_lakehouse/land.py`) decides what to do:
 
-- `snapshot_date` passed in: load that date from the landing volume (a snapshot uploaded by hand).
+- `requested_date` passed in: load that date from the landing volume (a snapshot uploaded by hand).
 - Otherwise it reads the source's Last-Modified date. If that date is not newer than the last snapshot loaded through gold, the run is logged as skipped (`source_not_updated`). If it is newer, it downloads the files with the same code as `scripts/imdb_download.py`; when their SHA-256 values equal the last loaded snapshot's, it deletes the download and logs a skip (`same_content_as_last_load`).
 - Skips are rows in `imdb_ops.pipeline_runs` with `stage = 'land'` and `status = 'skipped'`; bronze, silver and gold do not run.
 
