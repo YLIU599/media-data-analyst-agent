@@ -146,7 +146,8 @@ Method, per-question results and limitations: [docs/evaluation.md](docs/evaluati
 | Incremental MERGE across two snapshots (inserts, updates, soft deletes) | Tested in CI on synthetic snapshots; Databricks run with a second real snapshot pending |
 | Agents answering questions from IMDb gold tables via Databricks SQL | Verified (live demo and local runs) |
 | Agent workflow, numeric verifier, critic, SQL boundary, v1 parity | Tested in CI; measured against the real model in [evals](docs/evaluation.md) |
-| Deployment | Cloud Run (2026-12-11) |
+| Critic on a second vendor's model (DeepSeek), shown per agent in each run | Verified on the live demo (2026-12-12) |
+| Deployment | Cloud Run, one instance (2026-12-12) |
 
 See [docs/verification-status.md](docs/verification-status.md) for evidence links.
 
