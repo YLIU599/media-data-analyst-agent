@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     model_orchestrator: str | None = None
     model_specialist: str | None = None
     model_critic: str | None = None
+    # Serves a call that is still rate limited (HTTP 429) after retries. Unset: no fallback.
+    model_fallback: str | None = None
+    deepseek_api_key: SecretStr | None = None  # only needed when a role or the fallback uses deepseek/...
     vertex_project: str | None = None
     vertex_location: str = "global"
     agent_timeout_seconds: float = 210.0

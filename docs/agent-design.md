@@ -10,7 +10,7 @@
 | Hypothesis specialist | none | `HypothesisReport`: hypotheses with rationale, supporting finding IDs, a concrete test, confidence | introduce numbers or claim causation |
 | Critic (run by code) | none | `CriticReport`: a label and reason per finding and per hypothesis, overall verdict | rewrite anything |
 
-All agents use the OpenAI Agents SDK with LiteLLM models. Each role reads its model from configuration (`MODEL_ORCHESTRATOR`, `MODEL_SPECIALIST`, `MODEL_CRITIC`, falling back to `AGENT_MODEL`), so the critic can run on a different model from the one that wrote the draft. The default is Gemini 3.5 Flash on Vertex AI.
+All agents use the OpenAI Agents SDK with LiteLLM models. Each role reads its model from configuration (`MODEL_ORCHESTRATOR`, `MODEL_SPECIALIST`, `MODEL_CRITIC`, falling back to `AGENT_MODEL`). The default is Gemini 3.5 Flash on Vertex AI for every role. The public demo sets `MODEL_CRITIC=deepseek/deepseek-flash`, so the critic is a different vendor's model from the one that wrote the draft, and `MODEL_FALLBACK=deepseek/deepseek-flash`, which serves a call that is still rate limited after retries. The run's `usage.by_agent` lists which model served each agent's calls and marks fallback calls; `critic.model` is the model that produced the review ([decision 7a](decisions.md#7a-a-second-vendors-model-for-the-critic-and-as-the-rate-limit-fallback)).
 
 ## Who does what: code or model
 

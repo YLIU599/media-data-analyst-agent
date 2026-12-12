@@ -23,7 +23,7 @@ from agents import Agent, ModelSettings, RunContextWrapper, RunHooks, Runner
 from agents.exceptions import AgentsException, MaxTurnsExceeded, ModelBehaviorError
 
 from app.agents import prompts
-from app.agents.models import model_for
+from app.agents.models import RoutedModel, litellm_model, model_for
 from app.agents.tools import EDA_TOOLS, RETRIEVAL_TOOLS
 from app.analysis.assemble import check_findings, finalize
 from app.analysis.state import RunState
@@ -51,7 +51,10 @@ STATUS_MAP = {
 
 
 class RunTelemetry(RunHooks[RunState]):
-    """Counts LLM calls and tokens across nested runs and records specialist steps."""
+    """Counts LLM calls and tokens across nested runs and records specialist steps.
+
+    Which model served each call is recorded by RoutedModel, not here.
+    """
 
     def __init__(self) -> None:
         self._tool_started: dict[str, float] = {}
@@ -63,9 +66,6 @@ class RunTelemetry(RunHooks[RunState]):
         if usage is not None:
             state.usage.input_tokens += int(getattr(usage, "input_tokens", 0) or 0)
             state.usage.output_tokens += int(getattr(usage, "output_tokens", 0) or 0)
-        model_name = getattr(agent.model, "model", None)
-        if model_name:
-            state.usage.models.add(str(model_name))
 
     async def on_tool_start(self, context: RunContextWrapper[RunState], agent: Agent, tool: Any) -> None:
         if tool.name.startswith("run_"):
@@ -161,8 +161,11 @@ class AgentSet:
         # Retries with backoff on provider errors such as HTTP 429 (quota), passed through to LiteLLM.
         retrying = ModelSettings(extra_args={"num_retries": settings.llm_num_retries})
 
+        fallback = litellm_model(settings, settings.model_fallback) if settings.model_fallback else None
+
         def pick(name: str, role: str) -> Any:
-            return overrides.get(name) or model_for(settings, role)  # type: ignore[arg-type]
+            primary = overrides.get(name) or model_for(settings, role)  # type: ignore[arg-type]
+            return RoutedModel(name, primary, state.usage, fallback=overrides.get("fallback", fallback))
         self.retrieval = Agent[RunState](
             name="retrieval_specialist",
             instructions=prompts.retrieval_instructions,

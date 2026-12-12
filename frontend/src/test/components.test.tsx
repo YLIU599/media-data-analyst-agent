@@ -5,7 +5,7 @@ import type { AnalysisRun, SourceCapabilities, ValidatedFinding } from "../api/t
 import { ErrorState } from "../components/ErrorState";
 import { FindingsList } from "../components/FindingsList";
 import { PlanBuilder } from "../components/PlanBuilder";
-import { RunView } from "../components/RunView";
+import { modelLine, RunView } from "../components/RunView";
 
 const finding = (overrides: Partial<ValidatedFinding> = {}): ValidatedFinding => ({
   finding_id: "F1",
@@ -147,13 +147,33 @@ describe("RunView", () => {
       tables: [],
       critic: { verdict: "pass", summary: "ok", model: "m" },
       steps: [],
-      usage: { llm_calls: 10, input_tokens: 1, output_tokens: 1, total_ms: 1000, models: ["m"] },
+      usage: {
+        llm_calls: 10, input_tokens: 1, output_tokens: 1, total_ms: 1000, models: ["deepseek/deepseek-flash", "vertex_ai/gemini-3.5-flash"],
+        by_agent: [
+          { agent: "analysis_orchestrator", model: "vertex_ai/gemini-3.5-flash", calls: 9, fallback: false },
+          { agent: "critic", model: "deepseek/deepseek-flash", calls: 1, fallback: false },
+        ],
+      },
       error: null,
     } as AnalysisRun;
     render(<RunView run={run} />);
+    expect(screen.getByText(/deepseek\/deepseek-flash: critic/)).toBeInTheDocument();
     expect(screen.getByText("exploratory, not validated")).toBeInTheDocument();
     expect(screen.getByText(/1 flagged finding/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button", { name: "E2" })[0]);
     expect(screen.getByText("5.8071").closest("tr")).toHaveClass("hl");
+  });
+});
+
+describe("modelLine", () => {
+  it("groups agents by the model that served them and marks fallbacks", () => {
+    expect(
+      modelLine([
+        { agent: "analysis_orchestrator", model: "vertex_ai/gemini-3.5-flash", calls: 4, fallback: false },
+        { agent: "eda_specialist", model: "vertex_ai/gemini-3.5-flash", calls: 2, fallback: false },
+        { agent: "critic", model: "deepseek/deepseek-flash", calls: 1, fallback: false },
+        { agent: "eda_specialist", model: "deepseek/deepseek-flash", calls: 1, fallback: true },
+      ]),
+    ).toBe("vertex_ai/gemini-3.5-flash: orchestrator, EDA · deepseek/deepseek-flash: critic · deepseek/deepseek-flash (fallback): EDA");
   });
 });

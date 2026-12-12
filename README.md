@@ -70,7 +70,7 @@ The orchestrator decides scope and delegates. Code assigns the IDs and passes da
 | Deterministic tools | Counts, means, medians, quantiles, trends and gap scores are computed in pandas or SQL and stored as evidence items with IDs. The models are told to quote these values, not to compute their own. |
 | Typed outputs | Every agent returns a Pydantic model (OpenAI Agents SDK `output_type`); findings must cite evidence IDs. |
 | Numeric verifier | Code extracts each number from a statement and checks it is a correct rounding of a value in the evidence that statement cites. A wrong digit moves the finding to "flagged", even if the critic approved it. |
-| Critic | A separate agent labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims. If the critic fails, the run says so and findings rest on the numeric check alone. |
+| Critic | A separate agent on a different vendor's model (DeepSeek; the other agents use Gemini) labels each finding (supported, partially supported, unsupported) and each hypothesis (plausible, overreach, contradicted) against the evidence table. It cannot rewrite claims. If the critic fails, the run says so and findings rest on the numeric check alone. |
 | Findings vs hypotheses | Observations and explanations are different fields in the response. Hypotheses are always labelled "exploratory, not validated" and come with a concrete test. |
 | Provenance | Every dataset records the backend, API calls or query ID with parameters, snapshot date, coverage and truncation. |
 
@@ -176,7 +176,7 @@ cd frontend && npm ci && npm run dev           # UI on http://127.0.0.1:5173
 uv run pytest                                  # backend tests
 ```
 
-Agent mode needs a LiteLLM-supported model. The default is Gemini 3.5 Flash on Vertex AI (`gcloud auth application-default login`, then set `VERTEX_PROJECT`). To query real IMDb data, run the pipeline on Databricks and set the `DATABRICKS_*` variables; see [docs/runbook.md](docs/runbook.md).
+Agent mode needs a LiteLLM-supported model. The default is Gemini 3.5 Flash on Vertex AI (`gcloud auth application-default login`, then set `VERTEX_PROJECT`); `MODEL_CRITIC` and `MODEL_FALLBACK` can point the critic and the rate-limit fallback at another provider, such as DeepSeek with `DEEPSEEK_API_KEY`. In the public demo, agent-mode questions are sent to Google Vertex AI and to DeepSeek; deterministic mode sends nothing to a model provider. To query real IMDb data, run the pipeline on Databricks and set the `DATABRICKS_*` variables; see [docs/runbook.md](docs/runbook.md).
 
 ## Limitations
 

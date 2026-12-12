@@ -35,7 +35,18 @@ class UsageCounter:
     llm_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
-    models: set[str] = field(default_factory=set)
+    # (agent, model, fallback) -> calls, recorded by the model that served each call
+    served: dict[tuple[str, str, bool], int] = field(default_factory=dict)
+    last_model: dict[str, str] = field(default_factory=dict)
+
+    def record(self, agent: str, model: str, *, fallback: bool = False) -> None:
+        key = (agent, model, fallback)
+        self.served[key] = self.served.get(key, 0) + 1
+        self.last_model[agent] = model
+
+    @property
+    def models(self) -> list[str]:
+        return sorted({model for _, model, _ in self.served})
 
 
 class RunState:

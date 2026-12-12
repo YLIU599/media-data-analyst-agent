@@ -23,6 +23,9 @@ A rewritten claim would need another review, and costs and latency would become 
 ### 7. Native typed outputs
 A spike on Gemini 3.5 Flash (through LiteLLM) showed that the SDK's `output_type` works together with function tools, so every agent returns a Pydantic model directly. A "submit" tool with `StopAtTools` was the prepared fallback and was not needed.
 
+### 7a. A second vendor's model for the critic, and as the rate-limit fallback
+The public demo runs the orchestrator and the specialists on Gemini 3.5 Flash and the critic on DeepSeek (`deepseek/deepseek-flash` through LiteLLM), so the review is not done by the model that wrote the draft. A spike on 2026-12-11 checked three things. `output_type=CriticReport` works on DeepSeek directly, so neither the submit tool nor DeepSeek's JSON Output mode was needed. The critic took 20.1, 8.3 and 3.7 seconds with DeepSeek's default thinking mode on (5.7 seconds with it off), inside the 45 seconds kept for it, so thinking stays on. With every role on DeepSeek, two runs completed with tool calls and typed outputs, so DeepSeek can also serve as the fallback: a call that Gemini still rate-limits after LiteLLM's retries is sent to DeepSeek once (`MODEL_FALLBACK`). Each run records which model served each agent's calls (`usage.by_agent`, with a `fallback` flag), and `critic.model` is the model that produced the review. Without a DeepSeek key both settings are unset and every role uses `AGENT_MODEL`.
+
 ### 8. Snapshot-diff MERGE into silver, rebuild gold
 IMDb only publishes full daily snapshots. Bronze keeps each snapshot as a partition (replaced, so re-runs are idempotent); silver is merged on a hash of the business columns with soft deletes, which keeps history (first seen, last changed, removed) and leaves unchanged rows untouched; gold is small and fully derived, so it is rebuilt. The MERGE runs as SQL text so the same code works on open-source Spark and on Databricks serverless (Spark Connect).
 

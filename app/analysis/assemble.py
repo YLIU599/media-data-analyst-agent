@@ -22,6 +22,7 @@ from app.contracts.report import (
     CriticReport,
     CriticSummary,
     ErrorInfo,
+    ModelUse,
     RunStatus,
     RunUsage,
     ValidatedFinding,
@@ -164,14 +165,17 @@ def finalize(
         datasets=state.datasets,
         charts=state.charts,
         tables=state.tables,
-        critic=CriticSummary(verdict=critic.verdict, summary=critic.summary, model=critic_model) if critic else None,
+        critic=CriticSummary(verdict=critic.verdict, summary=critic.summary,
+                             model=state.usage.last_model.get("critic", critic_model)) if critic else None,
         steps=state.steps,
         usage=RunUsage(
             llm_calls=state.usage.llm_calls,
             input_tokens=state.usage.input_tokens,
             output_tokens=state.usage.output_tokens,
             total_ms=state.elapsed_ms(),
-            models=sorted(state.usage.models),
+            models=state.usage.models,
+            by_agent=[ModelUse(agent=agent, model=model, calls=calls, fallback=fallback)
+                      for (agent, model, fallback), calls in state.usage.served.items()],
         ),
         error=error,
     )

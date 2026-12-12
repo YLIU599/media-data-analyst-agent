@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { AnalysisRun } from "../api/types";
+import type { AnalysisRun, ModelUse } from "../api/types";
 import { ChartView } from "./ChartView";
 import { EvidenceTable, ProvenancePanel, StepsTimeline, TablesView } from "./EvidencePanels";
 import { FindingsList, HypothesesList } from "./FindingsList";
@@ -11,6 +11,27 @@ const STATUS_TEXT: Record<AnalysisRun["status"], string> = {
   needs_clarification: "needs clarification",
   failed: "failed",
 };
+
+const ROLE: Record<string, string> = {
+  analysis_orchestrator: "orchestrator",
+  retrieval_specialist: "retrieval",
+  eda_specialist: "EDA",
+  hypothesis_specialist: "hypothesis",
+  critic: "critic",
+};
+
+/** "model (agents)" for each model that served calls, e.g. "deepseek/deepseek-flash (critic)". */
+export function modelLine(byAgent: ModelUse[]): string {
+  const groups = new Map<string, string[]>();
+  for (const use of byAgent) {
+    const key = use.fallback ? `${use.model} (fallback)` : use.model;
+    const roles = groups.get(key) ?? [];
+    const role = ROLE[use.agent] ?? use.agent;
+    if (!roles.includes(role)) roles.push(role);
+    groups.set(key, roles);
+  }
+  return [...groups].map(([model, roles]) => `${model}: ${roles.join(", ")}`).join(" · ");
+}
 
 export function RunView({ run }: { run: AnalysisRun }) {
   const [highlighted, setHighlighted] = useState<string[]>([]);
@@ -24,7 +45,7 @@ export function RunView({ run }: { run: AnalysisRun }) {
         {run.data_as_of && <span className="muted small">data as of {run.data_as_of}</span>}
         <span className="muted small">
           {(run.usage.total_ms / 1000).toFixed(1)}s · {run.usage.llm_calls} LLM calls
-          {run.usage.models.length > 0 && <> · {run.usage.models.join(", ")}</>}
+          {(run.usage.by_agent ?? []).length > 0 ? <> · {modelLine(run.usage.by_agent)}</> : run.usage.models.length > 0 && <> · {run.usage.models.join(", ")}</>}
         </span>
       </div>
       {run.question && <p className="question">“{run.question}”</p>}

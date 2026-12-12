@@ -131,7 +131,7 @@ class ValidatedHypothesis(ApiModel):
 class CriticSummary(ApiModel):
     verdict: Literal["pass", "revise"]
     summary: str
-    model: str | None = None
+    model: str | None = Field(default=None, description="The model that actually produced this review.")
 
 
 class StepEvent(ApiModel):
@@ -143,12 +143,22 @@ class StepEvent(ApiModel):
     detail: str | None = None
 
 
+class ModelUse(ApiModel):
+    agent: str = Field(description="Agent name, e.g. analysis_orchestrator, eda_specialist, critic.")
+    model: str = Field(description="LiteLLM model string that served these calls.")
+    calls: int
+    fallback: bool = Field(
+        default=False, description="True when the agent's configured model was rate limited and this fallback model served the calls."
+    )
+
+
 class RunUsage(ApiModel):
     llm_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
     total_ms: int = 0
-    models: list[str] = Field(default_factory=list)
+    models: list[str] = Field(default_factory=list, description="Distinct models that served calls in this run.")
+    by_agent: list[ModelUse] = Field(default_factory=list, description="Which model served each agent's calls.")
 
 
 class ErrorInfo(ApiModel):

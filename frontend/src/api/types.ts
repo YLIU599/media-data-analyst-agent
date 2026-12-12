@@ -19,5 +19,6 @@ export type DatasetRef = S["DatasetRef"];
 export type ErrorInfo = S["ErrorInfo"];
 export type PlanIssue = S["PlanIssue"];
 export type StepEvent = S["StepEvent"];
+export type ModelUse = S["ModelUse"];
 export type SourceId = AnalysisPlan["source"];
 export type AnalysisOp = AnalysisPlan["operations"][number];

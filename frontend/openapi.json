@@ -656,6 +656,7 @@
                 "type": "null"
               }
             ],
+            "description": "The model that actually produced this review.",
             "title": "Model"
           },
           "summary": {
@@ -920,6 +921,38 @@
         "title": "MetricDef",
         "type": "object"
       },
+      "ModelUse": {
+        "properties": {
+          "agent": {
+            "description": "Agent name, e.g. analysis_orchestrator, eda_specialist, critic.",
+            "title": "Agent",
+            "type": "string"
+          },
+          "calls": {
+            "title": "Calls",
+            "type": "integer"
+          },
+          "fallback": {
+            "default": false,
+            "description": "True when the agent's configured model was rate limited and this fallback model served the calls.",
+            "title": "Fallback",
+            "type": "boolean"
+          },
+          "model": {
+            "description": "LiteLLM model string that served these calls.",
+            "title": "Model",
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent",
+          "model",
+          "calls",
+          "fallback"
+        ],
+        "title": "ModelUse",
+        "type": "object"
+      },
       "PlanIssue": {
         "properties": {
           "code": {
@@ -1055,6 +1088,14 @@
       },
       "RunUsage": {
         "properties": {
+          "by_agent": {
+            "description": "Which model served each agent's calls.",
+            "items": {
+              "$ref": "#/components/schemas/ModelUse"
+            },
+            "title": "By Agent",
+            "type": "array"
+          },
           "input_tokens": {
             "default": 0,
             "title": "Input Tokens",
@@ -1066,6 +1107,7 @@
             "type": "integer"
           },
           "models": {
+            "description": "Distinct models that served calls in this run.",
             "items": {
               "type": "string"
             },
@@ -1088,7 +1130,8 @@
           "input_tokens",
           "output_tokens",
           "total_ms",
-          "models"
+          "models",
+          "by_agent"
         ],
         "title": "RunUsage",
         "type": "object"

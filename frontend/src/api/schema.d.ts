@@ -281,7 +281,10 @@ export interface components {
         };
         /** CriticSummary */
         CriticSummary: {
-            /** Model */
+            /**
+             * Model
+             * @description The model that actually produced this review.
+             */
             model: string | null;
             /** Summary */
             summary: string;
@@ -370,6 +373,27 @@ export interface components {
             /** Source Field */
             source_field: string;
         };
+        /** ModelUse */
+        ModelUse: {
+            /**
+             * Agent
+             * @description Agent name, e.g. analysis_orchestrator, eda_specialist, critic.
+             */
+            agent: string;
+            /** Calls */
+            calls: number;
+            /**
+             * Fallback
+             * @description True when the agent's configured model was rate limited and this fallback model served the calls.
+             * @default false
+             */
+            fallback: boolean;
+            /**
+             * Model
+             * @description LiteLLM model string that served these calls.
+             */
+            model: string;
+        };
         /** PlanIssue */
         PlanIssue: {
             /** Code */
@@ -423,6 +447,11 @@ export interface components {
         /** RunUsage */
         RunUsage: {
             /**
+             * By Agent
+             * @description Which model served each agent's calls.
+             */
+            by_agent: components["schemas"]["ModelUse"][];
+            /**
              * Input Tokens
              * @default 0
              */
@@ -432,7 +461,10 @@ export interface components {
              * @default 0
              */
             llm_calls: number;
-            /** Models */
+            /**
+             * Models
+             * @description Distinct models that served calls in this run.
+             */
             models: string[];
             /**
              * Output Tokens

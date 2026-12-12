@@ -99,6 +99,9 @@ def score_case(case: dict, run: AnalysisRun | None, error: str | None) -> dict:
         llm_calls=run.usage.llm_calls,
         input_tokens=run.usage.input_tokens,
         output_tokens=run.usage.output_tokens,
+        models_served=[u.model_dump() for u in run.usage.by_agent],
+        fallback_calls=sum(u.calls for u in run.usage.by_agent if u.fallback),
+        critic_model=run.critic.model if run.critic else None,
         answer=run.answer,
     )
     plan_ok = True
@@ -182,7 +185,17 @@ def _pct(n: int, d: int) -> str:
     return "n/a" if d == 0 else f"{100 * n / d:.0f}% ({n}/{d})"
 
 
-def summarize(results: list[dict], probe: dict | None, model: str, imdb_backend: str) -> tuple[dict, str]:
+def role_models(settings) -> dict[str, str | None]:
+    """The configured model of each role, written to the head of every result file."""
+    return {role: settings.model_for(role) for role in ("orchestrator", "specialist", "critic")} | {
+        "fallback": settings.model_fallback}
+
+
+def _models_line(models: dict[str, str | None]) -> str:
+    return ", ".join(f"{role} `{name}`" for role, name in models.items() if name)
+
+
+def summarize(results: list[dict], probe: dict | None, models: dict[str, str | None], imdb_backend: str) -> tuple[dict, str]:
     scored = [r for r in results if r.get("status") is not None]
     planned = [r for r in results if r.get("plan_ok") is not None]
     findings = sum(r.get("n_findings", 0) for r in scored)
@@ -201,9 +214,11 @@ def summarize(results: list[dict], probe: dict | None, model: str, imdb_backend:
         "latency_max_s": max(latencies) if latencies else None,
         "llm_calls_mean": round(statistics.mean(r["llm_calls"] for r in scored), 1) if scored else None,
         "tokens_mean": round(statistics.mean(r["input_tokens"] + r["output_tokens"] for r in scored)) if scored else None,
+        "fallback_calls": sum(r.get("fallback_calls", 0) for r in scored),
     }
     lines = [
-        f"Model: `{model}`. IMDb backend: `{imdb_backend}`. Run: {datetime.now(timezone.utc).isoformat(timespec='minutes')}.",
+        f"Models: {_models_line(models)}. IMDb backend: `{imdb_backend}`. "
+        f"Run: {datetime.now(timezone.utc).isoformat(timespec='minutes')}.",
         "",
         "| Metric | Result |",
         "|---|---|",
@@ -214,6 +229,7 @@ def summarize(results: list[dict], probe: dict | None, model: str, imdb_backend:
         f"| Latency of completed runs, median / max | {summary['latency_p50_s']} s / {summary['latency_max_s']} s |",
         f"| Model calls per run, mean | {summary['llm_calls_mean']} |",
         f"| Tokens per run, mean | {summary['tokens_mean']} |",
+        f"| Calls served by the fallback model after a rate limit | {summary['fallback_calls']} |",
     ]
     if probe:
         wn, cc = probe["wrong_number"], probe["causal_claim"]
@@ -245,7 +261,8 @@ async def main() -> None:
         cases = [c for c in cases if c["id"] in args.only]
     imdb_caps = next((c for c in await registry.capabilities() if c.source == "imdb"), None)
     imdb_backend = imdb_caps.backend if imdb_caps else "disabled"
-    print(f"{len(cases)} cases, model {settings.agent_model}, IMDb backend {imdb_backend}")
+    models = role_models(settings)
+    print(f"{len(cases)} cases, models {models}, IMDb backend {imdb_backend}")
 
     semaphore = asyncio.Semaphore(args.concurrency)
     pairs = await asyncio.gather(*(run_case(c, registry, settings, semaphore) for c in cases))
@@ -255,11 +272,11 @@ async def main() -> None:
         completed = [run for _, run in pairs if run is not None and run.status == "completed"]
         probe = await critic_probe(completed, registry, settings)
 
-    summary, markdown = summarize(results, probe, settings.agent_model, imdb_backend)
+    summary, markdown = summarize(results, probe, models, imdb_backend)
     RESULTS.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")  # one file per run; nothing is overwritten
     model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", settings.agent_model)
-    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model,
+    payload = {"summary": summary, "probe": probe, "cases": results, "model": settings.agent_model, "models": models,
                "imdb_backend": imdb_backend, "concurrency": args.concurrency}
     (RESULTS / f"{stamp}_{model_slug}.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     (RESULTS / f"{stamp}_{model_slug}.md").write_text(markdown, encoding="utf-8")

@@ -53,4 +53,4 @@ Every injected error was caught, wrong numbers written by the model were flagged
 
 - 16 questions is a small set; the metrics show whether the mechanisms work, not a population accuracy.
 - "Expected analyses" accepts several reasonable plans per question and does not judge answer usefulness; there is no human rating of answer quality yet.
-- The critic and the generator use the same model by default; `MODEL_CRITIC` can point the critic at a different one.
+- The critic runs on DeepSeek and the generator on Gemini in the public demo and in the evaluation runs from 2026-12-12 on; earlier runs used Gemini for both. Each result file lists the model of every role.
