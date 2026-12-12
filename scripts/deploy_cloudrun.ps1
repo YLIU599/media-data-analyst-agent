@@ -33,7 +33,7 @@ if ($ImdbBackend -eq "databricks") {
 
 $deployArgs = @(
   "run", "deploy", $Service, "--project", $Project, "--region", $Region, "--image", $image,
-  "--allow-unauthenticated", "--cpu-boost", "--max-instances", "2", "--min-instances", "0",
+  "--allow-unauthenticated", "--cpu-boost", "--max-instances", "1", "--min-instances", "0",
   "--memory", "1Gi", "--timeout", "300", "--set-env-vars", ($envVars -join ",")
 )
 if ($secrets.Count) { $deployArgs += @("--set-secrets", ($secrets -join ",")) }

@@ -63,7 +63,7 @@ Access: the app only executes catalogue queries over the gold tables (single SEL
     -DatabricksHost <host> -DatabricksHttpPath /sql/1.0/warehouses/<id>      # IMDb from Databricks SQL
 ```
 
-The Databricks token is read from Secret Manager (`databricks-token`); create it once with `gcloud secrets create databricks-token --data-file=-` and grant the Cloud Run service account `roles/secretmanager.secretAccessor`. The service runs with `--max-instances 2` and the app's rate limits enabled. Agent mode needs Vertex AI enabled in the project; Gemini 3.x models are served from the `global` location.
+The Databricks token is read from Secret Manager (`databricks-token`); create it once with `gcloud secrets create databricks-token --data-file=-` and grant the Cloud Run service account `roles/secretmanager.secretAccessor`. The service runs with `--max-instances 1` and the app's rate limits enabled. The limits are counted in process memory, so a single instance makes the daily cap on agent runs a cap for the whole site; with two instances each would count its own. The counters also reset when Cloud Run recycles an idle instance; that gap is accepted. Agent mode needs Vertex AI enabled in the project; Gemini 3.x models are served from the `global` location.
 
 Health check: `GET /health` (Cloud Run reserves paths ending in `z`, so `/healthz` never reaches the app).
 
