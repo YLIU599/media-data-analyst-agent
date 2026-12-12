@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Callable
 
 from app.agents.service import run_agent_analysis
 from app.analysis.assemble import check_findings, finalize
 from app.analysis.executor import AnalysisExecutor
 from app.analysis.state import RunState
-from app.contracts.report import AnalysisRun, AnalyzeRequest
+from app.contracts.report import AnalysisRun, AnalyzeRequest, ProgressEvent
 from app.core.config import Settings
 from app.sources.registry import SourceRegistry
 
@@ -23,10 +24,16 @@ def new_run_id() -> str:
 
 
 async def analyze(
-    request: AnalyzeRequest, *, registry: SourceRegistry, settings: Settings, model_overrides: dict | None = None
+    request: AnalyzeRequest,
+    *,
+    registry: SourceRegistry,
+    settings: Settings,
+    model_overrides: dict | None = None,
+    on_event: Callable[[ProgressEvent], None] | None = None,
 ) -> AnalysisRun:
+    """Run one analysis. on_event receives a ProgressEvent when a step starts or finishes."""
     run_id = new_run_id()
-    state = RunState(registry, settings, question=request.question)
+    state = RunState(registry, settings, question=request.question, on_event=on_event)
 
     if request.mode == "deterministic":
         assert request.plan is not None

@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, api } from "./api/client";
-import type { AnalysisRun, AnalyzeRequest, SourceId } from "./api/types";
+import type { AnalysisRun, AnalyzeRequest, ProgressEvent, SourceId } from "./api/types";
 import { ErrorState } from "./components/ErrorState";
 import { PlanBuilder } from "./components/PlanBuilder";
 import { QuestionBox } from "./components/QuestionBox";
@@ -19,8 +19,12 @@ export default function App() {
   const [run, setRun] = useState<AnalysisRun | null>(null);
 
   const [recent, setRecent] = useState<RecentRun[]>(() => loadRecent());
+  const [progress, setProgress] = useState<ProgressEvent[]>([]);
   const analyze = useMutation({
-    mutationFn: (body: AnalyzeRequest) => api.analyze(body),
+    mutationFn: (body: AnalyzeRequest) => {
+      setProgress([]);
+      return api.analyzeStream(body, (event) => setProgress((events) => [...events, event]));
+    },
     onSuccess: (result) => {
       openRun(result);
       setRecent((list) => rememberRun(result, list));
@@ -102,7 +106,7 @@ export default function App() {
         </aside>
 
         <section className="results" aria-live="polite">
-          {analyze.isPending && <Running mode={analyze.variables?.mode ?? mode} />}
+          {analyze.isPending && <Running mode={analyze.variables?.mode ?? mode} events={progress} />}
           {!analyze.isPending && error && <ErrorState error={error} onSwitchToPlan={() => setMode("deterministic")} />}
           {!analyze.isPending && !error && run && <RunView run={run} />}
           {!analyze.isPending && !error && !run && (

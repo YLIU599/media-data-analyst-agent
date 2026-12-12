@@ -201,6 +201,18 @@ class AnalysisRun(ApiModel):
     error: ErrorInfo | None = None
 
 
+class ProgressEvent(ApiModel):
+    """One line of the POST /api/v2/analyses/stream response (NDJSON)."""
+
+    type: Literal["started", "step", "run", "error"]
+    name: str | None = Field(default=None, description="started: the step that began.")
+    agent: str | None = None
+    step: StepEvent | None = Field(default=None, description="step: a step that finished, as it appears in the run.")
+    run: AnalysisRun | None = Field(default=None, description="run: the finished run; always the last line on success.")
+    error: ErrorInfo | None = Field(default=None, description="error: why the run failed; always the last line on failure.")
+    http_status: int | None = Field(default=None, description="error: the status the non-streaming endpoint would return.")
+
+
 class AnalyzeRequest(BaseModel):
     mode: Literal["agent", "deterministic"] = "agent"
     question: str | None = Field(default=None, max_length=500)

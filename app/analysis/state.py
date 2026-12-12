@@ -7,9 +7,10 @@ findings (F#) and hypotheses (H#); they never create those IDs themselves.
 
 from __future__ import annotations
 
+import logging
 import time
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any
@@ -21,6 +22,7 @@ from app.contracts.report import (
     FindingDraft,
     HypothesisDraft,
     OrchestratorSummary,
+    ProgressEvent,
     RetrievalReport,
     StepEvent,
 )
@@ -28,6 +30,8 @@ from app.contracts.sources import DatasetRef, SourceCapabilities
 from app.core.config import Settings
 from app.sources.base import DataSource
 from app.sources.registry import SourceRegistry
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -49,8 +53,21 @@ class UsageCounter:
         return sorted({model for _, model, _ in self.served})
 
 
+class _StepLog(list):
+    """The run's steps. Each finished step is also sent to the run's progress listener."""
+
+    def __init__(self, state: RunState) -> None:
+        super().__init__()
+        self._state = state
+
+    def append(self, step: StepEvent) -> None:
+        super().append(step)
+        self._state.emit(ProgressEvent(type="step", step=step))
+
+
 class RunState:
-    def __init__(self, registry: SourceRegistry, settings: Settings, *, question: str | None = None) -> None:
+    def __init__(self, registry: SourceRegistry, settings: Settings, *, question: str | None = None,
+                 on_event: Callable[[ProgressEvent], None] | None = None) -> None:
         self.registry = registry
         self.settings = settings
         self.question = question
@@ -77,7 +94,8 @@ class RunState:
         self.delegations: list[str] = []
         self.operations_run: list[str] = []
         self.usage = UsageCounter()
-        self.steps: list[StepEvent] = []
+        self.on_event = on_event
+        self.steps: list[StepEvent] = _StepLog(self)
 
         self._counters: dict[str, int] = defaultdict(int)
         self._cache: dict[Any, Any] = {}
@@ -135,6 +153,7 @@ class RunState:
     @contextmanager
     def step(self, name: str, agent: str | None = None, detail: str | None = None) -> Iterator[dict[str, Any]]:
         info: dict[str, Any] = {"detail": detail}
+        self.step_started(name, agent)
         started = time.perf_counter()
         status = "ok"
         try:
@@ -154,6 +173,17 @@ class RunState:
                     detail=info.get("detail"),
                 )
             )
+
+    def emit(self, event: ProgressEvent) -> None:
+        if self.on_event is None:
+            return
+        try:
+            self.on_event(event)
+        except Exception:  # progress is best-effort and must never break a run
+            logger.exception("Progress listener failed")
+
+    def step_started(self, name: str, agent: str | None = None) -> None:
+        self.emit(ProgressEvent(type="started", name=name, agent=agent))
 
     def elapsed_ms(self) -> int:
         return int((time.perf_counter() - self.started) * 1000)

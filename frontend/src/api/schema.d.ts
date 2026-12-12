@@ -20,6 +20,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v2/analyses/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stream Analysis
+         * @description Run one analysis and report each step as it starts and finishes, in the same response.
+         *
+         *     Runs are kept in process memory, so progress is streamed here rather than polled from a
+         *     second request that could reach another instance. Rate limits are checked before streaming.
+         */
+        post: operations["stream_analysis_api_v2_analyses_stream_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/analyses/{run_id}": {
         parameters: {
             query?: never;
@@ -403,6 +426,35 @@ export interface components {
             /** Message */
             message: string;
         };
+        /**
+         * ProgressEvent
+         * @description One line of the POST /api/v2/analyses/stream response (NDJSON).
+         */
+        ProgressEvent: {
+            /** Agent */
+            agent: string | null;
+            /** @description error: why the run failed; always the last line on failure. */
+            error: components["schemas"]["ErrorInfo"] | null;
+            /**
+             * Http Status
+             * @description error: the status the non-streaming endpoint would return.
+             */
+            http_status: number | null;
+            /**
+             * Name
+             * @description started: the step that began.
+             */
+            name: string | null;
+            /** @description run: the finished run; always the last line on success. */
+            run: components["schemas"]["AnalysisRun"] | null;
+            /** @description step: a step that finished, as it appears in the run. */
+            step: components["schemas"]["StepEvent"] | null;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "started" | "step" | "run" | "error";
+        };
         /** Provenance */
         Provenance: {
             /** Api Calls */
@@ -652,6 +704,84 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AnalysisRun"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Gateway Timeout */
+            504: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    stream_analysis_api_v2_analyses_stream_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyzeRequest"];
+            };
+        };
+        responses: {
+            /** @description NDJSON: one ProgressEvent per line, ending with a run or an error event. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressEvent"];
                 };
             };
             /** @description Not Found */

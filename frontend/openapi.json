@@ -976,6 +976,100 @@
         "title": "PlanIssue",
         "type": "object"
       },
+      "ProgressEvent": {
+        "description": "One line of the POST /api/v2/analyses/stream response (NDJSON).",
+        "properties": {
+          "agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "error: why the run failed; always the last line on failure."
+          },
+          "http_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "error: the status the non-streaming endpoint would return.",
+            "title": "Http Status"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "started: the step that began.",
+            "title": "Name"
+          },
+          "run": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisRun"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "run: the finished run; always the last line on success."
+          },
+          "step": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StepEvent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "step: a step that finished, as it appears in the run."
+          },
+          "type": {
+            "enum": [
+              "started",
+              "step",
+              "run",
+              "error"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "agent",
+          "step",
+          "run",
+          "error",
+          "http_status"
+        ],
+        "title": "ProgressEvent",
+        "type": "object"
+      },
       "Provenance": {
         "properties": {
           "api_calls": {
@@ -1751,6 +1845,98 @@
           }
         },
         "summary": "Create Analysis",
+        "tags": [
+          "analyses"
+        ]
+      }
+    },
+    "/api/v2/analyses/stream": {
+      "post": {
+        "description": "Run one analysis and report each step as it starts and finishes, in the same response.\n\nRuns are kept in process memory, so progress is streamed here rather than polled from a\nsecond request that could reach another instance. Rate limits are checked before streaming.",
+        "operationId": "stream_analysis_api_v2_analyses_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressEvent"
+                }
+              }
+            },
+            "description": "NDJSON: one ProgressEvent per line, ending with a run or an error event."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        },
+        "summary": "Stream Analysis",
         "tags": [
           "analyses"
         ]

@@ -125,3 +125,44 @@ def test_rate_limit_ignores_client_supplied_forwarded_for(settings, registry):
     first = client.post("/api/v2/analyses", json=IMDB_PLAN, headers={"X-Forwarded-For": "1.1.1.1, 9.9.9.9"})
     second = client.post("/api/v2/analyses", json=IMDB_PLAN, headers={"X-Forwarded-For": "2.2.2.2, 9.9.9.9"})
     assert first.status_code == 200 and second.status_code == 429
+
+
+def _events(response) -> list[dict]:
+    import json
+
+    return [json.loads(line) for line in response.text.splitlines() if line]
+
+
+def test_stream_reports_steps_then_the_run(client):
+    response = client.post("/api/v2/analyses/stream", json=IMDB_PLAN)
+    assert response.status_code == 200 and response.headers["content-type"].startswith("application/x-ndjson")
+    events = _events(response)
+    assert events[-1]["type"] == "run" and events[-1]["run"]["status"] == "completed"
+    run = events[-1]["run"]
+    steps = [e["step"] for e in events if e["type"] == "step"]
+    assert steps == run["steps"], "the streamed steps are the steps stored with the run"
+    started = [e["name"] for e in events if e["type"] == "started"]
+    assert sorted(started) == sorted(s["name"] for s in steps), "every step is announced (steps can nest)"
+    assert client.get(f"/api/v2/analyses/{run['run_id']}").status_code == 200
+
+
+def test_stream_reports_failures_as_a_last_error_event(settings):
+    from app.sources.bangumi.client import BangumiClient
+    from app.sources.bangumi.source import BangumiSource
+    from app.sources.registry import SourceRegistry
+    from tests.conftest import bangumi_transport
+
+    broken = BangumiSource(settings, client_factory=lambda: BangumiClient(settings, transport=bangumi_transport({}, fail_with=502)))
+    client = TestClient(create_app(settings=settings, registry=SourceRegistry({"bangumi": broken})))
+    events = _events(client.post("/api/v2/analyses/stream", json=BANGUMI_PLAN))
+    assert events[-1]["type"] == "error"
+    assert events[-1]["http_status"] == 503 and events[-1]["error"]["code"] == "source_unavailable"
+
+
+def test_stream_checks_rate_limits_before_streaming(settings, registry):
+    settings.rate_limit_enabled = True
+    settings.rate_limit_deterministic_per_minute = 1
+    client = TestClient(create_app(settings=settings, registry=registry))
+    assert client.post("/api/v2/analyses/stream", json=IMDB_PLAN).status_code == 200
+    limited = client.post("/api/v2/analyses/stream", json=IMDB_PLAN)
+    assert limited.status_code == 429 and limited.json()["error"]["code"] == "rate_limited"

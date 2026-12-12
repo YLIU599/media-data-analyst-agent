@@ -70,6 +70,8 @@ class RunTelemetry(RunHooks[RunState]):
     async def on_tool_start(self, context: RunContextWrapper[RunState], agent: Agent, tool: Any) -> None:
         if tool.name.startswith("run_"):
             self._tool_started[getattr(context, "tool_call_id", None) or tool.name] = time.perf_counter()
+            specialist = tool.name.removeprefix("run_")
+            context.context.step_started(specialist.replace("_", " "), specialist)
 
     async def on_tool_end(self, context: RunContextWrapper[RunState], agent: Agent, tool: Any, result: str) -> None:
         if not tool.name.startswith("run_"):
@@ -257,6 +259,7 @@ async def _run_agents(
 
     settings = state.settings
     started = time.perf_counter()
+    state.step_started("orchestrator", "analysis_orchestrator")
     orchestrator_budget = max(30.0, settings.agent_timeout_seconds - settings.critic_reserve_seconds)
     result = await asyncio.wait_for(
         Runner.run(agents.orchestrator, prompt, context=state, max_turns=10, hooks=telemetry), timeout=orchestrator_budget

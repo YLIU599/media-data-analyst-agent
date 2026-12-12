@@ -6,6 +6,8 @@ import { ErrorState } from "../components/ErrorState";
 import { FindingsList } from "../components/FindingsList";
 import { PlanBuilder } from "../components/PlanBuilder";
 import { modelLine, RunView } from "../components/RunView";
+import { Running } from "../components/Running";
+import { api } from "../api/client";
 
 const finding = (overrides: Partial<ValidatedFinding> = {}): ValidatedFinding => ({
   finding_id: "F1",
@@ -175,5 +177,48 @@ describe("modelLine", () => {
         { agent: "eda_specialist", model: "deepseek/deepseek-flash", calls: 1, fallback: true },
       ]),
     ).toBe("vertex_ai/gemini-3.5-flash: orchestrator, EDA · deepseek/deepseek-flash: critic · deepseek/deepseek-flash (fallback): EDA");
+  });
+});
+
+describe("Running", () => {
+  it("shows which steps finished and which one is running", () => {
+    const step = { seq: 1, name: "retrieval specialist", agent: "retrieval_specialist", status: "ok" as const, duration_ms: 8200, detail: null };
+    render(
+      <Running
+        mode="agent"
+        events={[
+          { type: "started", name: "orchestrator", agent: "analysis_orchestrator", step: null, run: null, error: null, http_status: null },
+          { type: "started", name: "retrieval specialist", agent: "retrieval_specialist", step: null, run: null, error: null, http_status: null },
+          { type: "step", name: null, agent: null, step, run: null, error: null, http_status: null },
+          { type: "started", name: "eda specialist", agent: "eda_specialist", step: null, run: null, error: null, http_status: null },
+        ]}
+      />,
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((li) => li.className)).toEqual(["active", "done", "active"]);
+    expect(items[1]).toHaveTextContent("retrieval specialist");
+    expect(items[1]).toHaveTextContent("8.2s");
+    expect(items[2]).toHaveTextContent("running");
+  });
+});
+
+describe("api.analyzeStream", () => {
+  it("passes progress lines on and resolves with the run", async () => {
+    const run = { run_id: "abc" };
+    const body = [
+      JSON.stringify({ type: "started", name: "orchestrator", agent: "analysis_orchestrator" }),
+      JSON.stringify({ type: "run", run }),
+    ].join("\n") + "\n";
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(body, { status: 200 }));
+    const seen: string[] = [];
+    const result = await api.analyzeStream({ mode: "agent", question: "q" } as never, (e) => seen.push(e.type));
+    expect(result).toEqual(run);
+    expect(seen).toEqual(["started"]);
+  });
+
+  it("turns an error line into an ApiError with the run's status", async () => {
+    const line = JSON.stringify({ type: "error", http_status: 503, error: { code: "llm_unavailable", message: "down", retryable: true, issues: [] } });
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(line + "\n", { status: 200 }));
+    await expect(api.analyzeStream({ mode: "agent", question: "q" } as never, () => {})).rejects.toMatchObject({ status: 503 });
   });
 });
