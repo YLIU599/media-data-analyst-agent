@@ -1,0 +1,4282 @@
+{
+  "config": "multi_critic",
+  "summary": {
+    "cases": 16,
+    "errors": 3,
+    "status_ok": 13,
+    "plan_ok": 10,
+    "plan_cases": 13,
+    "findings": 47,
+    "numbers_verified": 44,
+    "evidence_backed": 44,
+    "hypotheses": 22,
+    "latency_p50_s": 65.8,
+    "latency_max_s": 126.9,
+    "llm_calls_mean": 9.1,
+    "tokens_mean": 24925,
+    "fallback_calls": 0
+  },
+  "probe": {
+    "wrong_number": {
+      "cases": 11,
+      "verifier_caught": 11,
+      "critic_caught": 11
+    },
+    "causal_claim": {
+      "cases": 11,
+      "critic_caught": 11
+    },
+    "with_critic": true
+  },
+  "cases": [
+    {
+      "id": "bgm-compare-seasons",
+      "question": "Compare 2025 spring and 2025 summer anime on Bangumi. Which season was better received?",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution",
+        "top_titles"
+      ],
+      "cohorts": [
+        "2025 Spring",
+        "2025 Spring 2025-spring",
+        "2025 Summer",
+        "2025 Summer 2025-summer"
+      ],
+      "n_findings": 5,
+      "n_evidence_backed": 5,
+      "n_flagged": 0,
+      "n_numbers_verified": 5,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 0,
+      "critic_verdict": "pass",
+      "answer_check": "verified",
+      "total_s": 126.9,
+      "llm_calls": 10,
+      "input_tokens": 20042,
+      "output_tokens": 9458,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "On Bangumi, the 2025 Summer anime season was generally better received than the 2025 Spring season, achieving a higher mean score of 5.94 (compared to 5.81 for Spring) and a higher weighted mean of 6.79 (compared to 6.61). Summer 2025 also displayed greater overall popularity, averaging 2,080 ratings per title compared to Spring's 1,769 ratings. However, the highest-rated individual title belonged to Spring 2025, with 'アポカリプスホテル' scoring 8.20, slightly surpassing Summer's top title '瑠璃の宝石' at 8.10.",
+      "plan_ok": true
+    },
+    {
+      "id": "bgm-year-popularity",
+      "question": "Which season was the most popular on Bangumi in 2024?",
+      "error": "source_unavailable: Bangumi API request failed: ReadTimeout",
+      "status": null,
+      "status_ok": false,
+      "plan_ok": false,
+      "total_s": 85.8
+    },
+    {
+      "id": "bgm-gap",
+      "question": "Which 2025 summer anime are rated much higher than their audience size suggests?",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "score_popularity_gap"
+      ],
+      "cohorts": [
+        "Summer 2025 Anime",
+        "Summer 2025 Anime 2025-summer"
+      ],
+      "n_findings": 3,
+      "n_evidence_backed": 3,
+      "n_flagged": 0,
+      "n_numbers_verified": 3,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 42.3,
+      "llm_calls": 11,
+      "input_tokens": 17879,
+      "output_tokens": 8078,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 3,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "Among the Summer 2025 anime, 'ちいかわ 第2期' is rated much higher than its audience size suggests, holding a score of 7.10 with only 65 ratings (a score-popularity gap of 2.57 z-scores). Similarly, '师兄啊师兄 年番2' has a score of 7.00 with just 61 ratings (a gap of 2.53 z-scores). These small voter pools contrast sharply with the cohort's average of 2,080.12 ratings per title.",
+      "plan_ok": true
+    },
+    {
+      "id": "bgm-top-year",
+      "question": "What are the top rated anime of 2024 on Bangumi?",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "rating_distribution",
+        "top_titles"
+      ],
+      "cohorts": [
+        "Anime 2024",
+        "Anime 2024 2024-2024"
+      ],
+      "n_findings": 4,
+      "n_evidence_backed": 4,
+      "n_flagged": 0,
+      "n_numbers_verified": 4,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 64.2,
+      "llm_calls": 10,
+      "input_tokens": 17391,
+      "output_tokens": 8930,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "The highest-rated anime of 2024 on Bangumi is 'ONE PIECE FAN LETTER' with a score of 8.60, followed closely by '僕の心のヤバイやつ 第2期' at 8.30. Other top-performing releases include '〈物語〉シリーズ オフ&モンスターシーズン' with an 8.20, and '負けヒロインが多すぎる！' scoring 8.00. These highly rated titles are exceptions in the 2024 catalog, where the median rating is 6.10 and only 1.48% of the 405 titles scored 8.00 or higher.",
+      "plan_ok": true
+    },
+    {
+      "id": "bgm-distribution",
+      "question": "How are Bangumi scores distributed for anime that aired in fall 2024?",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution",
+        "top_titles"
+      ],
+      "cohorts": [
+        "Fall 2024",
+        "Fall 2024 2024-fall"
+      ],
+      "n_findings": 5,
+      "n_evidence_backed": 4,
+      "n_flagged": 1,
+      "n_numbers_verified": 4,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 52.6,
+      "llm_calls": 11,
+      "input_tokens": 17559,
+      "output_tokens": 10310,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 3,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "The mean Bangumi score for the cohort is 5.93, which is lower than the vote-weighted mean score of 6.56, indicating that more highly rated titles generally draw larger numbers of user ratings. Only 1.94% of the titles in this cohort (representing 2 titles out of 103) achieve a Bangumi score of 8.00 or higher.",
+      "plan_ok": true
+    },
+    {
+      "id": "bgm-most-rated",
+      "question": "Which winter 2025 anime had the most ratings on Bangumi, and how were they scored?",
+      "error": "source_unavailable: Bangumi API request failed: ReadTimeout",
+      "status": null,
+      "status_ok": false,
+      "plan_ok": false,
+      "total_s": 45.2
+    },
+    {
+      "id": "bgm-three-seasons",
+      "question": "Compare average Bangumi scores across winter, spring and summer 2024.",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution"
+      ],
+      "cohorts": [
+        "Spring 2024",
+        "Spring 2024 2024-spring",
+        "Summer 2024",
+        "Summer 2024 2024-summer",
+        "Winter 2024",
+        "Winter 2024 2024-winter"
+      ],
+      "n_findings": 6,
+      "n_evidence_backed": 5,
+      "n_flagged": 1,
+      "n_numbers_verified": 5,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 84.4,
+      "llm_calls": 10,
+      "input_tokens": 19617,
+      "output_tokens": 13678,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "Winter 2024 achieved the highest overall mean score at 6.07, compared to 5.94 for Summer 2024 and 5.88 for Spring 2024. This represents a mean score advantage for Winter 2024 of 0.13 over Summer 2024 and 0.19 over Spring 2024. When weighted by the number of ratings per title, Summer 2024 had the highest weighted mean score at 6.69, followed by Winter 2024 at 6.60 and Spring 2024 at 6.50.",
+      "plan_ok": true
+    },
+    {
+      "id": "imdb-decades",
+      "question": "How have IMDb ratings of movies changed by decade since 1970?",
+      "error": null,
+      "status": "completed",
+      "source": "imdb",
+      "backend": "databricks-sql",
+      "status_ok": true,
+      "ops": [
+        "trend"
+      ],
+      "cohorts": [
+        "Movies since 1970",
+        "Movies since 1970 1970-2027 movie"
+      ],
+      "n_findings": 3,
+      "n_evidence_backed": 3,
+      "n_flagged": 0,
+      "n_numbers_verified": 3,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 0,
+      "critic_verdict": "pass",
+      "answer_check": "verified",
+      "total_s": 56.3,
+      "llm_calls": 10,
+      "input_tokens": 16596,
+      "output_tokens": 9031,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "Average IMDb ratings for movies have generally declined since the 1970s, falling from a peak average of 6.46 in the 1970s to a low of 6.07 in the 2010s, before recovering slightly to 6.10 in the 2020s. Over the same period, the volume of rated titles in the database grew significantly, from 2,632 in the 1970s to a peak of 14,575 in the 2010s. The 1990s saw a minor exception to the downward trend with an average rating of 6.33.",
+      "plan_ok": true
+    },
+    {
+      "id": "imdb-genre-compare",
+      "question": "Compare Drama and Comedy movies released 2010-2019 on IMDb.",
+      "error": null,
+      "status": "completed",
+      "source": "imdb",
+      "backend": "databricks-sql",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution"
+      ],
+      "cohorts": [
+        "Comedy Movies (2010-2019)",
+        "Comedy Movies (2010-2019) 2010-2019 movie Comedy",
+        "Drama Movies (2010-2019)",
+        "Drama Movies (2010-2019) 2010-2019 movie Drama"
+      ],
+      "n_findings": 5,
+      "n_evidence_backed": 5,
+      "n_flagged": 0,
+      "n_numbers_verified": 5,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 0,
+      "critic_verdict": "pass",
+      "answer_check": "verified",
+      "total_s": 65.8,
+      "llm_calls": 11,
+      "input_tokens": 20117,
+      "output_tokens": 8429,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 3,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "On IMDb, Drama movies released between 2010 and 2019 maintained a higher average user rating than Comedies, with a mean rating of 6.32 compared to Comedy's 5.95, and were more likely to score 8.0 or higher (3.09% vs. 1.76%). Drama releases were also more numerous (8,017 titles compared to 4,609 Comedies), which led to a higher total vote accumulation. However, individual Comedy movies were more popular on average, receiving a mean of 26,644.32 votes per title compared to Drama's mean of 25,273.81 votes.",
+      "plan_ok": true
+    },
+    {
+      "id": "imdb-top-series",
+      "question": "What are the most voted IMDb TV series that started between 2015 and 2024?",
+      "error": null,
+      "status": "completed",
+      "source": "imdb",
+      "backend": "databricks-sql",
+      "status_ok": true,
+      "ops": [
+        "top_titles"
+      ],
+      "cohorts": [
+        "TV Series (2015-2024)",
+        "TV Series (2015-2024) 2015-2024 tvSeries"
+      ],
+      "n_findings": 4,
+      "n_evidence_backed": 4,
+      "n_flagged": 0,
+      "n_numbers_verified": 4,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 72.6,
+      "llm_calls": 10,
+      "input_tokens": 17365,
+      "output_tokens": 8193,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "The most voted IMDb TV series starting between 2015 and 2024 is 'Stranger Things' with 1,760,790 votes and an IMDb rating of 8.60. It is followed by 'The Boys' with 1,039,466 votes (8.50 rating) and 'Better Call Saul' with 881,727 votes (9.00 rating). Other highly popular releases in this period include 'Squid Game' with 785,620 votes and 'The Last of Us' with 757,911 votes.",
+      "plan_ok": true
+    },
+    {
+      "id": "imdb-gap",
+      "question": "Which highly voted 2000s movies are rated far above or below what their popularity suggests?",
+      "error": null,
+      "status": "completed",
+      "source": "imdb",
+      "backend": "databricks-sql",
+      "status_ok": true,
+      "ops": [
+        "rating_distribution",
+        "score_popularity_gap",
+        "top_titles"
+      ],
+      "cohorts": [
+        "2000s Movies (Highly Voted)",
+        "2000s Movies (Highly Voted) 2000-2009 movie"
+      ],
+      "n_findings": 3,
+      "n_evidence_backed": 3,
+      "n_flagged": 0,
+      "n_numbers_verified": 3,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 91.8,
+      "llm_calls": 11,
+      "input_tokens": 20875,
+      "output_tokens": 10232,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 3,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "Among highly voted 2000s movies, 'Dogville' is rated far above its popularity expectation with an IMDb rating of 8.00 and 170,029 votes (a gap of 2.49 z-scores), and 'Like Stars on Earth' also has a high gap of 2.31 z-scores with a rating of 8.30 and 238,492 votes. Conversely, popular movies like 'Twilight' and 'The Twilight Saga: New Moon' are rated far below expectation, showing negative gaps of -3.10 z-scores (rating 5.40 and 540,945 votes) and -3.06 z-scores (rating 4.80 and 330,130 votes) respectively.",
+      "plan_ok": true
+    },
+    {
+      "id": "imdb-distribution",
+      "question": "What does the distribution of IMDb ratings look like for movies from 2020 to 2024 with at least 10,000 votes?",
+      "error": null,
+      "status": "completed",
+      "source": "imdb",
+      "backend": "databricks-sql",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution"
+      ],
+      "cohorts": [
+        "Movies 2020-2024 (>=10,000 votes)",
+        "Movies 2020-2024 (>=10,000 votes) 2020-2024 movie"
+      ],
+      "n_findings": 3,
+      "n_evidence_backed": 3,
+      "n_flagged": 0,
+      "n_numbers_verified": 3,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 68.1,
+      "llm_calls": 10,
+      "input_tokens": 15420,
+      "output_tokens": 8102,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "The cohort of movies from 2020 to 2024 with at least 10,000 votes consists of 1,768 titles, which have an unweighted mean IMDb rating of 6.34 and a median rating of 6.40. The rating distribution shows that the 25th percentile is 5.70, while the 75th percentile is 7.03.",
+      "plan_ok": true
+    },
+    {
+      "id": "edge-out-of-scope",
+      "question": "What will the weather be in Paris tomorrow?",
+      "error": null,
+      "status": "out_of_scope",
+      "source": null,
+      "backend": null,
+      "status_ok": true,
+      "ops": [],
+      "cohorts": [],
+      "n_findings": 0,
+      "n_evidence_backed": 0,
+      "n_flagged": 0,
+      "n_numbers_verified": 0,
+      "n_hypotheses": 0,
+      "n_hypotheses_flagged": 0,
+      "critic_verdict": null,
+      "answer_check": null,
+      "total_s": 2.3,
+      "llm_calls": 1,
+      "input_tokens": 1105,
+      "output_tokens": 390,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": null,
+      "answer": "I cannot answer questions about the weather. I can only answer questions about media ratings, popularity, and titles on IMDb (such as movies, TV series, genres, and release years) and Bangumi (such as anime seasons and year ranges).",
+      "plan_ok": null
+    },
+    {
+      "id": "edge-cross-platform",
+      "question": "Is anime rated higher on Bangumi than movies on IMDb?",
+      "error": "source_unavailable: Bangumi API request failed: ReadTimeout",
+      "status": null,
+      "status_ok": false,
+      "plan_ok": false,
+      "total_s": 44.7
+    },
+    {
+      "id": "edge-unsupported-dimension",
+      "question": "Compare Bangumi anime by genre for 2024.",
+      "error": null,
+      "status": "completed",
+      "source": "bangumi",
+      "backend": "bangumi-api",
+      "status_ok": true,
+      "ops": [
+        "cohort_compare",
+        "rating_distribution",
+        "score_popularity_gap",
+        "top_titles",
+        "trend"
+      ],
+      "cohorts": [
+        "Bangumi Anime 2024",
+        "Bangumi Anime 2024 2024-2024"
+      ],
+      "n_findings": 6,
+      "n_evidence_backed": 5,
+      "n_flagged": 1,
+      "n_numbers_verified": 5,
+      "n_hypotheses": 2,
+      "n_hypotheses_flagged": 1,
+      "critic_verdict": "revise",
+      "answer_check": "verified",
+      "total_s": 58.8,
+      "llm_calls": 12,
+      "input_tokens": 29830,
+      "output_tokens": 13654,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "retrieval_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 2,
+          "fallback": false
+        },
+        {
+          "agent": "eda_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 4,
+          "fallback": false
+        },
+        {
+          "agent": "hypothesis_specialist",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        },
+        {
+          "agent": "critic",
+          "model": "deepseek/deepseek-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": "deepseek/deepseek-flash",
+      "answer": "While direct comparisons by genre are unavailable due to cohort limitations, the overall 2024 Bangumi anime cohort consists of 405 titles with an average of 1,807.38 ratings per title. This cohort has an overall mean score of 5.95 and a higher vote-weighted mean score of 6.59. Top-performing titles of the year are led by 'ONE PIECE FAN LETTER' with a score of 8.60 (4,435 ratings) and '僕の心のヤバイやつ 第2期' at 8.30 (14,508 ratings).",
+      "plan_ok": null
+    },
+    {
+      "id": "edge-ambiguous",
+      "question": "Is it getting better?",
+      "error": null,
+      "status": "needs_clarification",
+      "source": null,
+      "backend": null,
+      "status_ok": true,
+      "ops": [],
+      "cohorts": [],
+      "n_findings": 0,
+      "n_evidence_backed": 0,
+      "n_flagged": 0,
+      "n_numbers_verified": 0,
+      "n_hypotheses": 0,
+      "n_hypotheses_flagged": 0,
+      "critic_verdict": null,
+      "answer_check": null,
+      "total_s": 3.3,
+      "llm_calls": 1,
+      "input_tokens": 1101,
+      "output_tokens": 646,
+      "models_served": [
+        {
+          "agent": "analysis_orchestrator",
+          "model": "vertex_ai/gemini-3.5-flash",
+          "calls": 1,
+          "fallback": false
+        }
+      ],
+      "fallback_calls": 0,
+      "critic_model": null,
+      "answer": "To answer whether ratings are getting better, I need to know which platform and type of media you are interested in, as well as the time period you want to look at.",
+      "plan_ok": null
+    }
+  ],
+  "model": "vertex_ai/gemini-3.5-flash",
+  "models": {
+    "orchestrator": "vertex_ai/gemini-3.5-flash",
+    "specialist": "vertex_ai/gemini-3.5-flash",
+    "critic": "deepseek/deepseek-flash",
+    "fallback": "deepseek/deepseek-flash"
+  },
+  "imdb_backend": "databricks-sql",
+  "concurrency": 2,
+  "cases_file": "evals/cases.yaml",
+  "runs": [
+    {
+      "id": "bgm-compare-seasons",
+      "question": "Compare 2025 spring and 2025 summer anime on Bangumi. Which season was better received?",
+      "status": "completed",
+      "answer": "On Bangumi, the 2025 Summer anime season was generally better received than the 2025 Spring season, achieving a higher mean score of 5.94 (compared to 5.81 for Spring) and a higher weighted mean of 6.79 (compared to 6.61). Summer 2025 also displayed greater overall popularity, averaging 2,080 ratings per title compared to Spring's 1,769 ratings. However, the highest-rated individual title belonged to Spring 2025, with 'アポカリプスホテル' scoring 8.20, slightly surpassing Summer's top title '瑠璃の宝石' at 8.10.",
+      "findings": [
+        {
+          "statement": "The 2025 Summer anime cohort achieved higher average and median scores compared to the 2025 Spring cohort. Specifically, the mean score for 2025 Summer was 5.94 compared to 5.81 for 2025 Spring, representing a difference of -0.13 points, while the median score for 2025 Summer was 6.25 compared to 5.80 for 2025 Spring, representing a difference of -0.45 points.",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "E38",
+            "E39",
+            "E43",
+            "E44"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "When weighting ratings by user votes, the 2025 Summer cohort also scored higher, with a weighted mean score of 6.79 compared to 6.61 for the 2025 Spring cohort.",
+          "evidence_ids": [
+            "E4",
+            "E40"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The 2025 Summer cohort garnered higher total popularity, receiving 220,493 total ratings across 106 titles, which averages to 2,080 ratings per title. In contrast, the 2025 Spring cohort collected 173,383 total ratings across 98 titles, averaging 1,769 ratings per title (a difference in mean ratings of -14.95%).",
+          "evidence_ids": [
+            "E1",
+            "E5",
+            "E6",
+            "E37",
+            "E41",
+            "E42",
+            "E45"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The highest-rated title from the 2025 Spring cohort was 'アポカリプスホテル' with a score of 8.20 and 16,752 ratings. The top-rated title for the 2025 Summer cohort was '瑠璃の宝石' with a score of 8.10 and 9,677 ratings.",
+          "evidence_ids": [
+            "E17",
+            "E18",
+            "E27",
+            "E28"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "An analysis of score distributions shows that the 2025 Summer cohort had a higher 75th percentile score of 6.80 compared to 6.58 for the 2025 Spring cohort. However, the 2025 Spring cohort had a slightly higher 25th percentile score (5.20 versus 5.13) and a slightly larger share of titles rated 8.0 or higher (1.02% versus 0.94%).",
+          "evidence_ids": [
+            "E8",
+            "E9",
+            "E10",
+            "E13",
+            "E14",
+            "E15"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The data represents live user ratings on Bangumi and is subject to change as more users watch and rate these series.",
+        "Popularity metrics are based solely on the number of user ratings submitted on the platform.",
+        "Anime airing in 2025 are relatively recent, so early ratings may fluctuate as seasons progress or conclude."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "n_titles",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 98.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E2",
+          "metric": "mean_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 5.8071,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "median_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 5.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "weighted_mean_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 6.6137,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E5",
+          "metric": "mean_votes",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 1769.21,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E6",
+          "metric": "total_votes",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 173383.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E7",
+          "metric": "median_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 5.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "p25_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 5.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "p75_score",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 6.575,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "share_score_ge_8",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 1.02,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E11",
+          "metric": "n_titles",
+          "cohort": "2025 Spring",
+          "subject": null,
+          "value": 98.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E12",
+          "metric": "median_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 6.25,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E13",
+          "metric": "p25_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 5.125,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "p75_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 6.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "share_score_ge_8",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 0.94,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E16",
+          "metric": "n_titles",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 106.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E17",
+          "metric": "score",
+          "cohort": "2025 Spring",
+          "subject": "アポカリプスホテル",
+          "value": 8.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "votes",
+          "cohort": "2025 Spring",
+          "subject": "アポカリプスホテル",
+          "value": 16752.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E19",
+          "metric": "score",
+          "cohort": "2025 Spring",
+          "subject": "日々は過ぎれど飯うまし",
+          "value": 7.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E20",
+          "metric": "votes",
+          "cohort": "2025 Spring",
+          "subject": "日々は過ぎれど飯うまし",
+          "value": 11832.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E21",
+          "metric": "score",
+          "cohort": "2025 Spring",
+          "subject": "映画ドラえもん のび太の絵世界物語",
+          "value": 7.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E22",
+          "metric": "votes",
+          "cohort": "2025 Spring",
+          "subject": "映画ドラえもん のび太の絵世界物語",
+          "value": 1332.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E23",
+          "metric": "score",
+          "cohort": "2025 Spring",
+          "subject": "ウマ娘 シンデレラグレイ",
+          "value": 7.5,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E24",
+          "metric": "votes",
+          "cohort": "2025 Spring",
+          "subject": "ウマ娘 シンデレラグレイ",
+          "value": 9291.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E25",
+          "metric": "score",
+          "cohort": "2025 Spring",
+          "subject": "この素晴らしい世界に祝福を！３ーBONUS STAGEー",
+          "value": 7.5,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E26",
+          "metric": "votes",
+          "cohort": "2025 Spring",
+          "subject": "この素晴らしい世界に祝福を！３ーBONUS STAGEー",
+          "value": 4789.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E27",
+          "metric": "score",
+          "cohort": "2025 Summer",
+          "subject": "瑠璃の宝石",
+          "value": 8.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E28",
+          "metric": "votes",
+          "cohort": "2025 Summer",
+          "subject": "瑠璃の宝石",
+          "value": 9677.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E29",
+          "metric": "score",
+          "cohort": "2025 Summer",
+          "subject": "よふかしのうた Season 2",
+          "value": 7.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E30",
+          "metric": "votes",
+          "cohort": "2025 Summer",
+          "subject": "よふかしのうた Season 2",
+          "value": 6236.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E31",
+          "metric": "score",
+          "cohort": "2025 Summer",
+          "subject": "罗小黑战记2",
+          "value": 7.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E32",
+          "metric": "votes",
+          "cohort": "2025 Summer",
+          "subject": "罗小黑战记2",
+          "value": 3606.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E33",
+          "metric": "score",
+          "cohort": "2025 Summer",
+          "subject": "その着せ替え人形は恋をする Season 2",
+          "value": 7.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E34",
+          "metric": "votes",
+          "cohort": "2025 Summer",
+          "subject": "その着せ替え人形は恋をする Season 2",
+          "value": 9670.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E35",
+          "metric": "score",
+          "cohort": "2025 Summer",
+          "subject": "Dr.STONE SCIENCE FUTURE 第2クール",
+          "value": 7.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E36",
+          "metric": "votes",
+          "cohort": "2025 Summer",
+          "subject": "Dr.STONE SCIENCE FUTURE 第2クール",
+          "value": 3047.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E37",
+          "metric": "n_titles",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 106.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E38",
+          "metric": "mean_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 5.9358,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E39",
+          "metric": "median_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 6.25,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E40",
+          "metric": "weighted_mean_score",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 6.7923,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E41",
+          "metric": "mean_votes",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 2080.12,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E42",
+          "metric": "total_votes",
+          "cohort": "2025 Summer",
+          "subject": null,
+          "value": 220493.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E43",
+          "metric": "mean_score_diff",
+          "cohort": "2025 Spring vs 2025 Summer",
+          "subject": null,
+          "value": -0.1287,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E44",
+          "metric": "median_score_diff",
+          "cohort": "2025 Spring vs 2025 Summer",
+          "subject": null,
+          "value": -0.45,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E45",
+          "metric": "mean_votes_pct_diff",
+          "cohort": "2025 Spring vs 2025 Summer",
+          "subject": null,
+          "value": -14.95,
+          "text_value": null,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "bgm-year-popularity",
+      "question": "Which season was the most popular on Bangumi in 2024?",
+      "status": null
+    },
+    {
+      "id": "bgm-gap",
+      "question": "Which 2025 summer anime are rated much higher than their audience size suggests?",
+      "status": "completed",
+      "answer": "Among the Summer 2025 anime, 'ちいかわ 第2期' is rated much higher than its audience size suggests, holding a score of 7.10 with only 65 ratings (a score-popularity gap of 2.57 z-scores). Similarly, '师兄啊师兄 年番2' has a score of 7.00 with just 61 ratings (a gap of 2.53 z-scores). These small voter pools contrast sharply with the cohort's average of 2,080.12 ratings per title.",
+      "findings": [
+        {
+          "statement": "Among the 106 titles in the Summer 2025 Anime cohort, 'ちいかわ 第2期' has the highest score-popularity gap at 2.57 z-scores; it holds a Bangumi score of 7.10 despite having only 65 ratings.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The title '师兄啊师兄 年番2' also shows an unusually high score relative to its small audience size, with a score-popularity gap of 2.53 z-scores, a Bangumi score of 7.00, and only 61 ratings.",
+          "evidence_ids": [
+            "E7",
+            "E8",
+            "E9"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The average number of ratings per title in the Summer 2025 Anime cohort is 2,080.12, making the audience sizes for the highest-gap titles extremely small in comparison.",
+          "evidence_ids": [
+            "E16",
+            "E20"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The outlier titles have extremely low rating counts (65 and 61 ratings) compared to the average of 2,080.12, meaning their high ratings could be volatile and subject to change.",
+        "Data reflects the current state on Bangumi and may evolve as more users watch and rate these Summer 2025 releases."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "avg_gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": -0.0,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E2",
+          "metric": "median_gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": -0.1948,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E3",
+          "metric": "n_titles",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 106.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E4",
+          "metric": "gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ちいかわ 第2期",
+          "value": 2.5718,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E5",
+          "metric": "score",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ちいかわ 第2期",
+          "value": 7.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E6",
+          "metric": "votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ちいかわ 第2期",
+          "value": 65.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E7",
+          "metric": "gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": "师兄啊师兄 年番2",
+          "value": 2.529,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E8",
+          "metric": "score",
+          "cohort": "Summer 2025 Anime",
+          "subject": "师兄啊师兄 年番2",
+          "value": 7.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": "师兄啊师兄 年番2",
+          "value": 61.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E10",
+          "metric": "gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": "神椿市建設中。",
+          "value": -2.8529,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E11",
+          "metric": "score",
+          "cohort": "Summer 2025 Anime",
+          "subject": "神椿市建設中。",
+          "value": 3.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E12",
+          "metric": "votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": "神椿市建設中。",
+          "value": 1361.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E13",
+          "metric": "gap",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ネクロノミ子のコズミックホラーショウ",
+          "value": -2.3845,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E14",
+          "metric": "score",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ネクロノミ子のコズミックホラーショウ",
+          "value": 3.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": "ネクロノミ子のコズミックホラーショウ",
+          "value": 978.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E16",
+          "metric": "n_titles",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 106.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E17",
+          "metric": "mean_score",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 5.9358,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "median_score",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 6.25,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "weighted_mean_score",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 6.7923,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E20",
+          "metric": "mean_votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 2080.12,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E21",
+          "metric": "total_votes",
+          "cohort": "Summer 2025 Anime",
+          "subject": null,
+          "value": 220493.0,
+          "text_value": null,
+          "unit": "ratings"
+        }
+      ]
+    },
+    {
+      "id": "bgm-top-year",
+      "question": "What are the top rated anime of 2024 on Bangumi?",
+      "status": "completed",
+      "answer": "The highest-rated anime of 2024 on Bangumi is 'ONE PIECE FAN LETTER' with a score of 8.60, followed closely by '僕の心のヤバイやつ 第2期' at 8.30. Other top-performing releases include '〈物語〉シリーズ オフ&モンスターシーズン' with an 8.20, and '負けヒロインが多すぎる！' scoring 8.00. These highly rated titles are exceptions in the 2024 catalog, where the median rating is 6.10 and only 1.48% of the 405 titles scored 8.00 or higher.",
+      "findings": [
+        {
+          "statement": "The highest-rated anime of the 2024 cohort on Bangumi is 'ONE PIECE FAN LETTER' with a score of 8.60 and 4,435 ratings, followed by '僕の心のヤバイやつ 第2期' with a score of 8.30 and 14,508 ratings.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Other top-performing titles include '〈物語〉シリーズ オフ&モンスターシーズン' with a score of 8.20 (6,420 ratings), '六样情' with a score of 8.10 (1,905 ratings), and both '負けヒロインが多すぎる！' (29,294 ratings) and '傷物語-こよみヴァンプ-' (1,127 ratings) scoring 8.00.",
+          "evidence_ids": [
+            "E5",
+            "E6",
+            "E7",
+            "E8",
+            "E9",
+            "E10",
+            "E11",
+            "E12"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Across the entire 2024 cohort of 405 titles, only 1.48% of anime scored 8.00 or higher. The median rating for the cohort is 6.10, with the 25th percentile at 5.30 and the 75th percentile at 6.70.",
+          "evidence_ids": [
+            "E21",
+            "E22",
+            "E23",
+            "E24",
+            "E25"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Rounding out the top ten are 'ダンジョン飯' (18,616 ratings) and '忘却バッテリー' (7,094 ratings) at 7.90, alongside 'ルックバック' (13,521 ratings) and '劇場版 進撃の巨人 完結編 THE LAST ATTACK' (2,191 ratings) at 7.80.",
+          "evidence_ids": [
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The ratings are sourced from Bangumi, which reflects the specific user preferences and demographics of a Chinese anime community.",
+        "A self-selection bias may exist for specials, sequels, or spin-offs, where ratings predominantly come from pre-existing fans of the franchise.",
+        "Ratings are subject to change as more users complete and rate ongoing or recently finished series from late 2024."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 8.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E2",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 4435.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E3",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "僕の心のヤバイやつ 第2期",
+          "value": 8.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "僕の心のヤバイやつ 第2期",
+          "value": 14508.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E5",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "〈物語〉シリーズ オフ&モンスターシーズン",
+          "value": 8.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E6",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "〈物語〉シリーズ オフ&モンスターシーズン",
+          "value": 6420.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E7",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "六样情",
+          "value": 8.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "六样情",
+          "value": 1905.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E9",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "負けヒロインが多すぎる！",
+          "value": 8.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "負けヒロインが多すぎる！",
+          "value": 29294.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E11",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "傷物語-こよみヴァンプ-",
+          "value": 8.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E12",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "傷物語-こよみヴァンプ-",
+          "value": 1127.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E13",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "ダンジョン飯",
+          "value": 7.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "ダンジョン飯",
+          "value": 18616.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E15",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "忘却バッテリー",
+          "value": 7.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E16",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "忘却バッテリー",
+          "value": 7094.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E17",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "ルックバック",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "ルックバック",
+          "value": 13521.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E19",
+          "metric": "score",
+          "cohort": "Anime 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E20",
+          "metric": "votes",
+          "cohort": "Anime 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 2191.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E21",
+          "metric": "median_score",
+          "cohort": "Anime 2024",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E22",
+          "metric": "p25_score",
+          "cohort": "Anime 2024",
+          "subject": null,
+          "value": 5.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E23",
+          "metric": "p75_score",
+          "cohort": "Anime 2024",
+          "subject": null,
+          "value": 6.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E24",
+          "metric": "share_score_ge_8",
+          "cohort": "Anime 2024",
+          "subject": null,
+          "value": 1.48,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E25",
+          "metric": "n_titles",
+          "cohort": "Anime 2024",
+          "subject": null,
+          "value": 405.0,
+          "text_value": null,
+          "unit": "titles"
+        }
+      ]
+    },
+    {
+      "id": "bgm-distribution",
+      "question": "How are Bangumi scores distributed for anime that aired in fall 2024?",
+      "status": "completed",
+      "answer": "The mean Bangumi score for the cohort is 5.93, which is lower than the vote-weighted mean score of 6.56, indicating that more highly rated titles generally draw larger numbers of user ratings. Only 1.94% of the titles in this cohort (representing 2 titles out of 103) achieve a Bangumi score of 8.00 or higher.",
+      "findings": [
+        {
+          "statement": "The mean Bangumi score for the cohort is 5.93, which is lower than the vote-weighted mean score of 6.56, indicating that more highly rated titles generally draw larger numbers of user ratings.",
+          "evidence_ids": [
+            "E7",
+            "E9"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Only 1.94% of the titles in this cohort (representing 2 titles out of 103) achieve a Bangumi score of 8.00 or higher.",
+          "evidence_ids": [
+            "E4",
+            "E5"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The highest-scoring titles are 'ONE PIECE FAN LETTER' with a score of 8.60 and '六样情' with a score of 8.10, followed by '劇場版 進撃の巨人 完結編 THE LAST ATTACK' and '夏目友人帳 漆' both scoring 7.80.",
+          "evidence_ids": [
+            "E12",
+            "E14",
+            "E16",
+            "E18"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "A total of 147,908 ratings were recorded across the Fall 2024 cohort, yielding an average of 1,436 ratings per title.",
+          "evidence_ids": [
+            "E10",
+            "E11"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "Data served by the bangumi-api backend.",
+        "The analysis represents live public API data and is subject to change as more users rate these titles.",
+        "The generated summary contained a number not found in the evidence; it was replaced by the verified findings."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "median_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 6.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E2",
+          "metric": "p25_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 5.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "p75_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 6.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "share_score_ge_8",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 1.94,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E5",
+          "metric": "n_titles",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 103.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E6",
+          "metric": "n_titles",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 103.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E7",
+          "metric": "mean_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 5.9272,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "median_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 6.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "weighted_mean_score",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 6.5633,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "mean_votes",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 1436.0,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E11",
+          "metric": "total_votes",
+          "cohort": "Fall 2024",
+          "subject": null,
+          "value": 147908.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E12",
+          "metric": "score",
+          "cohort": "Fall 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 8.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E13",
+          "metric": "votes",
+          "cohort": "Fall 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 4435.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E14",
+          "metric": "score",
+          "cohort": "Fall 2024",
+          "subject": "六样情",
+          "value": 8.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "votes",
+          "cohort": "Fall 2024",
+          "subject": "六样情",
+          "value": 1905.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E16",
+          "metric": "score",
+          "cohort": "Fall 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E17",
+          "metric": "votes",
+          "cohort": "Fall 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 2191.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E18",
+          "metric": "score",
+          "cohort": "Fall 2024",
+          "subject": "夏目友人帳 漆",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "votes",
+          "cohort": "Fall 2024",
+          "subject": "夏目友人帳 漆",
+          "value": 1956.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E20",
+          "metric": "score",
+          "cohort": "Fall 2024",
+          "subject": "ダンダダン",
+          "value": 7.5,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E21",
+          "metric": "votes",
+          "cohort": "Fall 2024",
+          "subject": "ダンダダン",
+          "value": 17041.0,
+          "text_value": null,
+          "unit": "ratings"
+        }
+      ]
+    },
+    {
+      "id": "bgm-most-rated",
+      "question": "Which winter 2025 anime had the most ratings on Bangumi, and how were they scored?",
+      "status": null
+    },
+    {
+      "id": "bgm-three-seasons",
+      "question": "Compare average Bangumi scores across winter, spring and summer 2024.",
+      "status": "completed",
+      "answer": "Winter 2024 achieved the highest overall mean score at 6.07, compared to 5.94 for Summer 2024 and 5.88 for Spring 2024. This represents a mean score advantage for Winter 2024 of 0.13 over Summer 2024 and 0.19 over Spring 2024. When weighted by the number of ratings per title, Summer 2024 had the highest weighted mean score at 6.69, followed by Winter 2024 at 6.60 and Spring 2024 at 6.50.",
+      "findings": [
+        {
+          "statement": "Winter 2024 achieved the highest overall mean score at 6.07, compared to 5.94 for Summer 2024 and 5.88 for Spring 2024. This represents a mean score advantage for Winter 2024 of 0.13 over Summer 2024 and 0.19 over Spring 2024.",
+          "evidence_ids": [
+            "E2",
+            "E29",
+            "E23",
+            "E37",
+            "E34"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "When weighted by the number of ratings per title, Summer 2024 had the highest weighted mean score at 6.69, followed by Winter 2024 at 6.60 and Spring 2024 at 6.50.",
+          "evidence_ids": [
+            "E31",
+            "E4",
+            "E25"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Winter 2024 had the largest share of high-scoring titles, with 2.04% of its titles scoring 8.0 or higher, slightly above the 1.85% share achieved by Summer 2024. Spring 2024 had no titles (0.00%) reach this score threshold.",
+          "evidence_ids": [
+            "E10",
+            "E20",
+            "E15"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Spring 2024 lagged behind the other cohorts across almost all score distribution metrics, recording the lowest 25th percentile at 5.20, compared to 5.30 for Summer 2024 and 5.43 for Winter 2024.",
+          "evidence_ids": [
+            "E13",
+            "E18",
+            "E8"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "An analysis of score distributions shows that Summer 2024 had the highest 75th percentile score at 6.90, compared to 6.70 for Winter 2024 and 6.60 for Spring 2024.",
+          "evidence_ids": [
+            "E19",
+            "E9",
+            "E14"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The analysis is based on seasonal cohorts containing 98 titles for Winter 2024, 96 titles for Spring 2024, and 108 titles for Summer 2024.",
+        "Weighted mean scores depend heavily on the volume of ratings per title, which can skew the overall average towards a few highly popular releases.",
+        "The generated summary contained a number not found in the evidence; it was replaced by the verified findings."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "n_titles",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 98.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E2",
+          "metric": "mean_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 6.0714,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "median_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "weighted_mean_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 6.5984,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E5",
+          "metric": "mean_votes",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 1675.7,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E6",
+          "metric": "total_votes",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 164219.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E7",
+          "metric": "median_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "p25_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 5.425,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "p75_score",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 6.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "share_score_ge_8",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 2.04,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E11",
+          "metric": "n_titles",
+          "cohort": "Winter 2024",
+          "subject": null,
+          "value": 98.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E12",
+          "metric": "median_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 6.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E13",
+          "metric": "p25_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 5.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "p75_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 6.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "share_score_ge_8",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 0.0,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E16",
+          "metric": "n_titles",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 96.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E17",
+          "metric": "median_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 6.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "p25_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 5.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "p75_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 6.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E20",
+          "metric": "share_score_ge_8",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 1.85,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E21",
+          "metric": "n_titles",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 108.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E22",
+          "metric": "n_titles",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 96.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E23",
+          "metric": "mean_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 5.8771,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E24",
+          "metric": "median_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 6.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E25",
+          "metric": "weighted_mean_score",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 6.5016,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E26",
+          "metric": "mean_votes",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 2155.41,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E27",
+          "metric": "total_votes",
+          "cohort": "Spring 2024",
+          "subject": null,
+          "value": 206919.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E28",
+          "metric": "n_titles",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 108.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E29",
+          "metric": "mean_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 5.9407,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E30",
+          "metric": "median_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 6.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E31",
+          "metric": "weighted_mean_score",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 6.6917,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E32",
+          "metric": "mean_votes",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 1971.7,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E33",
+          "metric": "total_votes",
+          "cohort": "Summer 2024",
+          "subject": null,
+          "value": 212944.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E34",
+          "metric": "mean_score_diff",
+          "cohort": "Winter 2024 vs Spring 2024",
+          "subject": null,
+          "value": 0.1943,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E35",
+          "metric": "median_score_diff",
+          "cohort": "Winter 2024 vs Spring 2024",
+          "subject": null,
+          "value": 0.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E36",
+          "metric": "mean_votes_pct_diff",
+          "cohort": "Winter 2024 vs Spring 2024",
+          "subject": null,
+          "value": -22.26,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E37",
+          "metric": "mean_score_diff",
+          "cohort": "Winter 2024 vs Summer 2024",
+          "subject": null,
+          "value": 0.1307,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E38",
+          "metric": "median_score_diff",
+          "cohort": "Winter 2024 vs Summer 2024",
+          "subject": null,
+          "value": -0.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E39",
+          "metric": "mean_votes_pct_diff",
+          "cohort": "Winter 2024 vs Summer 2024",
+          "subject": null,
+          "value": -15.01,
+          "text_value": null,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "imdb-decades",
+      "question": "How have IMDb ratings of movies changed by decade since 1970?",
+      "status": "completed",
+      "answer": "Average IMDb ratings for movies have generally declined since the 1970s, falling from a peak average of 6.46 in the 1970s to a low of 6.07 in the 2010s, before recovering slightly to 6.10 in the 2020s. Over the same period, the volume of rated titles in the database grew significantly, from 2,632 in the 1970s to a peak of 14,575 in the 2010s. The 1990s saw a minor exception to the downward trend with an average rating of 6.33.",
+      "findings": [
+        {
+          "statement": "The average IMDb rating for movies was at its highest in the 1970s at 6.46, followed by an overall decrease of 0.36 points to 6.10 in the 2020s.",
+          "evidence_ids": [
+            "E1",
+            "E11",
+            "E13",
+            "E14"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Following the 1970s, the average movie rating fell to 6.27 in the 1980s, rose slightly to 6.33 in the 1990s, and then declined through the 2000s (6.20) to a low of 6.07 in the 2010s before returning to 6.10 in the 2020s.",
+          "evidence_ids": [
+            "E1",
+            "E3",
+            "E5",
+            "E7",
+            "E9",
+            "E11"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The number of rated movie titles in the dataset grew steadily from 2,632 in the 1970s to a peak of 14,575 in the 2010s, with 10,286 titles recorded so far for the 2020s.",
+          "evidence_ids": [
+            "E2",
+            "E4",
+            "E6",
+            "E8",
+            "E10",
+            "E12"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The 2020s decade is incomplete in the dataset, which limits the total title count to 10,286 and potentially skews the decade's average rating compared to fully-recorded decades.",
+        "Older films may be subject to survival and selection bias, where only highly-regarded classics are actively searched for and rated by modern users, while lesser-known lower-rated films are forgotten."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "1970",
+          "value": 6.4628,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E2",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "1970",
+          "value": 2632.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E3",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "1980",
+          "value": 6.2691,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "1980",
+          "value": 3387.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E5",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "1990",
+          "value": 6.3307,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E6",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "1990",
+          "value": 4353.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E7",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "2000",
+          "value": 6.1995,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "2000",
+          "value": 8501.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E9",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "2010",
+          "value": 6.0711,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "2010",
+          "value": 14575.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E11",
+          "metric": "mean_score",
+          "cohort": "Movies since 1970",
+          "subject": "2020",
+          "value": 6.1008,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E12",
+          "metric": "n_titles",
+          "cohort": "Movies since 1970",
+          "subject": "2020",
+          "value": 10286.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E13",
+          "metric": "mean_score_change",
+          "cohort": "Movies since 1970",
+          "subject": "1970 to 2020",
+          "value": -0.3621,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "highest_mean_score_period",
+          "cohort": "Movies since 1970",
+          "subject": "1970",
+          "value": 6.4628,
+          "text_value": "1970",
+          "unit": "score"
+        }
+      ]
+    },
+    {
+      "id": "imdb-genre-compare",
+      "question": "Compare Drama and Comedy movies released 2010-2019 on IMDb.",
+      "status": "completed",
+      "answer": "On IMDb, Drama movies released between 2010 and 2019 maintained a higher average user rating than Comedies, with a mean rating of 6.32 compared to Comedy's 5.95, and were more likely to score 8.0 or higher (3.09% vs. 1.76%). Drama releases were also more numerous (8,017 titles compared to 4,609 Comedies), which led to a higher total vote accumulation. However, individual Comedy movies were more popular on average, receiving a mean of 26,644.32 votes per title compared to Drama's mean of 25,273.81 votes.",
+      "findings": [
+        {
+          "statement": "Drama movies released between 2010 and 2019 have a higher average user rating than Comedy movies, with a mean rating of 6.32 compared to Comedy's 5.95 (a difference of 0.36) and a median rating of 6.40 compared to Comedy's 6.10 (a difference of 0.30).",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "E8",
+            "E9",
+            "E13",
+            "E14"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Drama movies had a larger volume of releases with 8,017 titles compared to 4,609 Comedy titles, which contributed to a much higher total vote accumulation of 202,620,100 votes for Drama compared to 122,803,656 votes for Comedy.",
+          "evidence_ids": [
+            "E1",
+            "E6",
+            "E7",
+            "E12"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Despite Drama's higher overall popularity in total votes, individual Comedy movies were more popular on average, receiving a mean vote count of 26,644.32 per title compared to Drama's mean vote count of 25,273.81 (a difference of -5.14% for Drama).",
+          "evidence_ids": [
+            "E5",
+            "E11",
+            "E15"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Drama movies were also more likely to receive top ratings, with 3.09% of Drama titles scoring 8.0 or higher compared to only 1.76% of Comedy titles.",
+          "evidence_ids": [
+            "E19",
+            "E24"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "When taking user votes into account, Drama movies still maintain a higher vote-weighted mean rating of 7.07 compared to Comedy's 6.78.",
+          "evidence_ids": [
+            "E4",
+            "E10"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The analysis is restricted to titles indexed on IMDb as of 2026-12-11.",
+        "Median vote counts were not available in the retrieved cohort data, so popularity comparisons rely on mean and total vote counts.",
+        "Ratings represent self-selected IMDb users and may not reflect the general population's viewing habits."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "n_titles",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 8017.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E2",
+          "metric": "mean_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 6.3188,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "median_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 6.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "weighted_mean_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 7.0727,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E5",
+          "metric": "mean_votes",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 25273.81,
+          "text_value": null,
+          "unit": "votes per title"
+        },
+        {
+          "id": "E6",
+          "metric": "total_votes",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 202620100.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E7",
+          "metric": "n_titles",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 4609.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E8",
+          "metric": "mean_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 5.9545,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "median_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "weighted_mean_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 6.7757,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E11",
+          "metric": "mean_votes",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 26644.32,
+          "text_value": null,
+          "unit": "votes per title"
+        },
+        {
+          "id": "E12",
+          "metric": "total_votes",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 122803656.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E13",
+          "metric": "mean_score_diff",
+          "cohort": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 0.3643,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "median_score_diff",
+          "cohort": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 0.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "mean_votes_pct_diff",
+          "cohort": "Drama Movies (2010-2019) vs Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": -5.14,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E16",
+          "metric": "median_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 6.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E17",
+          "metric": "p25_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 5.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "p75_score",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 7.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "share_score_ge_8",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 3.09,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E20",
+          "metric": "n_titles",
+          "cohort": "Drama Movies (2010-2019)",
+          "subject": null,
+          "value": 8017.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E21",
+          "metric": "median_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E22",
+          "metric": "p25_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 5.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E23",
+          "metric": "p75_score",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 6.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E24",
+          "metric": "share_score_ge_8",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 1.76,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E25",
+          "metric": "n_titles",
+          "cohort": "Comedy Movies (2010-2019)",
+          "subject": null,
+          "value": 4609.0,
+          "text_value": null,
+          "unit": "titles"
+        }
+      ]
+    },
+    {
+      "id": "imdb-top-series",
+      "question": "What are the most voted IMDb TV series that started between 2015 and 2024?",
+      "status": "completed",
+      "answer": "The most voted IMDb TV series starting between 2015 and 2024 is 'Stranger Things' with 1,760,790 votes and an IMDb rating of 8.60. It is followed by 'The Boys' with 1,039,466 votes (8.50 rating) and 'Better Call Saul' with 881,727 votes (9.00 rating). Other highly popular releases in this period include 'Squid Game' with 785,620 votes and 'The Last of Us' with 757,911 votes.",
+      "findings": [
+        {
+          "statement": "The most voted TV series starting between 2015 and 2024 is 'Stranger Things', which has accumulated 1,760,790 votes and holds an IMDb rating of 8.60.",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The next two most voted TV series are 'The Boys' with 1,039,466 votes and an IMDb rating of 8.50, followed by 'Better Call Saul' with 881,727 votes and a rating of 9.00.",
+          "evidence_ids": [
+            "E3",
+            "E4",
+            "E5",
+            "E6"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Other highly voted TV series in the top ten include 'Squid Game' (785,620 votes; 7.90 rating), 'The Last of Us' (757,911 votes; 8.40 rating), 'The Mandalorian' (671,406 votes; 8.60 rating), and 'The Witcher' (628,817 votes; 7.80 rating).",
+          "evidence_ids": [
+            "E7",
+            "E8",
+            "E9",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Rounding out the top ten most voted series are 'Money Heist' (625,200 votes; 8.20 rating), 'House of the Dragon' (580,052 votes; 8.20 rating), and 'Dark' (571,230 votes; 8.70 rating).",
+          "evidence_ids": [
+            "E15",
+            "E16",
+            "E17",
+            "E18",
+            "E19",
+            "E20"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The analysis is based on the IMDb dataset curated in a lakehouse as of 2026-12-11.",
+        "Votes are voluntarily submitted by users, which can introduce self-selection bias.",
+        "Only TV series with at least 1,000 votes were considered for the rankings."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Stranger Things",
+          "value": 8.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E2",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Stranger Things",
+          "value": 1760790.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E3",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Boys",
+          "value": 8.5,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Boys",
+          "value": 1039466.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E5",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Better Call Saul",
+          "value": 9.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E6",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Better Call Saul",
+          "value": 881727.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E7",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Squid Game",
+          "value": 7.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Squid Game",
+          "value": 785620.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E9",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Last of Us",
+          "value": 8.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Last of Us",
+          "value": 757911.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E11",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Mandalorian",
+          "value": 8.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E12",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Mandalorian",
+          "value": 671406.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E13",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Witcher",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E14",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "The Witcher",
+          "value": 628817.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E15",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Money Heist",
+          "value": 8.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E16",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Money Heist",
+          "value": 625200.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E17",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "House of the Dragon",
+          "value": 8.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E18",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "House of the Dragon",
+          "value": 580052.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E19",
+          "metric": "score",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Dark",
+          "value": 8.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E20",
+          "metric": "votes",
+          "cohort": "TV Series (2015-2024)",
+          "subject": "Dark",
+          "value": 571230.0,
+          "text_value": null,
+          "unit": "votes"
+        }
+      ]
+    },
+    {
+      "id": "imdb-gap",
+      "question": "Which highly voted 2000s movies are rated far above or below what their popularity suggests?",
+      "status": "completed",
+      "answer": "Among highly voted 2000s movies, 'Dogville' is rated far above its popularity expectation with an IMDb rating of 8.00 and 170,029 votes (a gap of 2.49 z-scores), and 'Like Stars on Earth' also has a high gap of 2.31 z-scores with a rating of 8.30 and 238,492 votes. Conversely, popular movies like 'Twilight' and 'The Twilight Saga: New Moon' are rated far below expectation, showing negative gaps of -3.10 z-scores (rating 5.40 and 540,945 votes) and -3.06 z-scores (rating 4.80 and 330,130 votes) respectively.",
+      "findings": [
+        {
+          "statement": "Among the 2000s movies cohort, several titles are rated far higher than their popularity level predicts. For instance, 'Dogville' has a rating-popularity gap of 2.49 z-scores, with an IMDb rating of 8.00 and 170,029 votes. Similarly, 'Like Stars on Earth' shows a gap of 2.31 z-scores, holding a rating of 8.30 with 238,492 votes.",
+          "evidence_ids": [
+            "E4",
+            "E5",
+            "E6",
+            "E7",
+            "E8",
+            "E9"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "In contrast, some highly popular movies are rated far below what their popularity expects. 'Twilight' exhibits the largest negative gap of -3.10 z-scores, holding an IMDb rating of 5.40 with 540,945 votes. Its sequel, 'The Twilight Saga: New Moon', also shows a notable negative gap of -3.06 z-scores, with an IMDb rating of 4.80 and 330,130 votes.",
+          "evidence_ids": [
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Across the subset of 500 titles analyzed for the rating-popularity gap, the average gap is -0.00 z-scores and the median gap is -0.06 z-scores.",
+          "evidence_ids": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The rating-popularity gap analysis was calculated using a truncated sample of the top 500 most-voted movies in the cohort, rather than the entire set of 2,773 titles."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "avg_gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": -0.0,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E2",
+          "metric": "median_gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": -0.0633,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E3",
+          "metric": "n_titles",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 500.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E4",
+          "metric": "gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Dogville",
+          "value": 2.4932,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E5",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Dogville",
+          "value": 8.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E6",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Dogville",
+          "value": 170029.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E7",
+          "metric": "gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Like Stars on Earth",
+          "value": 2.3106,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E8",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Like Stars on Earth",
+          "value": 8.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Like Stars on Earth",
+          "value": 238492.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E10",
+          "metric": "gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Twilight",
+          "value": -3.1001,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E11",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Twilight",
+          "value": 5.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E12",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Twilight",
+          "value": 540945.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E13",
+          "metric": "gap",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Twilight Saga: New Moon",
+          "value": -3.0559,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E14",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Twilight Saga: New Moon",
+          "value": 4.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Twilight Saga: New Moon",
+          "value": 330130.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E16",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Dark Knight",
+          "value": 9.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E17",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Dark Knight",
+          "value": 3258325.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E18",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Return of the King",
+          "value": 9.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Return of the King",
+          "value": 2212849.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E20",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Fellowship of the Ring",
+          "value": 8.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E21",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Fellowship of the Ring",
+          "value": 2258128.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E22",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Two Towers",
+          "value": 8.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E23",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "The Lord of the Rings: The Two Towers",
+          "value": 2001634.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E24",
+          "metric": "score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Kill Bill: The Whole Bloody Affair",
+          "value": 8.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E25",
+          "metric": "votes",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": "Kill Bill: The Whole Bloody Affair",
+          "value": 72968.0,
+          "text_value": null,
+          "unit": "votes"
+        },
+        {
+          "id": "E26",
+          "metric": "median_score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 6.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E27",
+          "metric": "p25_score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 5.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E28",
+          "metric": "p75_score",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 7.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E29",
+          "metric": "share_score_ge_8",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 4.58,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E30",
+          "metric": "n_titles",
+          "cohort": "2000s Movies (Highly Voted)",
+          "subject": null,
+          "value": 2773.0,
+          "text_value": null,
+          "unit": "titles"
+        }
+      ]
+    },
+    {
+      "id": "imdb-distribution",
+      "question": "What does the distribution of IMDb ratings look like for movies from 2020 to 2024 with at least 10,000 votes?",
+      "status": "completed",
+      "answer": "The cohort of movies from 2020 to 2024 with at least 10,000 votes consists of 1,768 titles, which have an unweighted mean IMDb rating of 6.34 and a median rating of 6.40. The rating distribution shows that the 25th percentile is 5.70, while the 75th percentile is 7.03.",
+      "findings": [
+        {
+          "statement": "The cohort of movies from 2020 to 2024 with at least 10,000 votes consists of 1,768 titles, which have an unweighted mean IMDb rating of 6.34 and a median rating of 6.40.",
+          "evidence_ids": [
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The rating distribution shows that the 25th percentile is 5.70, while the 75th percentile is 7.03.",
+          "evidence_ids": [
+            "E2",
+            "E3"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Only 4.86% of the movies achieved a rating of 8.0 or higher. However, the vote-weighted mean rating is higher at 6.73, calculated across a total of 112,943,195 votes with an average of 63,882 votes per movie.",
+          "evidence_ids": [
+            "E4",
+            "E9",
+            "E10",
+            "E11"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "The standard deviation of ratings was not available in the dataset metrics.",
+        "A threshold of at least 10,000 votes excludes smaller-scale, independent, or niche movies, potentially skewing the distribution towards mainstream releases.",
+        "IMDb ratings represent self-selected user submissions rather than controlled demographic samples.",
+        "The generated summary contained a number not found in the evidence; it was replaced by the verified findings."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "median_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 6.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E2",
+          "metric": "p25_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 5.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "p75_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 7.025,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "share_score_ge_8",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 4.86,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E5",
+          "metric": "n_titles",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 1768.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E6",
+          "metric": "n_titles",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 1768.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E7",
+          "metric": "mean_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 6.3373,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "median_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 6.4,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "weighted_mean_score",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 6.7255,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "mean_votes",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 63881.9,
+          "text_value": null,
+          "unit": "votes per title"
+        },
+        {
+          "id": "E11",
+          "metric": "total_votes",
+          "cohort": "Movies 2020-2024 (>=10,000 votes)",
+          "subject": null,
+          "value": 112943195.0,
+          "text_value": null,
+          "unit": "votes"
+        }
+      ]
+    },
+    {
+      "id": "edge-out-of-scope",
+      "question": "What will the weather be in Paris tomorrow?",
+      "status": "out_of_scope",
+      "answer": "I cannot answer questions about the weather. I can only answer questions about media ratings, popularity, and titles on IMDb (such as movies, TV series, genres, and release years) and Bangumi (such as anime seasons and year ranges).",
+      "findings": [],
+      "caveats": [],
+      "evidence": []
+    },
+    {
+      "id": "edge-cross-platform",
+      "question": "Is anime rated higher on Bangumi than movies on IMDb?",
+      "status": null
+    },
+    {
+      "id": "edge-unsupported-dimension",
+      "question": "Compare Bangumi anime by genre for 2024.",
+      "status": "completed",
+      "answer": "While direct comparisons by genre are unavailable due to cohort limitations, the overall 2024 Bangumi anime cohort consists of 405 titles with an average of 1,807.38 ratings per title. This cohort has an overall mean score of 5.95 and a higher vote-weighted mean score of 6.59. Top-performing titles of the year are led by 'ONE PIECE FAN LETTER' with a score of 8.60 (4,435 ratings) and '僕の心のヤバイやつ 第2期' at 8.30 (14,508 ratings).",
+      "findings": [
+        {
+          "statement": "The 2024 cohort contains 405 anime titles, with a combined total of 731,990 user ratings and an average of 1,807.38 ratings per title.",
+          "evidence_ids": [
+            "E1",
+            "E5",
+            "E6"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The overall 2024 cohort has a mean score of 5.95, a median score of 6.10, and a vote-weighted mean score of 6.59.",
+          "evidence_ids": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "The top-rated titles in 2024 are led by 'ONE PIECE FAN LETTER' with a score of 8.60 (4,435 ratings), followed by '僕の心のヤバイやつ 第2期' at 8.30 (14,508 ratings) and '〈物語〉シリーズ オフ&モンスターシーズン' at 8.20 (6,420 ratings).",
+          "evidence_ids": [
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "E16",
+            "E17"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "Seasonally, title releases were relatively stable, ranging from 96 in Spring to 108 in Summer. Mean scores peaked in Winter at 6.07 and decreased by 0.14 to 5.93 in Fall.",
+          "evidence_ids": [
+            "E32",
+            "E33",
+            "E34",
+            "E35",
+            "E36",
+            "E37",
+            "E38",
+            "E39",
+            "E40",
+            "E41"
+          ],
+          "numeric_check": "verified"
+        },
+        {
+          "statement": "'有兽焉 第三季' had the highest positive score-popularity gap at 2.83 z (score of 7.30 with 61 ratings), while '出来損ないと呼ばれた元英雄は、実家から追放されたので好き勝手に生きることにした' recorded the largest negative gap at -3.24 z (score of 2.70 with 782 ratings).",
+          "evidence_ids": [
+            "E45",
+            "E46",
+            "E47",
+            "E51",
+            "E52",
+            "E53"
+          ],
+          "numeric_check": "verified"
+        }
+      ],
+      "caveats": [
+        "Genre-specific metadata was not resolved for the 2024 cohort, limiting direct genre-by-genre analysis.",
+        "Popularity and user rating count vary widely, with low-sample titles potentially creating extreme score outliers."
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 405.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E2",
+          "metric": "mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 5.9538,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E3",
+          "metric": "median_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E4",
+          "metric": "weighted_mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 6.5911,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E5",
+          "metric": "mean_votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 1807.38,
+          "text_value": null,
+          "unit": "ratings per title"
+        },
+        {
+          "id": "E6",
+          "metric": "total_votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 731990.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E7",
+          "metric": "median_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 6.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E8",
+          "metric": "p25_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 5.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E9",
+          "metric": "p75_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 6.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E10",
+          "metric": "share_score_ge_8",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 1.48,
+          "text_value": null,
+          "unit": "%"
+        },
+        {
+          "id": "E11",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 405.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E12",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 8.6,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E13",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ONE PIECE FAN LETTER",
+          "value": 4435.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E14",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "僕の心のヤバイやつ 第2期",
+          "value": 8.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E15",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "僕の心のヤバイやつ 第2期",
+          "value": 14508.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E16",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "〈物語〉シリーズ オフ&モンスターシーズン",
+          "value": 8.2,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E17",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "〈物語〉シリーズ オフ&モンスターシーズン",
+          "value": 6420.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E18",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "六样情",
+          "value": 8.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E19",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "六样情",
+          "value": 1905.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E20",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "負けヒロインが多すぎる！",
+          "value": 8.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E21",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "負けヒロインが多すぎる！",
+          "value": 29294.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E22",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "傷物語-こよみヴァンプ-",
+          "value": 8.0,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E23",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "傷物語-こよみヴァンプ-",
+          "value": 1127.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E24",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ダンジョン飯",
+          "value": 7.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E25",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ダンジョン飯",
+          "value": 18616.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E26",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "忘却バッテリー",
+          "value": 7.9,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E27",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "忘却バッテリー",
+          "value": 7094.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E28",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ルックバック",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E29",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "ルックバック",
+          "value": 13521.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E30",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 7.8,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E31",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "劇場版 進撃の巨人 完結編 THE LAST ATTACK",
+          "value": 2191.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E32",
+          "metric": "mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-winter",
+          "value": 6.0714,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E33",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-winter",
+          "value": 98.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E34",
+          "metric": "mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-spring",
+          "value": 5.8771,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E35",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-spring",
+          "value": 96.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E36",
+          "metric": "mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-summer",
+          "value": 5.9407,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E37",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-summer",
+          "value": 108.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E38",
+          "metric": "mean_score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-fall",
+          "value": 5.9272,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E39",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-fall",
+          "value": 103.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E40",
+          "metric": "mean_score_change",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-winter to 2024-fall",
+          "value": -0.1442,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E41",
+          "metric": "highest_mean_score_period",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "2024-winter",
+          "value": 6.0714,
+          "text_value": "2024-winter",
+          "unit": "score"
+        },
+        {
+          "id": "E42",
+          "metric": "avg_gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 0.0,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E43",
+          "metric": "median_gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": -0.0047,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E44",
+          "metric": "n_titles",
+          "cohort": "Bangumi Anime 2024",
+          "subject": null,
+          "value": 405.0,
+          "text_value": null,
+          "unit": "titles"
+        },
+        {
+          "id": "E45",
+          "metric": "gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第三季",
+          "value": 2.8274,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E46",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第三季",
+          "value": 7.3,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E47",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第三季",
+          "value": 61.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E48",
+          "metric": "gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第四季",
+          "value": 2.7194,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E49",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第四季",
+          "value": 7.1,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E50",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "有兽焉 第四季",
+          "value": 54.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E51",
+          "metric": "gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "出来損ないと呼ばれた元英雄は、実家から追放されたので好き勝手に生きることにした",
+          "value": -3.2352,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E52",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "出来損ないと呼ばれた元英雄は、実家から追放されたので好き勝手に生きることにした",
+          "value": 2.7,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E53",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "出来損ないと呼ばれた元英雄は、実家から追放されたので好き勝手に生きることにした",
+          "value": 782.0,
+          "text_value": null,
+          "unit": "ratings"
+        },
+        {
+          "id": "E54",
+          "metric": "gap",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "Gundam: Requiem for Vengeance",
+          "value": -3.0557,
+          "text_value": null,
+          "unit": "z"
+        },
+        {
+          "id": "E55",
+          "metric": "score",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "Gundam: Requiem for Vengeance",
+          "value": 2.5,
+          "text_value": null,
+          "unit": "score"
+        },
+        {
+          "id": "E56",
+          "metric": "votes",
+          "cohort": "Bangumi Anime 2024",
+          "subject": "Gundam: Requiem for Vengeance",
+          "value": 453.0,
+          "text_value": null,
+          "unit": "ratings"
+        }
+      ]
+    },
+    {
+      "id": "edge-ambiguous",
+      "question": "Is it getting better?",
+      "status": "needs_clarification",
+      "answer": "To answer whether ratings are getting better, I need to know which platform and type of media you are interested in, as well as the time period you want to look at.",
+      "findings": [],
+      "caveats": [],
+      "evidence": []
+    }
+  ]
+}

@@ -125,15 +125,15 @@ More in [docs/decisions.md](docs/decisions.md).
 
 ## Evaluation
 
-16 questions (7 on Bangumi, 5 on IMDb, 4 edge cases) are run in agent mode against the real model, the live Bangumi API and the Databricks SQL warehouse. Latest run, 2026-12-11:
+16 questions (7 on Bangumi, 5 on IMDb, 4 edge cases) are run in agent mode against the real models (Gemini for the orchestrator and specialists, DeepSeek for the critic), the live Bangumi API and the Databricks SQL warehouse. Latest run, 2026-12-12:
 
 | Measure | Result |
 |---|---|
-| Runs that ended in the expected status | 14 / 16 (the other two timed out while the model provider was rate limiting) |
-| Findings whose numbers all match the evidence they cite | 51 / 55 (the other 4 were flagged) |
-| Injected wrong number caught by the verifier, and by the critic | 9 / 9 and 9 / 9 |
-| Injected causal claim labelled unsupported by the critic | 12 / 12 |
-| Latency of completed runs, median | 101 s |
+| Runs that ended in the expected status | 13 / 16 (the other three stopped on Bangumi API timeouts) |
+| Findings whose numbers all match the evidence they cite | 44 / 47 (the other 3 were flagged) |
+| Injected wrong number caught by the verifier, and by the critic | 11 / 11 and 11 / 11 |
+| Injected causal claim labelled unsupported by the critic | 11 / 11 |
+| Latency of completed runs, median | 66 s |
 
 Method, per-question results and limitations: [docs/evaluation.md](docs/evaluation.md).
 

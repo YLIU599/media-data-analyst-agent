@@ -58,7 +58,7 @@ Implemented in [`app/analysis/assemble.py`](../app/analysis/assemble.py):
 
 ## Cost and latency
 
-A typical comparison question makes about ten model calls (orchestrator turns, two to three per specialist, one critic call). In the latest evaluation run, completed questions took a median of 101 seconds, with 9.2 model calls and about 26,000 tokens per run on average ([results](evaluation.md)); most of that time is model latency. The deterministic mode runs the same tools with no model calls and returns template findings in seconds.
+A typical comparison question makes about ten model calls (orchestrator turns, two to three per specialist, one critic call). In the latest evaluation run (2026-12-12), completed questions took a median of 66 seconds, with 9.1 model calls and about 25,000 tokens per run on average ([results](evaluation.md)); most of that time is model latency. The deterministic mode runs the same tools with no model calls and returns template findings in seconds.
 
 ## Tests
 
