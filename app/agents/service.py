@@ -76,11 +76,13 @@ class RunTelemetry(RunHooks[RunState]):
             return
         started = self._tool_started.pop(getattr(context, "tool_call_id", None) or tool.name, time.perf_counter())
         state = context.context
+        # The hook's `agent` is the caller (the orchestrator); the specialist is named by the tool.
+        specialist = tool.name.removeprefix("run_")
         state.steps.append(
             StepEvent(
                 seq=len(state.steps) + 1,
-                name=tool.name.removeprefix("run_").replace("_", " "),
-                agent=agent.name,
+                name=specialist.replace("_", " "),
+                agent=specialist,
                 status="ok",
                 duration_ms=int((time.perf_counter() - started) * 1000),
             )

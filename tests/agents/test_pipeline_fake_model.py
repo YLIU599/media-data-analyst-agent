@@ -106,8 +106,13 @@ async def test_orchestrator_delegates_and_code_checks_every_claim(registry, sett
     run = await _run(registry, settings, models)
 
     assert run.status == "completed" and run.source == "bangumi"
-    assert [s.name for s in run.steps if s.agent == "analysis_orchestrator" and s.name != "orchestrator"] == [
-        "retrieval specialist", "eda specialist", "hypothesis specialist"]
+    assert [(s.name, s.agent) for s in run.steps if s.agent] == [
+        ("retrieval specialist", "retrieval_specialist"),
+        ("eda specialist", "eda_specialist"),
+        ("hypothesis specialist", "hypothesis_specialist"),
+        ("orchestrator", "analysis_orchestrator"),
+        ("critic", "critic"),
+    ]
     assert all(m.turns == [] for m in models.values()), "every scripted turn was used"
     assert run.usage.llm_calls == 10
 
