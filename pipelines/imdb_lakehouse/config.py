@@ -15,7 +15,7 @@ class PipelineConfig:
     snapshot_date: str
     landing_root: str
     catalog: str | None = None  # Unity Catalog name on Databricks; None for local Spark
-    stage: str = "all"  # all | bronze | silver | gold
+    stage: str = "all"  # all | bronze | silver | gold; "land" only labels the land task's run log row
     verify_idempotent: bool = False
     force: bool = False
     bronze_keep_snapshots: int = 2
@@ -32,7 +32,7 @@ class PipelineConfig:
             raise ValueError(f"Invalid catalog name {self.catalog!r}")
         if not re.match(r"^[0-9TZ-]+-[0-9a-f]{6}$", self.run_id):
             raise ValueError(f"Invalid run id {self.run_id!r}")
-        if self.stage not in {"all", "bronze", "silver", "gold"}:
+        if self.stage not in {"all", "land", "bronze", "silver", "gold"}:
             raise ValueError(f"Unknown stage {self.stage!r}")
 
     def schema(self, layer: str) -> str:

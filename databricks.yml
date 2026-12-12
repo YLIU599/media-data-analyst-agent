@@ -2,8 +2,11 @@
 #
 #   databricks auth login --host <workspace-url>          # once
 #   databricks bundle deploy
-#   databricks bundle run imdb_lakehouse --params snapshot_date=2026-12-11
+#   databricks bundle run imdb_lakehouse                                # land and load today's snapshot
+#   databricks bundle run imdb_lakehouse --params snapshot_date=2026-12-11   # load a snapshot uploaded by hand
 #
+# The job runs daily at 03:17 UTC, after IMDb's daily refresh. The first task downloads the
+# snapshot into the landing volume, or skips the run when the source has not changed.
 # The workspace host comes from your CLI profile, so it is not stored in this file.
 # Tasks run on serverless compute (no cluster definition needed on Free Edition).
 
@@ -14,6 +17,9 @@ variables:
   catalog:
     description: Unity Catalog catalog that holds the imdb_* schemas.
     default: workspace
+  notify_email:
+    description: Address that gets an email when a run fails. Defaults to the deploying user.
+    default: ${workspace.current_user.userName}
 
 sync:
   # Only the pipeline package and its notebook are needed in the workspace.
@@ -32,17 +38,43 @@ resources:
     imdb_lakehouse:
       name: imdb-lakehouse-pipeline
       max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 17 3 * * ?"
+        timezone_id: UTC
+        # Development mode pauses schedules unless the status is set explicitly.
+        pause_status: UNPAUSED
+      email_notifications:
+        on_failure:
+          - ${var.notify_email}
       parameters:
         - name: snapshot_date
           default: ""
         - name: verify_idempotent
           default: "false"
       tasks:
+        - task_key: land
+          notebook_task:
+            notebook_path: ./pipelines/databricks/land_snapshot.py
+            base_parameters:
+              snapshot_date: "{{job.parameters.snapshot_date}}"
+              catalog: ${var.catalog}
+              landing_root: /Volumes/${var.catalog}/imdb_bronze/landing
+              code_version: ${bundle.git.commit}
+        - task_key: has_new_snapshot
+          depends_on:
+            - task_key: land
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.land.values.action}}"
+            right: load
         - task_key: bronze
+          depends_on:
+            - task_key: has_new_snapshot
+              outcome: "true"
           notebook_task:
             notebook_path: ./pipelines/databricks/run_pipeline.py
             base_parameters:
-              snapshot_date: "{{job.parameters.snapshot_date}}"
+              snapshot_date: "{{tasks.land.values.snapshot_date}}"
               catalog: ${var.catalog}
               landing_root: /Volumes/${var.catalog}/imdb_bronze/landing
               report_dir: /Volumes/${var.catalog}/imdb_ops/reports
@@ -55,7 +87,7 @@ resources:
           notebook_task:
             notebook_path: ./pipelines/databricks/run_pipeline.py
             base_parameters:
-              snapshot_date: "{{job.parameters.snapshot_date}}"
+              snapshot_date: "{{tasks.land.values.snapshot_date}}"
               catalog: ${var.catalog}
               landing_root: /Volumes/${var.catalog}/imdb_bronze/landing
               report_dir: /Volumes/${var.catalog}/imdb_ops/reports
@@ -68,7 +100,7 @@ resources:
           notebook_task:
             notebook_path: ./pipelines/databricks/run_pipeline.py
             base_parameters:
-              snapshot_date: "{{job.parameters.snapshot_date}}"
+              snapshot_date: "{{tasks.land.values.snapshot_date}}"
               catalog: ${var.catalog}
               landing_root: /Volumes/${var.catalog}/imdb_bronze/landing
               report_dir: /Volumes/${var.catalog}/imdb_ops/reports

@@ -12,7 +12,7 @@ IMDb's non-commercial datasets are full daily snapshots without a change feed. T
 | `title.basics.tsv.gz` | tconst, titleType, primaryTitle, originalTitle, isAdult, startYear, endYear, runtimeMinutes, genres | 13,058,755 |
 | `title.ratings.tsv.gz` | tconst, averageRating, numVotes | 1,742,178 |
 
-[`scripts/imdb_download.py`](../scripts/imdb_download.py) streams both files into a landing folder `imdb/snapshot_date=YYYY-MM-DD/` and writes `_manifest.json` with each file's Last-Modified time, byte size, SHA-256, header and data-row count. On Databricks the landing folder is the Unity Catalog volume `/Volumes/<catalog>/imdb_bronze/landing`. The raw files are never committed to the repository.
+[`pipelines/imdb_lakehouse/download.py`](../pipelines/imdb_lakehouse/download.py) (used by the job's land task and by [`scripts/imdb_download.py`](../scripts/imdb_download.py)) streams both files into a landing folder `imdb/snapshot_date=YYYY-MM-DD/` and writes `_manifest.json` with each file's Last-Modified time, byte size, SHA-256, header and data-row count. On Databricks the landing folder is the Unity Catalog volume `/Volumes/<catalog>/imdb_bronze/landing`. The raw files are never committed to the repository.
 
 Reading rules: an explicit all-string schema, tab separator, quoting disabled (titles contain bare double quotes and IMDb never quotes fields), and the literal `\N` kept in bronze so silver decides what is null.
 
@@ -39,7 +39,7 @@ Vote bands (0, 100, 1,000, 10,000, 100,000) let the app filter by "at least N vo
 2. **Silver.** Normalise types (`try_cast`, so ANSI mode never fails on a dirty value), split rows that break hard rules into quarantine (malformed `tconst`, rating outside 1-10, negative votes, duplicate keys), and materialise the staged snapshot once. Gates run here; then the `MERGE` (see below). Values that fail soft rules (unparseable year, year outside 1870 to now + 10) are set to null and counted.
 3. **Gold.** `CREATE OR REPLACE TABLE ... AS SELECT` for the four serving tables, then reconciliation checks.
 
-On Databricks the job runs the three stages as dependent tasks on serverless compute; locally and in CI, `python -m imdb_lakehouse.run --stage all` runs them in one process.
+On Databricks the job runs daily: a land task downloads the snapshot or skips the run when the source has not changed (see the [runbook](runbook.md#scheduled-runs)), then the three stages run as dependent tasks on serverless compute; locally and in CI, `python -m imdb_lakehouse.run --stage all` runs them in one process.
 
 ## Incremental load
 

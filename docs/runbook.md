@@ -13,7 +13,12 @@ databricks schemas create imdb_ops workspace
 databricks volumes create workspace imdb_bronze landing MANAGED
 databricks volumes create workspace imdb_ops reports MANAGED
 
-# Each snapshot
+# Deploy the job. It then runs daily at 03:17 UTC: the land task downloads the snapshot into the
+# landing volume, and bronze, silver and gold run only if it is new.
+databricks bundle deploy
+databricks bundle run imdb_lakehouse            # the same run on demand
+
+# Or land a snapshot by hand and load that date
 uv run python scripts/imdb_download.py --landing ../_data/imdb_landing     # prints the snapshot date
 D=2026-12-11
 databricks fs mkdir dbfs:/Volumes/workspace/imdb_bronze/landing/imdb/snapshot_date=$D
@@ -21,9 +26,24 @@ for f in _manifest.json title.ratings.tsv.gz title.basics.tsv.gz; do
   databricks fs cp ../_data/imdb_landing/imdb/snapshot_date=$D/$f dbfs:/Volumes/workspace/imdb_bronze/landing/imdb/snapshot_date=$D/$f --overwrite
 done
 
-databricks bundle deploy
 databricks bundle run imdb_lakehouse --params snapshot_date=$D,verify_idempotent=true
 ```
+
+### Scheduled runs
+
+The job's first task (`land`, code in `pipelines/imdb_lakehouse/land.py`) decides what to do:
+
+- `snapshot_date` passed in: load that date from the landing volume (a snapshot uploaded by hand).
+- Otherwise it reads the source's Last-Modified date. If that date is not newer than the last snapshot loaded through gold, the run is logged as skipped (`source_not_updated`). If it is newer, it downloads the files with the same code as `scripts/imdb_download.py`; when their SHA-256 values equal the last loaded snapshot's, it deletes the download and logs a skip (`same_content_as_last_load`).
+- Skips are rows in `imdb_ops.pipeline_runs` with `stage = 'land'` and `status = 'skipped'`; bronze, silver and gold do not run.
+
+A failed task sends an email to the bundle variable `notify_email`, which defaults to the deploying user (`databricks bundle deploy --var notify_email=<address>` to change it). The address is resolved at deploy time and is not stored in the repository.
+
+Free Edition checks (2026-12-11):
+
+- Serverless compute can reach `datasets.imdbws.com`: a one-off run sent HEAD requests for both files and got HTTP 200 in under 0.1 s. Serverless has no `httpx`, so the shared download code uses the standard library.
+- The workspace accepts a job with an unpaused daily schedule (created, read back, deleted). Free Edition documents a fair-usage limit with no published numbers; compute stops for the rest of the day when it is exceeded. A full run took about 5 minutes on 2026-12-11.
+- The CDN edges can return different Last-Modified values for the same file. The land task takes the date from the download it actually made and never writes into the folder of a snapshot that is already loaded.
 
 Run reports (counts only) are written to `/Volumes/workspace/imdb_ops/reports/` and can be copied down with `databricks fs cp`. Run history and every quality check are in `workspace.imdb_ops.pipeline_runs` and `workspace.imdb_ops.dq_results`.
 
