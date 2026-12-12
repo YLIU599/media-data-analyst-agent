@@ -60,6 +60,8 @@ Implemented in [`app/analysis/assemble.py`](../app/analysis/assemble.py):
 
 A typical comparison question makes about ten model calls (orchestrator turns, two to three per specialist, one critic call). In the latest evaluation run (2026-12-12), completed questions took a median of 66 seconds, with 9.1 model calls and about 25,000 tokens per run on average ([results](evaluation.md)); most of that time is model latency. The deterministic mode runs the same tools with no model calls and returns template findings in seconds.
 
+While a run is in progress the page lists each step as it starts and finishes. `POST /api/v2/analyses/stream` returns these progress events as NDJSON in the same response and ends with the finished run. Runs are kept in process memory, so polling with a second request could reach an instance that does not have the run.
+
 ## Tests
 
 - [`tests/agents/test_pipeline_fake_model.py`](../tests/agents/test_pipeline_fake_model.py) drives the whole workflow with scripted models (clearly a mock) over a recorded Bangumi fixture: delegation order, ID assignment, a wrong number flagged despite critic approval, critic failure not treated as a pass, the hypothesis step run by code when skipped, answer replacement, out-of-scope handling, model outage.
